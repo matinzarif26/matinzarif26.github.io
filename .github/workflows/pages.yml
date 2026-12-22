@@ -21,7 +21,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p extracted _site
-          ZIP=$(ls tailoring-cloudflare-v*.zip | sort -V | tail -n 1)
+          ZIP=$(ls tailoring-v*.zip | sort -V | tail -n 1)
           echo "Deploying $ZIP"
           unzip -o "$ZIP" -d extracted
           INDEX=$(find extracted -name index.html | head -n 1)
