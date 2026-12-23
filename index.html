@@ -3735,5 +3735,36 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
  r();
 })();
 </script>
+<style>
+/* v169: خوانایی برچسب‌های پیش‌نمایش الگو و فرم ورود */
+#patternSvg text{paint-order:stroke;stroke:rgba(255,255,255,.95);stroke-width:4.5px;stroke-linejoin:round}
+#authModal .ios-card>div:first-child{position:sticky;top:-20px;z-index:2;background:var(--surface,#fff);padding-top:20px;margin-top:-20px}
+#authModal .ios-card>div:first-child>div{min-width:0}
+#authModalSub{overflow-wrap:break-word}
+#closeAuthModalBtn{flex:none}
+</style>
+<script>
+(function(){
+  // برچسب‌های پیش‌نمایش الگو همیشه روی خط‌ها دیده شوند، نه زیرشان
+  var svg=document.getElementById('patternSvg'),busy=false;
+  function lift(){ if(!svg||busy)return; busy=true;
+    svg.querySelectorAll('text').forEach(function(t){t.parentNode.appendChild(t);});
+    setTimeout(function(){busy=false;},50); }
+  if(svg){ new MutationObserver(function(){lift();}).observe(svg,{childList:true,subtree:true}); lift(); }
+  // همگام‌سازی تیک‌های ایراد اندامی بین الگوساز و پرو مجازی
+  var map=[['fixFullBust','سینه برجسته'],['fixFullBelly','شکم\u200cدار'],['fixSwayBack','گودی کمر']];
+  var guard=false;
+  map.forEach(function(pair){
+    var fix=document.getElementById(pair[0]);
+    var tv=document.querySelector('.tvFlaw[value="'+pair[1]+'"]');
+    if(!fix||!tv)return;
+    fix.addEventListener('change',function(){ if(guard)return; guard=true; tv.checked=fix.checked; tv.dispatchEvent(new Event('change',{bubbles:true})); guard=false; });
+    tv.addEventListener('change',function(){ if(guard)return; guard=true; fix.checked=tv.checked; fix.dispatchEvent(new Event('change',{bubbles:true})); guard=false; });
+  });
+  // فرم ورود هر بار از بالا باز شود
+  var openBtn=document.getElementById('openAuthModalBtn'),modal=document.getElementById('authModal');
+  if(openBtn&&modal){ openBtn.addEventListener('click',function(){ requestAnimationFrame(function(){ var card=modal.querySelector('.ios-card'); if(card)card.scrollTop=0; }); }); }
+})();
+</script>
 </body>
 </html>
