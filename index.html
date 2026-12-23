@@ -3766,5 +3766,22 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
   if(openBtn&&modal){ openBtn.addEventListener('click',function(){ requestAnimationFrame(function(){ var card=modal.querySelector('.ios-card'); if(card)card.scrollTop=0; }); }); }
 })();
 </script>
+<style>
+/* v170: فرم ورود واقعی (authBox) — عنوان و بستن همیشه دیده شوند */
+#authBox>div>h3{position:sticky;top:-22px;background:#fff;z-index:2;padding:22px 0 6px 48px;margin-top:-22px!important}
+#authBox>div>p{padding-left:48px}
+#authBox>div>button[aria-label="بستن"]{position:sticky!important;top:0;float:left;z-index:3}
+</style>
+<script>
+(function(){
+  var box=document.getElementById('authBox'); if(!box)return;
+  var inner=box.querySelector(':scope > div');
+  function top(){ if(inner)inner.scrollTop=0; }
+  new MutationObserver(function(){ if(box.style.display==='flex')requestAnimationFrame(top); })
+    .observe(box,{attributes:true,attributeFilter:['style']});
+  var open=document.getElementById('authOpen');
+  if(open)open.addEventListener('click',function(){requestAnimationFrame(top);});
+})();
+</script>
 </body>
 </html>
