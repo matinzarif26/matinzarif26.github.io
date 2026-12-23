@@ -3783,5 +3783,29 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
   if(open)open.addEventListener('click',function(){requestAnimationFrame(top);});
 })();
 </script>
+<style>
+/* v171: عنوان و بستن فرم ورود با اسکرول حرکت کنند تا همیشه دیده شوند */
+#authBox>div>h3{position:relative;top:auto;background:#fff;z-index:2}
+#authBox>div>button[aria-label="بستن"]{position:absolute!important;float:none;z-index:3}
+</style>
+<script>
+(function(){
+  var box=document.getElementById('authBox'); if(!box)return;
+  var inner=box.querySelector(':scope > div'); if(!inner)return;
+  var h3=inner.querySelector('h3');
+  var x=inner.querySelector('button[aria-label="بستن"]');
+  function pin(){ var y=inner.scrollTop;
+    if(h3)h3.style.transform='translateY('+y+'px)';
+    if(x)x.style.transform='translateY('+y+'px)'; }
+  inner.addEventListener('scroll',pin,{passive:true});
+  function top(){ inner.scrollTop=0; pin(); }
+  var wasHidden=true;
+  setInterval(function(){ var vis=box.style.display==='flex';
+    if(vis&&wasHidden){ top(); setTimeout(top,80); setTimeout(top,250); }
+    wasHidden=!vis; },200);
+  ['openAuthModalBtn','authOpen'].forEach(function(id){ var b=document.getElementById(id);
+    if(b)b.addEventListener('click',function(){ setTimeout(top,0); setTimeout(top,120); setTimeout(top,350); }); });
+})();
+</script>
 </body>
 </html>
