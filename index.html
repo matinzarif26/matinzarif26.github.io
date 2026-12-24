@@ -42,14 +42,14 @@ footer{background:#12233d;color:#cfe6ff;margin-top:60px;padding:52px 0 28px}
 <header><div class="wrap nav">
 <a class="logo" href="index.html">دستیار <span>خیاطی</span></a>
 <nav class="menu"><a href="index.html#features">بخش‌ها</a><a href="index.html#guide">راهنمای اندازه‌گیری</a><a href="subscriptions.html">اشتراک‌ها</a><a href="index.html#faq">پرسش‌ها</a></nav>
-<div class="actions"><a class="btn light" href="subscriptions.html">اشتراک</a><a class="btn" href="app.html">ورود به پنل‌ها</a></div>
+<div class="actions"><a class="btn light" href="subscriptions.html">اشتراک</a><a class="btn light" href="index.html">صفحه توضیحات</a><button type="button" class="btn" onclick="openLogin()">ورود به صفحه اصلی</button></div>
 </div></header>
 <main class="wrap">
 <div class="hero"><div>
 <span class="pill">متراژ پارچه • پرو مجازی • الگوساز</span>
 <h1>خیاطی رو ساده، سریع و دقیق انجام بده</h1>
 <p class="lead">عکس لباس رو بده، متراژ پارچه رو بگیر؛ لباس رو روی خودت یا مانکن ببین؛ بعد الگوی دقیقش رو بساز و چاپ کن. هر سه بخش توی یک جا، کنار هم.</p>
-<p><a class="btn gold" href="app.html" style="font-size:19px;padding:14px 36px">شروع رایگان</a>
+<p><button type="button" class="btn gold" onclick="openLogin()" style="font-size:19px;padding:14px 36px">شروع رایگان</button>
 <a class="btn light" href="#features">دیدن بخش‌ها</a></p>
 <p class="muted">بدون نصب؛ مستقیم از مرورگر گوشی یا کامپیوتر.</p></div>
 <div class="hero-card"><div class="phone"><div class="screen">
@@ -57,7 +57,7 @@ footer{background:#12233d;color:#cfe6ff;margin-top:60px;padding:52px 0 28px}
 <div class="row">📐 <b>متراژ پارچه</b><br><span class="muted">چند متر پارچه لازم داری؟</span></div>
 <div class="row">👗 <b>پرو مجازی</b><br><span class="muted">لباس رو قبل از دوخت ببین.</span></div>
 <div class="row">✂️ <b>الگوساز</b><br><span class="muted">الگوی دقیق با اندازه‌های خودت.</span></div>
-<a class="btn" href="app.html" style="display:block;text-align:center">ورود به پنل‌ها</a>
+<button type="button" class="btn" onclick="openLogin()" style="display:block;width:100%;text-align:center">ورود به صفحه اصلی</button>
 </div></div></div></div>
 
 <nav class="quick"><a href="app.html">📐 متراژ پارچه</a><a href="app.html">👗 پرو مجازی</a><a href="app.html">✂️ الگوساز</a><a href="#guide">📏 راهنمای اندازه‌گیری</a><a href="subscriptions.html">⭐ اشتراک‌ها</a><a href="panel.html">👤 پنل من</a></nav>
@@ -97,19 +97,40 @@ footer{background:#12233d;color:#cfe6ff;margin-top:60px;padding:52px 0 28px}
 
 <footer><div class="wrap foot">
 <div><div class="logo" style="color:#fff">دستیار <span>خیاطی</span></div><p>متراژ پارچه، پرو مجازی و الگوساز؛ ساده، سریع و دقیق.</p></div>
-<div><h3>دسترسی سریع</h3><a href="app.html">شروع اپ</a><a href="subscriptions.html">اشتراک‌ها</a><a href="panel.html">پنل کاربری</a></div>
+<div><h3>دسترسی سریع</h3><a href="app.html">ورود به صفحه اصلی</a><a href="subscriptions.html">اشتراک‌ها</a><a href="panel.html">پنل کاربری</a></div>
 <div><h3>راهنما</h3><a href="index.html#guide">راهنمای اندازه‌گیری</a><a href="index.html#faq">پرسش‌های پرتکرار</a><a href="index.html#features">معرفی بخش‌ها</a></div>
 <div><h3>حساب کاربری</h3><a href="panel.html">پنل من</a><a href="checkout.html">پرداخت</a><a href="index.html">صفحه اصلی</a></div>
 </div><div class="wrap" style="margin-top:28px;opacity:.75">© دستیار هوشمند خیاطی</div></footer>
 <div class="modal" id="loginModal" role="dialog" aria-modal="true"><div class="modal-box">
 <button type="button" class="close" onclick="closeLogin()" aria-label="بستن">×</button>
-<h2>ورود و عضویت</h2><p class="muted">ایمیل یا شماره موبایلت را وارد کن؛ ادامه‌اش داخل اپ انجام می‌شود.</p>
-<form onsubmit="goApp(event)"><input id="loginId" type="text" inputmode="email" placeholder="ایمیل یا شماره موبایل" required>
-<button class="btn" style="width:100%" type="submit">ادامه</button></form>
-<p class="muted" style="font-size:14px">با ادامه، وارد اپ دستیار خیاطی می‌شوی.</p></div></div>
+<h2 id="authTitle">ورود و عضویت</h2><p class="muted" id="authHint">ایمیلت رو وارد کن؛ اگه عضو باشی رمزت رو می‌خوام، اگه تازه‌ای همون‌جا عضوت می‌کنم.</p>
+<form id="authForm" onsubmit="authSubmit(event)">
+<input id="loginId" type="email" inputmode="email" placeholder="ایمیل" required>
+<div id="signupFields" style="display:none">
+<input id="signupName" type="text" placeholder="نام و نام خانوادگی">
+<input id="signupPhone" type="tel" inputmode="tel" placeholder="شماره تماس">
+</div>
+<input id="loginPass" type="password" placeholder="رمز عبور" style="display:none">
+<p id="authMsg" style="color:#c0392b;font-weight:700"></p>
+<button class="btn" style="width:100%" type="submit" id="authBtn">ادامه</button></form>
+</div></div>
 <script>
+let authStep='check',authContact='';
 function openLogin(){document.getElementById('loginModal').classList.add('open');setTimeout(()=>document.getElementById('loginId').focus(),50)}
 function closeLogin(){document.getElementById('loginModal').classList.remove('open')}
-function goApp(e){e.preventDefault();location.href='app.html'}
+async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'خطا پیش آمد');return d}
+async function authSubmit(e){e.preventDefault();const msg=document.getElementById('authMsg');msg.textContent='';
+try{
+ if(authStep==='check'){authContact=document.getElementById('loginId').value.trim();
+  const d=await api('/api/auth/check',{contact:authContact});
+  document.getElementById('loginPass').style.display='block';
+  if(d.registered||d.exists){authStep='login';document.getElementById('authTitle').textContent='ورود';document.getElementById('authHint').textContent='خوش برگشتی! رمزت رو بزن.'}
+  else{authStep='signup';document.getElementById('signupFields').style.display='block';document.getElementById('authTitle').textContent='عضویت';document.getElementById('authHint').textContent='تازه‌ای؛ اسم، شماره تماس و یه رمز انتخاب کن.'}
+  document.getElementById('authBtn').textContent=authStep==='login'?'ورود':'ثبت‌نام و ورود';return}
+ if(authStep==='login'){const d=await api('/api/auth/login',{contact:authContact,password:document.getElementById('loginPass').value});
+  if(d.token)localStorage.setItem('authToken',d.token);location.href='app.html';return}
+ const d=await api('/api/auth/register',{contact:authContact,name:document.getElementById('signupName').value,phone:document.getElementById('signupPhone').value,password:document.getElementById('loginPass').value});
+ if(d.token)localStorage.setItem('authToken',d.token);location.href='app.html';
+}catch(err){msg.textContent=err.message}}
 document.getElementById('loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')closeLogin()});
 </script></body></html>
