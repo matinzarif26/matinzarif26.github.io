@@ -4079,7 +4079,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
   var co178b=$('cart178Open');if(co178b)co178b.onclick=function(){open('cart')};
   // header buttons next to account
   try{var ref=$('openAuthModalBtn');
-    if(ref&&ref.parentNode){[['👤 پنل شخصی','user'],['🛒 سبد خرید','cart'],['مدیریت','admin']].forEach(function(x){
+    if(ref&&ref.parentNode){[['👤 پنل شخصی','user'],['🛒 سبد خرید','cart']].forEach(function(x){
       var b=document.createElement('button');b.type='button';b.className='p178navbtn';b.textContent=x[0];if(x[1]==='user')b.id='personalPanelBtn';if(x[1]==='admin')b.id='adminPanelBtn';
       b.onclick=function(){open(x[1])};ref.parentNode.insertBefore(b,ref);});
       var syncPersonal=function(){var b=$('personalPanelBtn');if(b)b.style.display=me()?'':'none';
