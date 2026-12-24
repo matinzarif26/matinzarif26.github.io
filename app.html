@@ -4020,7 +4020,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
       var max=Math.max.apply(null,counts.concat([1]));
       var bars=days.map(function(day,i){var h=Math.round(counts[i]/max*90)+4;var label=new Date(day).toLocaleDateString('fa-IR',{weekday:'short'});
       return '<div style="flex:1;text-align:center"><div style="height:100px;display:flex;align-items:flex-end;justify-content:center"><div style="width:70%;height:'+h+'px;background:#0071e3;border-radius:8px 8px 0 0"></div></div><b>'+counts[i].toLocaleString('fa-IR')+'</b><div style="font-size:11px;color:#666">'+label+'</div></div>'}).join('');
-      return '<div class="p178card"><b>📊 نمودار رفت‌وآمد ۷ روز اخیر</b><p style="color:#666;font-size:13px">بازدید کل: '+visits.length.toLocaleString('fa-IR')+' | بازدید امروز: '+todayVisits.toLocaleString('fa-IR')+' | خریدها: '+os.length.toLocaleString('fa-IR')+'</p><div style="display:flex;gap:6px;align-items:flex-end">'+bars+'</div></div>'})()+
+      return '<div class="p178card"><b>📊 نمودار رفت‌وآمد ۷ روز اخیر</b> <button class="p178btn2" id="p178Excel" type="button">دانلود اکسل ورود و خروج</button><p style="color:#666;font-size:13px">بازدید کل: '+visits.length.toLocaleString('fa-IR')+' | بازدید امروز: '+todayVisits.toLocaleString('fa-IR')+' | خریدها: '+os.length.toLocaleString('fa-IR')+'</p><div style="display:flex;gap:6px;align-items:flex-end">'+bars+'</div></div>'})()+
       '<div class="p178card" style="background:#12233d;color:#fff"><b>📹 دوربین‌های آمار سایت</b><div style="font-size:12px;opacity:.85;margin-top:4px">بازدید، ثبت‌نام، سفارش و درآمد — آمار واقعی کل سایت از سرور</div></div>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0">'+stats.map(function(x){return '<div class="p178card" style="margin:0;text-align:center"><div style="font-size:20px;font-weight:900">'+x[1]+'</div><div style="color:#666;font-size:12px">'+x[0]+'</div></div>'}).join('')+'</div>'+
       (function(){var ev=ev182();var ups=ev.filter(function(e){return e.type==='upload'});var logins=ev.filter(function(e){return e.type==='login'});var acts=ev.filter(function(e){return e.type==='action'||e.type==='panel'});var items=[];os.forEach(function(o){(o.items||[]).forEach(function(i){for(var q=0;q<(i.qty||1);q++)items.push(i.name)})});
@@ -4037,7 +4037,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
   function render(){tabs();$('panel178Body').innerHTML=view==='admin'?renderAdmin():(view==='cart'?renderCart():renderUser());badge();bind()}
   function bind(){
     var ga=$('p178GoAuth');if(ga)ga.onclick=function(){close();var b=$('openAuthModalBtn')||$('authOpen');if(b)b.click()};
-    var lo=$('p178Logout');if(lo)lo.onclick=function(){localStorage.removeItem(ACTIVE);localStorage.removeItem('siteUser');var a=$('authOpen');if(a)a.textContent='ورود و عضویت';var l=$('headerAccountLabel');if(l)l.textContent='ورود و عضویت';render()};
+    var lo=$('p178Logout');if(lo)lo.onclick=function(){try{var ev=read('tailoring_events_v182',[]);ev.push({type:'logout',label:'خروج کاربر',contact:localStorage.getItem(ACTIVE)||'',at:new Date().toISOString()});write('tailoring_events_v182',ev)}catch(e){}localStorage.removeItem(ACTIVE);localStorage.removeItem('siteUser');var a=$('authOpen');if(a)a.textContent='ورود و عضویت';var l=$('headerAccountLabel');if(l)l.textContent='ورود و عضویت';render()};
     var al=$('p178AdminLogin');if(al)al.onclick=async function(){var ph=normPhone($('admPhone').value),pw=$('admPass').value;var err=$('admErr');if(!/^09\d{9}$/.test(ph)){err.textContent='شماره موبایل درست نیست.';return}if(pw.length<4){err.textContent='رمز حداقل ۴ حرف باشد.';return}var h=await sha(ph+':'+pw);var adm=read(ADMIN,null);if(!adm){write(ADMIN,{phone:ph,hash:h});sessionStorage.setItem('tailoring_admin_session','1');render();return}if(adm.phone===ph&&adm.hash===h){sessionStorage.setItem('tailoring_admin_session','1');render()}else err.textContent='شماره یا رمز مدیریت اشتباه است.'};
     var ao=$('p178AdminLogout');if(ao)ao.onclick=function(){sessionStorage.removeItem('tailoring_admin_session');render()};
     document.querySelectorAll('[data-p178-go]').forEach(function(b){b.onclick=function(){open(b.getAttribute('data-p178-go'))}});
@@ -4045,6 +4045,12 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
     [['data-inc',1],['data-dec',-1]].forEach(function(pair){document.querySelectorAll('['+pair[0]+']').forEach(function(b){b.onclick=function(){var c=cart().map(function(i){if(i.id===b.getAttribute(pair[0]))i.qty+=pair[1];return i}).filter(function(i){return i.qty>0});write(CART,c);render()}})});
     document.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){write(CART,cart().filter(function(i){return i.id!==b.getAttribute('data-del')}));render()}});
     document.querySelectorAll('[data-order-status]').forEach(function(sel){sel.onchange=function(){var os=orders().map(function(o){if(o.id===sel.getAttribute('data-order-status'))o.status=sel.value;return o});write(ORDERS,os);render()}});
+    var ex=$('p178Excel');if(ex)ex.onclick=function(){
+      var ev=ev182().filter(function(e){return e.type==='login'||e.type==='logout'||e.type==='visit'});
+      var rows=[['نوع','کاربر','تاریخ و ساعت']].concat(ev.map(function(e){return [e.type==='login'?'ورود':(e.type==='logout'?'خروج':'بازدید'),e.contact||'مهمان',fmt182(e.at)]}));
+      var csv='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+      var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+      a.download='vorud-khoruj-'+new Date().toISOString().slice(0,10)+'.csv';a.click();};
     var sp=$('p178SaveProfile');if(sp)sp.onclick=function(){
       var p={name:($('editName')||{}).value||'',phone:normPhone(($('editPhone')||{}).value||''),city:($('editCity')||{}).value||'',address:($('editAddress')||{}).value||'',postal:normPhone(($('editPostal')||{}).value||''),birth:($('editBirth')||{}).value||''};
       var msg=$('editMsg');
