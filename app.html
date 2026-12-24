@@ -4407,6 +4407,8 @@ header .bg-\[var\(--accent\)\], header [class*="bg-blue"]{box-shadow:0 10px 24px
  var dz=document.getElementById('aiDropZone');if(dz){var ic=dz.querySelector('div');if(ic)ic.classList.add('ui-depth-icon-box')}
  document.querySelectorAll('span,div').forEach(function(e){var t=e.textContent.trim();if(/^[۱۲۳]$/.test(t)&&e.children.length===0)e.classList.add('ui-depth-badge');if(t==='عرض ۱۵۰ سانت')e.classList.add('ui-depth-on-blue')});
  document.querySelectorAll('.bg-blue-600 div').forEach(function(e){if(e.querySelector&&e.querySelector('svg'))e.classList.add('ui-depth-on-blue')});
+ document.querySelectorAll('span,div,button,a').forEach(function(e){var t=e.textContent.trim();if(/^مرجع:/.test(t)||t==='تست با نمونه آماده'||t==='آماده')e.classList.add('ui-depth-pill')});
+ document.querySelectorAll('[data-lucide="shirt"],[data-lucide="user"]').forEach(function(e){var p=e.closest('div');if(p)p.classList.add('ui-depth-icon-box')});
 }
 apply();new MutationObserver(apply).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 })();
