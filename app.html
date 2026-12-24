@@ -3627,7 +3627,7 @@ const wn2=document.getElementById('aiWidthNum');if(wn2&&wr){wn2.addEventListener
   try{var act=localStorage.getItem(ACTIVE); var rec0=act?db()[act]:null;
     if(rec0){var ao0=$('authOpen');if(ao0)ao0.textContent=rec0.name||'حساب من'; var l=$('headerAccountLabel'); if(l)l.textContent=rec0.name||'حساب من';}}catch(e){}
   var ao1=$('authOpen');if(ao1)ao1.addEventListener('click',open);
-  var topBtn=$('openAuthModalBtn'); if(topBtn)topBtn.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();open()},true);
+  var topBtn=$('openAuthModalBtn'); if(topBtn)topBtn.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();var act2=localStorage.getItem(ACTIVE)||localStorage.getItem('authToken');if(act2&&window.openTailoringPanel178){window.openTailoringPanel178('admin')}else{open()}},true);
   $('authClose177').addEventListener('click',close);
   $('authBox').addEventListener('click',function(e){if(e.target===$('authBox'))close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
