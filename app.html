@@ -3567,10 +3567,10 @@ const wn2=document.getElementById('aiWidthNum');if(wn2&&wr){wn2.addEventListener
   <style>#authBox input{box-sizing:border-box;font-family:inherit;width:100%;padding:12px;border:1px solid #ddd;border-radius:14px;margin:6px 0;background:#fff;color:#12233d}#authBox .a177btn{width:100%;padding:13px;border:0;border-radius:14px;background:#0071e3;color:#fff;font-weight:900;font-family:inherit;cursor:pointer;margin-top:8px}#authBox .a177link{width:100%;padding:10px;border:0;background:none;color:#666;font-family:inherit;cursor:pointer}</style>
   <button type="button" id="authClose177" aria-label="بستن" title="بستن" style="position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;border:1px solid #cfe6ff;background:#fff;color:#12233d;font-size:18px;line-height:1;cursor:pointer">×</button>
   <h3 id="authTitle177" style="margin:0 0 6px;font-weight:900">ورود و عضویت</h3>
-  <p id="authSub177" style="color:#666;font-size:13px;margin:0 0 8px">ایمیل یا شماره موبایلت را وارد کن.</p>
+  <p id="authSub177" style="color:#666;font-size:13px;margin:0 0 8px">شماره تماست را وارد کن؛ همون نام کاربریته.</p>
 
   <form id="authStep1" novalidate>
-    <input id="authContact177" type="text" inputmode="email" autocomplete="username" placeholder="ایمیل یا شماره موبایل" aria-label="ایمیل یا شماره موبایل">
+    <input id="authContact177" type="text" inputmode="email" autocomplete="username" placeholder="شماره تماس" aria-label="شماره تماس">
     <p id="authMsg" role="alert" style="font-size:13px;color:#d70015;min-height:20px;margin:4px 0"></p>
     <button class="a177btn" type="submit">ادامه</button>
   </form>
@@ -4300,7 +4300,7 @@ function init(){
   bindAuth();
   api("/api/db/health").then(function(){
     serverOk=true;window.DozyarServerDb=true;
-    note("ایمیل یا شماره موبایلت را وارد کن. حساب روی سرور اصلی ذخیره می‌شود.");
+    note("شماره تماست را وارد کن؛ همون نام کاربریته. حساب روی سرور اصلی ذخیره می‌شود.");
     event("page_view","home","بازدید صفحه");
     return api("/api/auth/me").then(function(d){serverUser=d.user;setLocalActive(d.user)}).catch(function(){});
   }).catch(function(){

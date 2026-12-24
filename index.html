@@ -85,7 +85,7 @@ footer{background:#12233d;color:#cfe6ff;margin-top:60px;padding:52px 0 28px}
 </div></section>
 
 <section><div class="cta"><h2>همین حالا شروع کن</h2><p>شماره موبایل یا ایمیلت رو وارد کن و مستقیم برو داخل اپ.</p>
-<form onsubmit="goApp(event)"><input type="text" placeholder="ایمیل یا شماره موبایل" required> <button class="btn gold" type="submit">شروع رایگان</button></form></div></section>
+<form onsubmit="goApp(event)"><input type="text" placeholder="شماره تماس" required> <button class="btn gold" type="submit">شروع رایگان</button></form></div></section>
 
 <section id="faq"><div class="center"><span class="pill">پرسش‌های پرتکرار</span><h2>سؤال داری؟</h2></div>
 <details><summary>برای شروع باید چیزی نصب کنم؟</summary><p>نه؛ سایت مستقیم توی مرورگر گوشی یا کامپیوتر باز می‌شه.</p></details>
@@ -103,12 +103,15 @@ footer{background:#12233d;color:#cfe6ff;margin-top:60px;padding:52px 0 28px}
 </div><div class="wrap" style="margin-top:28px;opacity:.75">© دوزیار</div></footer>
 <div class="modal" id="loginModal" role="dialog" aria-modal="true"><div class="modal-box">
 <button type="button" class="close" onclick="closeLogin()" aria-label="بستن">×</button>
-<h2 id="authTitle">ورود و عضویت</h2><p class="muted" id="authHint">ایمیلت رو وارد کن؛ اگه عضو باشی رمزت رو می‌خوام، اگه تازه‌ای همون‌جا عضوت می‌کنم.</p>
+<h2 id="authTitle">ورود و عضویت</h2><p class="muted" id="authHint">شماره تماست رو وارد کن؛ همون شماره نام کاربریته. اگه عضو باشی رمزت رو می‌خوام، اگه تازه‌ای همهٔ اطلاعات رو کامل پر کن.</p>
 <form id="authForm" onsubmit="authSubmit(event)">
-<input id="loginId" type="email" inputmode="email" placeholder="ایمیل" required>
+<input id="loginId" type="tel" inputmode="tel" placeholder="شماره تماس (نام کاربری)" required>
 <div id="signupFields" style="display:none">
-<input id="signupName" type="text" placeholder="نام و نام خانوادگی">
-<input id="signupPhone" type="tel" inputmode="tel" placeholder="شماره تماس">
+<input id="signupName" type="text" placeholder="نام و نام خانوادگی *">
+<input id="signupCity" type="text" placeholder="شهری که زندگی می‌کنی *">
+<input id="signupAddress" type="text" placeholder="آدرس کامل *">
+<input id="signupPostal" type="text" inputmode="numeric" placeholder="کد پستی ۱۰ رقمی *">
+<input id="signupBirth" type="text" placeholder="تاریخ تولد * مثل 1370/05/12">
 </div>
 <input id="loginPass" type="password" placeholder="رمز عبور" style="display:none">
 <p id="authMsg" style="color:#c0392b;font-weight:700"></p>
@@ -121,15 +124,19 @@ function closeLogin(){document.getElementById('loginModal').classList.remove('op
 async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'خطا پیش آمد');return d}
 async function authSubmit(e){e.preventDefault();const msg=document.getElementById('authMsg');msg.textContent='';
 try{
- if(authStep==='check'){authContact=document.getElementById('loginId').value.trim();
+ if(authStep==='check'){authContact=document.getElementById('loginId').value.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[^0-9]/g,'');if(!/^09\d{9}$/.test(authContact))throw new Error('شماره تماس درست نیست؛ مثل 09123456789 بزن.');
   const d=await api('/api/auth/check',{contact:authContact});
   document.getElementById('loginPass').style.display='block';
   if(d.registered||d.exists){authStep='login';document.getElementById('authTitle').textContent='ورود';document.getElementById('authHint').textContent='خوش برگشتی! رمزت رو بزن.'}
-  else{authStep='signup';document.getElementById('signupFields').style.display='block';document.getElementById('authTitle').textContent='عضویت';document.getElementById('authHint').textContent='تازه‌ای؛ اسم، شماره تماس و یه رمز انتخاب کن.'}
+  else{authStep='signup';document.getElementById('signupFields').style.display='block';document.getElementById('authTitle').textContent='عضویت';document.getElementById('authHint').textContent='تازه‌ای؛ همهٔ جاخالی‌ها رو کامل پر کن و یه رمز انتخاب کن.'}
   document.getElementById('authBtn').textContent=authStep==='login'?'ورود':'ثبت‌نام و ورود';return}
  if(authStep==='login'){const d=await api('/api/auth/login',{contact:authContact,password:document.getElementById('loginPass').value});
   if(d.token)localStorage.setItem('authToken',d.token);location.href='app.html';return}
- const d=await api('/api/auth/register',{contact:authContact,name:document.getElementById('signupName').value,phone:document.getElementById('signupPhone').value,password:document.getElementById('loginPass').value});
+ const v=id=>document.getElementById(id).value.trim();
+ const ship={name:v('signupName'),phone:authContact,city:v('signupCity'),address:v('signupAddress'),postal:v('signupPostal').replace(/[^0-9]/g,''),birth:v('signupBirth')};
+ if(!ship.name||!ship.city||!ship.address||ship.postal.length!==10||!ship.birth||!document.getElementById('loginPass').value)throw new Error('همهٔ جاخالی‌ها رو کامل پر کن؛ کد پستی هم ۱۰ رقم باشه.');
+ const d=await api('/api/auth/register',{contact:authContact,name:ship.name,phone:ship.phone,city:ship.city,address:ship.address,postal:ship.postal,birth:ship.birth,password:document.getElementById('loginPass').value});
+ localStorage.setItem('tailoring_shipping_v1',JSON.stringify(ship));
  if(d.token)localStorage.setItem('authToken',d.token);location.href='app.html';
 }catch(err){msg.textContent=err.message}}
 document.getElementById('loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')closeLogin()});
