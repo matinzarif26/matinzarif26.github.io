@@ -4345,5 +4345,13 @@ window.DozyarDB={api:api,isServer:function(){return serverOk},user:function(){re
 </script>
 
 <script src="db-sync.js"></script>
+<script>
+// پنل مدیر: وقتی کاربر وارد شده، دکمه بالای صفحه به جای اسمش «پنل مدیر» می‌شود
+(function(){function sync(){try{var a=localStorage.getItem('tailoring_active_user_v1')||localStorage.getItem('authToken');var l=document.getElementById('headerAccountLabel');if(a&&l)l.textContent='پنل مدیر'}catch(e){}}
+sync();setInterval(sync,1000);
+var b=document.getElementById('openAuthModalBtn');
+if(b)b.addEventListener('click',function(e){try{var a=localStorage.getItem('tailoring_active_user_v1')||localStorage.getItem('authToken');
+if(a&&window.openTailoringPanel178){e.preventDefault();e.stopImmediatePropagation();window.openTailoringPanel178('admin')}}catch(err){}},true);})();
+</script>
 </body>
 </html>
