@@ -27,7 +27,7 @@
   <style>
     /* Exact Apple.com Light Mode (Crisp White + #F5F5F7 + Apple Signature Blue #0071E3) */
     :root, [data-mode="light"] {
-      --bg: #F5F5F7;
+      --bg: #dbeafe;
       --surface: #FFFFFF;
       --surface-2: #F5F5F7;
       --surface-3: #E8E8ED;
@@ -302,7 +302,7 @@
 
             <input id="aiPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
 
-            <div id="aiDropZone" tabindex="0" role="button" aria-label="انتخاب یا رها کردن عکس لباس" class="border-2 border-dashed border-ios rounded-2xl p-6 text-center cursor-pointer hover:border-[var(--primary)] transition bg-[var(--surface-2)]/50">
+            <div id="aiDropZone" tabindex="0" role="button" aria-label="انتخاب یا رها کردن عکس لباس" style="box-shadow:0 14px 34px rgba(18,35,61,.16),0 4px 10px rgba(18,35,61,.08)" class="border-2 border-dashed border-ios rounded-2xl p-6 text-center cursor-pointer hover:border-[var(--primary)] transition bg-[var(--surface-2)]/50">
               <div class="w-12 h-12 rounded-2xl bg-primary-soft text-primary-dark flex items-center justify-center mx-auto mb-2.5">
                 <i data-lucide="image-plus" class="w-6 h-6"></i>
               </div>
@@ -4364,6 +4364,19 @@ sync();setInterval(sync,1000);
 var b=document.getElementById('openAuthModalBtn');
 if(b)b.addEventListener('click',function(e){try{var a=localStorage.getItem('tailoring_active_user_v1')||localStorage.getItem('authToken');
 if(a&&window.openTailoringPanel178){e.preventDefault();e.stopImmediatePropagation();window.openTailoringPanel178('admin')}}catch(err){}},true);})();
+</script>
+<style>
+.dz-decor{position:fixed;z-index:0;pointer-events:none;opacity:.25;transition:opacity .6s}
+.dz-zig{width:150px;height:26px;background:repeating-linear-gradient(135deg,#0071e3 0 10px,transparent 10px 20px);border-radius:6px}
+.dz-circle{width:110px;height:110px;border:14px solid #0a84ff;border-radius:50%}
+</style>
+<div class="dz-decor dz-zig" style="top:90px;right:18px"></div>
+<div class="dz-decor dz-circle" style="top:42%;left:16px"></div>
+<div class="dz-decor dz-zig" style="top:72%;right:18px"></div>
+<script>
+(function(){var els=document.querySelectorAll('.dz-decor');function f(){var y=window.scrollY||0;
+els.forEach(function(el,i){el.style.opacity=(0.15+0.45*Math.abs(Math.sin((y/350)+(i*1.4)))).toFixed(2);
+el.style.transform='translateY('+Math.sin((y/300)+i)*10+'px)'})}window.addEventListener('scroll',f,{passive:true});f()})();
 </script>
 </body>
 </html>
