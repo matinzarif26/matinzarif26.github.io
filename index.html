@@ -105,7 +105,7 @@ footer{background:#12233d;color:#cfe6ff;margin-top:60px;padding:52px 0 28px}
 <button type="button" class="close" onclick="closeLogin()" aria-label="بستن">×</button>
 <div style="direction:ltr;letter-spacing:.65em;font-weight:800;color:#000;text-align:center;margin-bottom:12px">DOZYAR</div><h2 id="authTitle">ورود / ثبت‌نام</h2><p class="muted" id="authHint">برای ادامه وارد حساب خود شوید</p>
 <form id="authForm" onsubmit="authSubmit(event)">
-<div style="display:flex;gap:6px;margin:10px 0"><button type="button" class="btn" style="flex:1">با شماره موبایل</button><button type="button" class="btn light" style="flex:1">با آدرس ایمیل</button></div><input id="loginId" type="tel" inputmode="tel" placeholder="شماره تماس (نام کاربری)" required>
+<div style="display:flex;gap:6px;margin:10px 0"><button type="button" id="tabPhone" class="btn" style="flex:1" onclick="switchTab(true)">با شماره موبایل</button><button type="button" id="tabEmail" class="btn light" style="flex:1" onclick="switchTab(false)">با آدرس ایمیل</button></div><input id="loginId" type="tel" inputmode="tel" placeholder="شماره تماس (نام کاربری)" required>
 <div id="signupFields" style="display:none">
 <input id="signupName" type="text" placeholder="نام و نام خانوادگی *">
 <input id="signupCity" type="text" placeholder="شهری که زندگی می‌کنی *">
@@ -115,10 +115,11 @@ footer{background:#12233d;color:#cfe6ff;margin-top:60px;padding:52px 0 28px}
 </div>
 <input id="loginPass" type="password" placeholder="رمز عبور" style="display:none">
 <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked style="width:auto">مرا به خاطر بسپار</label><p id="authMsg" style="color:#c0392b;font-weight:700"></p>
-<button class="btn" style="width:100%" type="submit" id="authBtn">← ادامه دهید</button><div style="height:1px;background:linear-gradient(90deg,transparent,rgba(10,102,230,.45),transparent);margin:14px 0"></div><p class="muted" style="text-align:center">اطلاعات شما محفوظ است · ورود با کد یکبارمصرف</p></form>
+<button class="btn" style="width:100%" type="submit" id="authBtn">← ادامه دهید</button><div style="height:1px;background:linear-gradient(90deg,transparent,rgba(10,102,230,.45),transparent);margin:14px 0"></div><p class="muted" style="text-align:center">اطلاعات شما محفوظ است</p></form>
 </div></div>
 <script>
 let authStep='check',authContact='';
+function switchTab(p){document.getElementById('tabPhone').className=p?'btn':'btn light';document.getElementById('tabEmail').className=p?'btn light':'btn';var i=document.getElementById('loginId');i.placeholder=p?'شماره تماس (نام کاربری)':'آدرس ایمیل';i.type=p?'tel':'email'}
 function openLogin(){document.getElementById('loginModal').classList.add('open');setTimeout(()=>document.getElementById('loginId').focus(),50)}
 function closeLogin(){document.getElementById('loginModal').classList.remove('open')}
 async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'خطا پیش آمد');return d}
