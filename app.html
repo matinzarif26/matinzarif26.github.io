@@ -4402,16 +4402,11 @@ if(a&&window.openTailoringPanel178){e.preventDefault();e.stopImmediatePropagatio
 </style>
 <script>
 (function(){function apply(){
- document.querySelectorAll('header button,header a').forEach(function(e){var t=e.textContent;if(/خروج از پنل|پنل شخصی|سبد خرید|پنل مدیر/.test(t)||e.querySelector('[data-lucide="moon"],[data-lucide="sun"]'))e.classList.add('ui-depth-pill')});
- document.querySelectorAll('header div,header span').forEach(function(e){if(e.querySelector&&e.querySelector('[data-lucide="scissors"]'))e.classList.add('ui-depth-primary-icon')});
  var dz=document.getElementById('aiDropZone');if(dz){var ic=dz.querySelector('div');if(ic)ic.classList.add('ui-depth-icon-box')}
  document.querySelectorAll('span,div').forEach(function(e){var t=e.textContent.trim();if(/^[۱۲۳]$/.test(t)&&e.children.length===0)e.classList.add('ui-depth-badge');if(t==='عرض ۱۵۰ سانت')e.classList.add('ui-depth-on-blue')});
  document.querySelectorAll('.bg-blue-600 div').forEach(function(e){if(e.querySelector&&e.querySelector('svg'))e.classList.add('ui-depth-on-blue')});
- document.querySelectorAll('span,div,button,a').forEach(function(e){var t=e.textContent.trim();if(/^مرجع:/.test(t)||t==='تست با نمونه آماده'||t==='آماده')e.classList.add('ui-depth-pill')});
- document.querySelectorAll('[data-lucide="shirt"],[data-lucide="user"]').forEach(function(e){var p=e.closest('div');if(p)p.classList.add('ui-depth-icon-box')});
  document.querySelectorAll('[data-lucide="sparkles"],[data-lucide="ruler"]').forEach(function(e){var p=e.closest('div,span,button');if(p)p.classList.add('ui-depth-icon-box')});
  document.querySelectorAll('span,div,button,a').forEach(function(e){var t=e.textContent.trim();if(t==='بازگشت به مرحله ۱: متراژ پارچه')e.classList.add('ui-depth-pill')});
- document.querySelectorAll('span,div,button,a').forEach(function(e){var t=e.textContent.trim();if(t==='راهنمای اندازه‌گیری'||/^کادر واقعی/.test(t)||/بزرگنمایی/.test(t)||/^عرض ۱۵۰ سانت/.test(t)||t==='طرح ساده'||t==='سایز ۴۲')e.classList.add('ui-depth-pill')});
 }
 document.querySelectorAll('.dz-decor').forEach(function(e){document.body.appendChild(e)});apply();setInterval(apply,1500);
 })();
@@ -4427,5 +4422,6 @@ header a:has(>span),header .brand{box-shadow:none!important;text-shadow:none!imp
 .ios-header{box-shadow:none!important;border-bottom:none!important}
 </style>
 <style>header,header *,header *:hover,#patternProjectBanner,#patternProjectBanner *,#patternProjectBanner *:hover,#tryonGarmentDrop,#tryonGarmentDrop *,#tryonGarmentDrop *:hover{box-shadow:none!important;filter:none!important;text-shadow:none!important;transform:none!important}</style>
+<style>html body header.ios-header,html body header.ios-header *,html body header.ios-header *:hover,html body #patternProjectBanner.ios-card,html body #patternProjectBanner *,html body #patternProjectBanner *:hover,html body .ios-card:has(#tryonGarmentDrop),html body #tryonGarmentDrop,html body #tryonGarmentDrop *,html body #tryonGarmentDrop *:hover{box-shadow:none!important;filter:none!important;text-shadow:none!important;transform:none!important}</style>
 </body>
 </html>
