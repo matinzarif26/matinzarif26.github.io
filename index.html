@@ -103,9 +103,9 @@ footer{background:#12233d;color:#cfe6ff;margin-top:60px;padding:52px 0 28px}
 </div><div class="wrap" style="margin-top:28px;opacity:.75">© دوزیار</div></footer>
 <div class="modal" id="loginModal" role="dialog" aria-modal="true"><div class="modal-box">
 <button type="button" class="close" onclick="closeLogin()" aria-label="بستن">×</button>
-<h2 id="authTitle">ورود و عضویت</h2><p class="muted" id="authHint">شماره تماست رو وارد کن؛ همون شماره نام کاربریته. اگه عضو باشی رمزت رو می‌خوام، اگه تازه‌ای همهٔ اطلاعات رو کامل پر کن.</p>
+<div style="direction:ltr;letter-spacing:.65em;font-weight:800;color:#000;text-align:center;margin-bottom:12px">DOZYAR</div><h2 id="authTitle">ورود / ثبت‌نام</h2><p class="muted" id="authHint">برای ادامه وارد حساب خود شوید</p>
 <form id="authForm" onsubmit="authSubmit(event)">
-<input id="loginId" type="tel" inputmode="tel" placeholder="شماره تماس (نام کاربری)" required>
+<div style="display:flex;gap:6px;margin:10px 0"><button type="button" class="btn" style="flex:1">با شماره موبایل</button><button type="button" class="btn light" style="flex:1">با آدرس ایمیل</button></div><input id="loginId" type="tel" inputmode="tel" placeholder="شماره تماس (نام کاربری)" required>
 <div id="signupFields" style="display:none">
 <input id="signupName" type="text" placeholder="نام و نام خانوادگی *">
 <input id="signupCity" type="text" placeholder="شهری که زندگی می‌کنی *">
@@ -114,8 +114,8 @@ footer{background:#12233d;color:#cfe6ff;margin-top:60px;padding:52px 0 28px}
 <input id="signupBirth" type="text" placeholder="تاریخ تولد * مثل 1370/05/12">
 </div>
 <input id="loginPass" type="password" placeholder="رمز عبور" style="display:none">
-<p id="authMsg" style="color:#c0392b;font-weight:700"></p>
-<button class="btn" style="width:100%" type="submit" id="authBtn">ادامه</button></form>
+<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked style="width:auto">مرا به خاطر بسپار</label><p id="authMsg" style="color:#c0392b;font-weight:700"></p>
+<button class="btn" style="width:100%" type="submit" id="authBtn">← ادامه دهید</button><div style="height:1px;background:linear-gradient(90deg,transparent,rgba(10,102,230,.45),transparent);margin:14px 0"></div><p class="muted" style="text-align:center">اطلاعات شما محفوظ است · ورود با کد یکبارمصرف</p></form>
 </div></div>
 <script>
 let authStep='check',authContact='';
