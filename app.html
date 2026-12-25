@@ -4413,7 +4413,7 @@ if(a&&window.openTailoringPanel178){e.preventDefault();e.stopImmediatePropagatio
  document.querySelectorAll('span,div,button,a').forEach(function(e){var t=e.textContent.trim();if(t==='بازگشت به مرحله ۱: متراژ پارچه')e.classList.add('ui-depth-pill')});
  document.querySelectorAll('span,div,button,a').forEach(function(e){var t=e.textContent.trim();if(t==='راهنمای اندازه‌گیری'||/^کادر واقعی/.test(t)||/بزرگنمایی/.test(t)||/^عرض ۱۵۰ سانت/.test(t)||t==='طرح ساده'||t==='سایز ۴۲')e.classList.add('ui-depth-pill')});
 }
-apply();setInterval(apply,1500);
+document.querySelectorAll('.dz-decor').forEach(function(e){document.body.appendChild(e)});apply();setInterval(apply,1500);
 })();
 </script>
 </body>
