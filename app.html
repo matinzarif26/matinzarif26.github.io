@@ -4413,7 +4413,7 @@ header .bg-\[var\(--accent\)\], header [class*="bg-blue"]{box-shadow:0 10px 24px
  document.querySelectorAll('span,div,button,a').forEach(function(e){var t=e.textContent.trim();if(t==='بازگشت به مرحله ۱: متراژ پارچه')e.classList.add('ui-depth-pill')});
  document.querySelectorAll('span,div,button,a').forEach(function(e){var t=e.textContent.trim();if(t==='راهنمای اندازه‌گیری'||/^کادر واقعی/.test(t)||/بزرگنمایی/.test(t)||/^عرض ۱۵۰ سانت/.test(t)||t==='طرح ساده'||t==='سایز ۴۲')e.classList.add('ui-depth-pill')});
 }
-apply();new MutationObserver(apply).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+apply();setInterval(apply,1500);
 })();
 </script>
 </body>
