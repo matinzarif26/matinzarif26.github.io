@@ -3590,11 +3590,12 @@ const wn2=document.getElementById('aiWidthNum');if(wn2&&wr){wn2.addEventListener
  <div role="dialog" aria-modal="true" aria-labelledby="authTitle177" style="position:relative;background:#fff;border-radius:24px;padding:22px;width:min(420px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;font-family:Vazirmatn,sans-serif;box-sizing:border-box;color:#12233d">
   <style>#authBox input{box-sizing:border-box;font-family:inherit;width:100%;padding:12px;border:1px solid #ddd;border-radius:14px;margin:6px 0;background:#fff;color:#12233d}#authBox .a177btn{width:100%;padding:13px;border:0;border-radius:14px;background:#0071e3;color:#fff;font-weight:900;font-family:inherit;cursor:pointer;margin-top:8px}#authBox .a177link{width:100%;padding:10px;border:0;background:none;color:#666;font-family:inherit;cursor:pointer}</style>
   <button type="button" id="authClose177" aria-label="بستن" title="بستن" style="position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;border:1px solid #cfe6ff;background:#fff;color:#12233d;font-size:18px;line-height:1;cursor:pointer">×</button>
-  <h3 id="authTitle177" style="margin:0 0 6px;font-weight:900">ورود و عضویت</h3>
-  <p id="authSub177" style="color:#666;font-size:13px;margin:0 0 8px">شماره تماست را وارد کن؛ همون نام کاربریته.</p>
+  <div style="direction:ltr;letter-spacing:.65em;font-weight:800;color:#000;text-align:center;margin-bottom:10px">DOZYAR</div><h3 id="authTitle177" style="margin:0 0 6px;font-weight:900">ورود / ثبت‌نام</h3>
+  <p id="authSub177" style="color:#666;font-size:13px;margin:0 0 8px">برای ادامه وارد حساب خود شوید</p>
 
   <form id="authStep1" novalidate>
-    <input id="authContact177" type="text" inputmode="email" autocomplete="username" placeholder="شماره تماس" aria-label="شماره تماس">
+    <div style="display:flex;gap:6px;margin:10px 0"><button type="button" id="authTabPhone177" style="flex:1;padding:11px;border:0;border-radius:999px;background:#0071e3;color:#fff;font-family:inherit;font-weight:800;cursor:pointer">با شماره موبایل</button><button type="button" id="authTabEmail177" style="flex:1;padding:11px;border:1px solid #cfe6ff;border-radius:999px;background:#fff;color:#12233d;font-family:inherit;font-weight:800;cursor:pointer">با آدرس ایمیل</button></div>
+    <input id="authContact177" type="tel" inputmode="tel" autocomplete="username" placeholder="شماره تماس (نام کاربری)" aria-label="شماره تماس">
     <p id="authMsg" role="alert" style="font-size:13px;color:#d70015;min-height:20px;margin:4px 0"></p>
     <button class="a177btn" type="submit">ادامه</button>
   </form>
@@ -3633,12 +3634,16 @@ const wn2=document.getElementById('aiWidthNum');if(wn2&&wr){wn2.addEventListener
     for(var k in d){var r=d[k]; if(r&&(norm(r.phone||'')===c||norm(r.email||'')===c||norm(r.contact||'')===c))return r;}
     return null;}
   function show(step){['authStep1','authStepLogin','authStepSignup'].forEach(function(id){$(id).style.display=id===step?'block':'none'});
-    $('authTitle177').textContent=step==='authStepLogin'?'ورود':(step==='authStepSignup'?'عضویت':'ورود و عضویت');
+    $('authTitle177').textContent=step==='authStepLogin'?'ورود':(step==='authStepSignup'?'عضویت':'ورود / ثبت‌نام');
     $('authSub177').style.display=step==='authStep1'?'block':'none';}
   function open(){var old=$('authModal'); if(old)old.style.display='none';
-    show('authStep1'); $('authMsg').textContent=''; $('authBox').style.display='flex';
+    show('authStep1'); setAuthTab177(true); $('authMsg').textContent=''; $('authBox').style.display='flex';
     setTimeout(function(){$('authContact177').focus()},50);}
   function close(){$('authBox').style.display='none'}
+  var authTab177='phone';
+  function setAuthTab177(phone){authTab177=phone?'phone':'email';var a=$('authTabPhone177'),b=$('authTabEmail177'),i=$('authContact177');if(!a||!b||!i)return;a.style.background=phone?'#0071e3':'#fff';a.style.color=phone?'#fff':'#12233d';a.style.border=phone?'0':'1px solid #cfe6ff';b.style.background=phone?'#fff':'#0071e3';b.style.color=phone?'#12233d':'#fff';b.style.border=phone?'1px solid #cfe6ff':'0';i.type=phone?'tel':'email';i.inputMode=phone?'tel':'email';i.placeholder=phone?'شماره تماس (نام کاربری)':'آدرس ایمیل';i.setAttribute('aria-label',phone?'شماره تماس':'آدرس ایمیل')}
+  if($('authTabPhone177'))$('authTabPhone177').addEventListener('click',function(){setAuthTab177(true);$('authContact177').focus()});
+  if($('authTabEmail177'))$('authTabEmail177').addEventListener('click',function(){setAuthTab177(false);$('authContact177').focus()});
   function loggedIn(rec){
     try{localStorage.setItem(ACTIVE,rec.contact);localStorage.setItem('siteUser',JSON.stringify({name:rec.name,phone:rec.phone||'',email:rec.email||''}))}catch(e){}
     var lbl=$('headerAccountLabel'); if(lbl)lbl.textContent=rec.name||'حساب من';
@@ -3659,7 +3664,7 @@ const wn2=document.getElementById('aiWidthNum');if(wn2&&wr){wn2.addEventListener
 
   $('authStep1').addEventListener('submit',function(e){e.preventDefault();
     contact=norm($('authContact177').value);
-    if(!isEmail(contact)&&!isPhone(contact)){$('authMsg').textContent='ایمیل درست یا شماره موبایل ۱۱ رقمی با ۰۹ وارد کن.';$('authContact177').focus();return;}
+    if(authTab177==='email'&&!isEmail(contact)){$('authMsg').textContent='آدرس ایمیل را صحیح وارد نکرده‌اید.';$('authContact177').focus();return;}if(authTab177==='phone'&&!isPhone(contact)){$('authMsg').textContent='شماره موبایل را صحیح وارد نکرده‌اید.';$('authContact177').focus();return;}
     $('authMsg').textContent='';
     if(findUser(contact)){$('authLoginContact').textContent=contact;$('authLoginMsg').textContent='';$('authLoginPass').value='';show('authStepLogin');setTimeout(function(){$('authLoginPass').focus()},50);}
     else{$('authSignupContact').textContent=contact;$('authSignupMsg').textContent='';
@@ -4461,5 +4466,6 @@ html[data-mode="dark"] body #dzLogoIcon{box-shadow:0 8px 18px -4px rgba(233,196,
 html[data-mode="dark"] body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rgba(233,196,106,.45),0 3px 8px -2px rgba(233,196,106,.32)!important}
 </style>
 <script id="dz-deep-link-stage4">(function(){var q=new URLSearchParams(location.search);var tab=q.get('tab');var ids={meterage:'tabMeterage',tryon:'tabTryon',pattern:'tabPattern'};function go(){if(ids[tab]){var b=document.getElementById(ids[tab]);if(b)b.click()}if(q.get('guide')==='1'){var g=document.getElementById('openMeasureGuideBtn3')||document.getElementById('openMeasureGuideBtn1');if(g)setTimeout(function(){g.click()},350)}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,250)});else setTimeout(go,250)})();</script>
+<style id="dz-auth177-dark">html[data-mode="dark"] #authBox>div{background:#050505!important;color:#F5EFE0!important;border:1px solid rgba(233,196,106,.35)}html[data-mode="dark"] #authBox input{background:#111!important;color:#FFF6D6!important;border-color:rgba(233,196,106,.42)!important}html[data-mode="dark"] #authBox .a177btn{background:#E9C46A!important;color:#000!important}</style>
 </body>
 </html>
