@@ -91,7 +91,7 @@ html[data-mode="dark"] #dayNightToggleBtn{background:#111;color:#F0CD74;border-c
 <button type="button" class="close" onclick="closeLogin()" aria-label="بستن">×</button>
 <div style="direction:ltr;letter-spacing:.65em;font-weight:800;color:#000;text-align:center;margin-bottom:12px">DOZYAR</div><h2 id="authTitle">ورود / ثبت‌نام</h2><p class="muted" id="authHint">برای ادامه وارد حساب خود شوید</p>
 <form id="authForm" onsubmit="authSubmit(event)">
-<div style="display:flex;gap:6px;margin:10px 0"><button type="button" id="tabPhone" class="btn" style="flex:1" onclick="switchTab(true)">با شماره موبایل</button><button type="button" id="tabEmail" class="btn light" style="flex:1" onclick="switchTab(false)">با آدرس ایمیل</button></div><input id="loginId" type="tel" inputmode="tel" placeholder="شماره تماس (نام کاربری)" required>
+<div style="display:flex;gap:6px;margin:10px 0"><button type="button" id="tabPhone" class="btn" style="flex:1" onclick="switchTab(true)">با شماره موبایل</button><button type="button" id="tabEmail" class="btn light" style="flex:1" onclick="switchTab(false)">با آدرس ایمیل</button></div><span id="dzPhonePrefix" dir="ltr" style="display:inline-flex;align-items:center;gap:7px;font-weight:900;color:#0A66E6;margin:2px 0 6px"><svg width="26" height="18" viewBox="0 0 26 18" aria-label="ایران" role="img" style="border-radius:3px;overflow:hidden"><rect width="26" height="6" fill="#239f40"/><rect y="6" width="26" height="6" fill="#fff"/><rect y="12" width="26" height="6" fill="#da0000"/></svg>+98</span><input id="loginId" type="tel" inputmode="tel" placeholder="شماره تماس (نام کاربری)" required>
 <div id="signupFields" style="display:none">
 <input id="signupName" type="text" placeholder="نام و نام خانوادگی *">
 <input id="signupCity" type="text" placeholder="شهری که زندگی می‌کنی *">
@@ -105,7 +105,7 @@ html[data-mode="dark"] #dayNightToggleBtn{background:#111;color:#F0CD74;border-c
 </div></div>
 <script>
 let authStep='check',authContact='';
-function switchTab(p){document.getElementById('tabPhone').className=p?'btn':'btn light';document.getElementById('tabEmail').className=p?'btn light':'btn';var i=document.getElementById('loginId');i.placeholder=p?'شماره تماس (نام کاربری)':'آدرس ایمیل';i.type=p?'tel':'email'}
+function switchTab(p){document.getElementById('tabPhone').className=p?'btn':'btn light';document.getElementById('tabEmail').className=p?'btn light':'btn';var i=document.getElementById('loginId');i.placeholder=p?'912 345 6789':'آدرس ایمیل';i.type=p?'tel':'email';var pf=document.getElementById('dzPhonePrefix');if(pf)pf.style.display=p?'inline-flex':'none'}
 function dzReturnTarget(fallback){try{return sessionStorage.getItem('dozyar_return_to')||fallback||'app.html'}catch(e){return fallback||'app.html'}}
 function openLogin(returnTo){var target=returnTo||(location.pathname.split('/').pop()||'index.html')+location.search+location.hash;try{sessionStorage.setItem('dozyar_return_to',target);if(localStorage.getItem('authToken')||localStorage.getItem('tailoring_active_user_v1')){location.href=target;return}}catch(e){}document.getElementById('loginModal').classList.add('open');if(typeof switchTab==='function')switchTab(true);setTimeout(()=>document.getElementById('loginId').focus(),50)}
 function goApp(e){e.preventDefault();var v=e.target.querySelector('input')?e.target.querySelector('input').value.trim():'';openLogin('app.html');if(v)document.getElementById('loginId').value=v}
@@ -113,7 +113,7 @@ function closeLogin(){document.getElementById('loginModal').classList.remove('op
 async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'خطا پیش آمد');return d}
 async function authSubmit(e){e.preventDefault();const msg=document.getElementById('authMsg');msg.textContent='';
 try{
- if(authStep==='check'){var raw=document.getElementById('loginId').value.trim();if(raw.includes('@')){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw))throw new Error('آدرس ایمیل را صحیح وارد نکرده‌اید.');authContact=raw.toLowerCase()}else{authContact=raw.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[^0-9]/g,'');if(authContact.startsWith('98'))authContact='0'+authContact.slice(2);if(!/^09\d{9}$/.test(authContact))throw new Error('شماره موبایل را صحیح وارد نکرده‌اید.')}
+ if(authStep==='check'){var raw=document.getElementById('loginId').value.trim();if(raw.includes('@')){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw))throw new Error('آدرس ایمیل را صحیح وارد نکرده‌اید.');authContact=raw.toLowerCase()}else{authContact=raw.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[^0-9]/g,'');if(authContact.startsWith('0098'))authContact='0'+authContact.slice(4);else if(authContact.startsWith('98')&&authContact.length===12)authContact='0'+authContact.slice(2);else if(/^9\d{9}$/.test(authContact))authContact='0'+authContact;if(!/^09\d{9}$/.test(authContact))throw new Error('شماره موبایل را صحیح وارد نکرده‌اید.')}
   const d=await api('/api/auth/check',{contact:authContact});
   document.getElementById('loginPass').style.display='block';
   if(d.registered||d.exists){authStep='login';document.getElementById('authTitle').textContent='ورود';document.getElementById('authHint').textContent='خوش برگشتی! رمزت رو بزن.'}

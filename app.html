@@ -3595,7 +3595,7 @@ const wn2=document.getElementById('aiWidthNum');if(wn2&&wr){wn2.addEventListener
 
   <form id="authStep1" novalidate>
     <div style="display:flex;gap:6px;margin:10px 0"><button type="button" id="authTabPhone177" style="flex:1;padding:11px;border:0;border-radius:999px;background:#0071e3;color:#fff;font-family:inherit;font-weight:800;cursor:pointer">با شماره موبایل</button><button type="button" id="authTabEmail177" style="flex:1;padding:11px;border:1px solid #cfe6ff;border-radius:999px;background:#fff;color:#12233d;font-family:inherit;font-weight:800;cursor:pointer">با آدرس ایمیل</button></div>
-    <input id="authContact177" type="tel" inputmode="tel" autocomplete="username" placeholder="شماره تماس (نام کاربری)" aria-label="شماره تماس">
+    <span id="dzPhonePrefix177" dir="ltr" style="display:inline-flex;align-items:center;gap:7px;font-weight:900;color:#0A66E6;margin:2px 0 6px"><svg width="26" height="18" viewBox="0 0 26 18" aria-label="ایران" role="img" style="border-radius:3px;overflow:hidden"><rect width="26" height="6" fill="#239f40"/><rect y="6" width="26" height="6" fill="#fff"/><rect y="12" width="26" height="6" fill="#da0000"/></svg>+98</span><input id="authContact177" type="tel" inputmode="tel" autocomplete="username" placeholder="شماره تماس (نام کاربری)" aria-label="شماره تماس">
     <p id="authMsg" role="alert" style="font-size:13px;color:#d70015;min-height:20px;margin:4px 0"></p>
     <button class="a177btn" type="submit">ادامه</button>
   </form>
@@ -3641,7 +3641,7 @@ const wn2=document.getElementById('aiWidthNum');if(wn2&&wr){wn2.addEventListener
     setTimeout(function(){$('authContact177').focus()},50);}
   function close(){$('authBox').style.display='none'}
   var authTab177='phone';
-  function setAuthTab177(phone){authTab177=phone?'phone':'email';var a=$('authTabPhone177'),b=$('authTabEmail177'),i=$('authContact177');if(!a||!b||!i)return;a.style.background=phone?'#0071e3':'#fff';a.style.color=phone?'#fff':'#12233d';a.style.border=phone?'0':'1px solid #cfe6ff';b.style.background=phone?'#fff':'#0071e3';b.style.color=phone?'#12233d':'#fff';b.style.border=phone?'1px solid #cfe6ff':'0';i.type=phone?'tel':'email';i.inputMode=phone?'tel':'email';i.placeholder=phone?'شماره تماس (نام کاربری)':'آدرس ایمیل';i.setAttribute('aria-label',phone?'شماره تماس':'آدرس ایمیل')}
+  function setAuthTab177(phone){authTab177=phone?'phone':'email';var a=$('authTabPhone177'),b=$('authTabEmail177'),i=$('authContact177');if(!a||!b||!i)return;a.style.background=phone?'#0071e3':'#fff';a.style.color=phone?'#fff':'#12233d';a.style.border=phone?'0':'1px solid #cfe6ff';b.style.background=phone?'#fff':'#0071e3';b.style.color=phone?'#12233d':'#fff';b.style.border=phone?'1px solid #cfe6ff':'0';i.type=phone?'tel':'email';i.inputMode=phone?'tel':'email';i.placeholder=phone?'912 345 6789':'آدرس ایمیل';var pf=$('dzPhonePrefix177');if(pf)pf.style.display=phone?'inline-flex':'none';i.setAttribute('aria-label',phone?'شماره تماس':'آدرس ایمیل')}
   if($('authTabPhone177'))$('authTabPhone177').addEventListener('click',function(){setAuthTab177(true);$('authContact177').focus()});
   if($('authTabEmail177'))$('authTabEmail177').addEventListener('click',function(){setAuthTab177(false);$('authContact177').focus()});
   function loggedIn(rec){
@@ -3663,7 +3663,7 @@ const wn2=document.getElementById('aiWidthNum');if(wn2&&wr){wn2.addEventListener
   document.querySelectorAll('[data-auth-back]').forEach(function(b){b.addEventListener('click',function(){show('authStep1');$('authContact177').focus()})});
 
   $('authStep1').addEventListener('submit',function(e){e.preventDefault();
-    contact=norm($('authContact177').value);
+    contact=norm($('authContact177').value);if(authTab177==='phone'){if(contact.startsWith('+98'))contact='0'+contact.slice(3);else if(contact.startsWith('0098'))contact='0'+contact.slice(4);else if(contact.startsWith('98')&&contact.length===12)contact='0'+contact.slice(2);else if(/^9\d{9}$/.test(contact))contact='0'+contact}
     if(authTab177==='email'&&!isEmail(contact)){$('authMsg').textContent='آدرس ایمیل را صحیح وارد نکرده‌اید.';$('authContact177').focus();return;}if(authTab177==='phone'&&!isPhone(contact)){$('authMsg').textContent='شماره موبایل را صحیح وارد نکرده‌اید.';$('authContact177').focus();return;}
     $('authMsg').textContent='';
     if(findUser(contact)){$('authLoginContact').textContent=contact;$('authLoginMsg').textContent='';$('authLoginPass').value='';show('authStepLogin');setTimeout(function(){$('authLoginPass').focus()},50);}
