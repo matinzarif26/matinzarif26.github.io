@@ -239,7 +239,7 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
         <a href="index.html" class="h-9 px-3 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold flex items-center gap-1.5 hover:opacity-85 transition">خروج از پنل</a>
         <button id="openAuthModalBtn" type="button" class="h-9 px-3 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold flex items-center gap-1.5 hover:opacity-85 transition">
           <i data-lucide="user-round" class="w-3.5 h-3.5"></i>
-          <span id="headerAccountLabel" class="hidden sm:inline">ورود و عضویت</span>
+          <span id="headerAccountLabel" class="hidden sm:inline">ورود به پنل</span>
         </button>
         <button id="dayNightToggleBtn" type="button" class="w-9 h-9 rounded-full ios-well flex items-center justify-center text-ink hover:opacity-80 transition shrink-0" aria-label="تغییر تم روز و شب" title="تغییر حالت روز و شب">
           <i id="dayNightIcon" data-lucide="moon" class="w-4 h-4"></i>
@@ -2589,7 +2589,7 @@ html body #dayNightToggleBtn{box-shadow:0 8px 18px -4px rgba(0,0,0,.45),0 3px 8p
 html body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rgba(37,99,235,.45),0 3px 8px -2px rgba(37,99,235,.35)!important}
 html[data-mode="dark"] body #dzLogoIcon{box-shadow:0 8px 18px -4px rgba(233,196,106,.5),0 3px 8px -2px rgba(233,196,106,.35)!important}
 html[data-mode="dark"] body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rgba(233,196,106,.45),0 3px 8px -2px rgba(233,196,106,.32)!important}
-</style></body></html>`;
+</style><script id="dz-deep-link-stage4">(function(){var q=new URLSearchParams(location.search);var tab=q.get('tab');var ids={meterage:'tabMeterage',tryon:'tabTryon',pattern:'tabPattern'};function go(){if(ids[tab]){var b=document.getElementById(ids[tab]);if(b)b.click()}if(q.get('guide')==='1'){var g=document.getElementById('openMeasureGuideBtn3')||document.getElementById('openMeasureGuideBtn1');if(g)setTimeout(function(){g.click()},350)}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,250)});else setTimeout(go,250)})();</script></body></html>`;
     }
 
     function fmtCm(n) {
@@ -4069,7 +4069,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
   function render(){tabs();$('panel178Body').innerHTML=view==='admin'?renderAdmin():(view==='cart'?renderCart():renderUser());badge();bind()}
   function bind(){
     var ga=$('p178GoAuth');if(ga)ga.onclick=function(){close();var b=$('openAuthModalBtn')||$('authOpen');if(b)b.click()};
-    var lo=$('p178Logout');if(lo)lo.onclick=function(){try{var ev=read('tailoring_events_v182',[]);ev.push({type:'logout',label:'خروج کاربر',contact:localStorage.getItem(ACTIVE)||'',at:new Date().toISOString()});write('tailoring_events_v182',ev)}catch(e){}localStorage.removeItem(ACTIVE);localStorage.removeItem('siteUser');var a=$('authOpen');if(a)a.textContent='ورود و عضویت';var l=$('headerAccountLabel');if(l)l.textContent='ورود و عضویت';render()};
+    var lo=$('p178Logout');if(lo)lo.onclick=function(){try{var ev=read('tailoring_events_v182',[]);ev.push({type:'logout',label:'خروج کاربر',contact:localStorage.getItem(ACTIVE)||'',at:new Date().toISOString()});write('tailoring_events_v182',ev)}catch(e){}localStorage.removeItem(ACTIVE);localStorage.removeItem('siteUser');var a=$('authOpen');if(a)a.textContent='ورود به پنل';var l=$('headerAccountLabel');if(l)l.textContent='ورود به پنل';render()};
     var al=$('p178AdminLogin');if(al)al.onclick=async function(){var ph=normPhone($('admPhone').value),pw=$('admPass').value;var err=$('admErr');if(!/^09\d{9}$/.test(ph)){err.textContent='شماره موبایل درست نیست.';return}if(pw.length<4){err.textContent='رمز حداقل ۴ حرف باشد.';return}var h=await sha(ph+':'+pw);var adm=read(ADMIN,null);if(!adm){write(ADMIN,{phone:ph,hash:h});sessionStorage.setItem('tailoring_admin_session','1');render();return}if(adm.phone===ph&&adm.hash===h){sessionStorage.setItem('tailoring_admin_session','1');render()}else err.textContent='شماره یا رمز مدیریت اشتباه است.'};
     var ao=$('p178AdminLogout');if(ao)ao.onclick=function(){sessionStorage.removeItem('tailoring_admin_session');render()};
     document.querySelectorAll('[data-p178-go]').forEach(function(b){b.onclick=function(){open(b.getAttribute('data-p178-go'))}});

@@ -73,15 +73,15 @@ html[data-mode="dark"] #dayNightToggleBtn{background:#111;color:#F0CD74;border-c
 </style></head><body><div class="dz-decor" aria-hidden="true" style="width:340px;height:340px;top:30%;left:-120px"></div><div class="dz-decor" aria-hidden="true" style="width:280px;height:280px;top:8%;right:-140px"></div><div class="dz-decor" aria-hidden="true" style="width:240px;height:240px;top:62%;right:-110px"></div>
 <header><div class="wrap nav">
 <a class="logo" href="index.html"><span id="dzLogoIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></span><span>دوزیار</span></a>
-<nav class="menu"><a href="index.html#features">بخش‌ها</a><a href="index.html#guide">راهنمای اندازه‌گیری</a><a href="subscriptions.html">اشتراک‌ها</a><a href="index.html#faq">پرسش‌ها</a></nav>
-<div class="actions"><a class="btn light" href="subscriptions.html">اشتراک</a><button id="dayNightToggleBtn" type="button" aria-label="تغییر حالت روز و شب" title="تغییر حالت روز و شب">☾</button><button type="button" class="btn" onclick="openLogin()">ورود به پنل</button></div>
+<nav class="menu"><a href="index.html#features">بخش‌ها</a><a href="app.html?tab=pattern&guide=1">راهنمای اندازه‌گیری</a><a href="subscriptions.html">اشتراک‌ها</a><a href="index.html#faq">پرسش‌ها</a></nav>
+<div class="actions"><a class="btn light" href="subscriptions.html">اشتراک</a><button id="dayNightToggleBtn" type="button" aria-label="تغییر حالت روز و شب" title="تغییر حالت روز و شب">☾</button><button type="button" class="btn" onclick="openLogin('app.html')">ورود به پنل</button></div>
 </div></header>
 <main class="wrap">
 <div class="hero"><div>
 <span class="pill">متراژ پارچه • پرو مجازی • الگوساز</span>
 <h1>خیاطی رو ساده، سریع و دقیق انجام بده</h1>
 <p class="lead">عکس لباس رو بده، متراژ پارچه رو بگیر؛ لباس رو روی خودت یا مانکن ببین؛ بعد الگوی دقیقش رو بساز و چاپ کن. هر سه بخش توی یک جا، کنار هم.</p>
-<p><button type="button" class="btn gold" onclick="openLogin()" style="font-size:19px;padding:14px 36px">شروع رایگان</button>
+<p><button type="button" class="btn gold" onclick="openLogin('app.html')" style="font-size:19px;padding:14px 36px">شروع رایگان</button>
 <a class="btn light" href="#features">دیدن بخش‌ها</a></p>
 <p class="muted">بدون نصب؛ مستقیم از مرورگر گوشی یا کامپیوتر.</p></div>
 <div class="hero-card"><div class="phone"><div class="screen">
@@ -89,30 +89,30 @@ html[data-mode="dark"] #dayNightToggleBtn{background:#111;color:#F0CD74;border-c
 <div class="row">📐 <b>متراژ پارچه</b><br><span class="muted">چند متر پارچه لازم داری؟</span></div>
 <div class="row">👗 <b>پرو مجازی</b><br><span class="muted">لباس رو قبل از دوخت ببین.</span></div>
 <div class="row">✂️ <b>الگوساز</b><br><span class="muted">الگوی دقیق با اندازه‌های خودت.</span></div>
-<button type="button" class="btn" onclick="openLogin()" style="display:block;width:100%;text-align:center">ورود به پنل</button>
+<button type="button" class="btn" onclick="openLogin('app.html')" style="display:block;width:100%;text-align:center">ورود به پنل</button>
 </div></div></div></div>
 
-<nav class="quick"><a href="app.html">📐 متراژ پارچه</a><a href="app.html">👗 پرو مجازی</a><a href="app.html">✂️ الگوساز</a><a href="#guide">📏 راهنمای اندازه‌گیری</a><a href="subscriptions.html">⭐ اشتراک‌ها</a><a href="panel.html">👤 پنل من</a></nav>
+<nav class="quick"><a href="app.html?tab=meterage">📐 متراژ پارچه</a><a href="app.html?tab=tryon">👗 پرو مجازی</a><a href="app.html?tab=pattern">✂️ الگوساز</a><a href="app.html?tab=pattern&guide=1">📏 راهنمای اندازه‌گیری</a><a href="subscriptions.html">⭐ اشتراک‌ها</a><a href="panel.html">👤 پنل شخصی</a></nav>
 
 <section id="features"><div class="center"><span class="pill">سه بخش، یک اپ</span><h2>هر کاری داری، از همین‌جا شروع می‌شه</h2>
 <p class="muted">بین بخش‌ها آزادانه جابه‌جا شو؛ اندازه‌ها و عکس‌ها با هم به اشتراک گذاشته می‌شن.</p></div>
 <div class="tabs"><button type="button" class="tab active" onclick="showTab(0,this)">متراژ پارچه</button><button type="button" class="tab" onclick="showTab(1,this)">پرو مجازی</button><button type="button" class="tab" onclick="showTab(2,this)">الگوساز</button></div>
-<div class="panel active"><div class="card center"><h3>📐 متراژ پارچه</h3><p>عکس مدل رو بده و عرض پارچه رو انتخاب کن؛ متراژ لازم با درنظرگرفتن آب‌رفت، حاشیه و تکرار نقش پارچه حساب می‌شه.</p><a class="btn" href="app.html">حساب کردن متراژ</a></div></div>
-<div class="panel"><div class="card center"><h3>👗 پرو مجازی</h3><p>لباس رو روی عکس خودت یا روی مانکن با اندازه‌ها و ایراد‌های اندامی خودت ببین، قبل از اینکه پارچه رو قیچی بزنی.</p><a class="btn" href="app.html">دیدن پرو مجازی</a></div></div>
-<div class="panel"><div class="card center"><h3>✂️ الگوساز</h3><p>با اندازه‌های خودت الگوی بالاتنه، آستین، دامن و شلوار بساز و برای چاپ A4 یا فایل خروجی بگیر.</p><a class="btn" href="app.html">ساختن الگو</a></div></div>
+<div class="panel active"><div class="card center"><h3>📐 متراژ پارچه</h3><p>عکس مدل رو بده و عرض پارچه رو انتخاب کن؛ متراژ لازم با درنظرگرفتن آب‌رفت، حاشیه و تکرار نقش پارچه حساب می‌شه.</p><a class="btn" href="app.html?tab=meterage">حساب کردن متراژ</a></div></div>
+<div class="panel"><div class="card center"><h3>👗 پرو مجازی</h3><p>لباس رو روی عکس خودت یا روی مانکن با اندازه‌ها و ایراد‌های اندامی خودت ببین، قبل از اینکه پارچه رو قیچی بزنی.</p><a class="btn" href="app.html?tab=tryon">دیدن پرو مجازی</a></div></div>
+<div class="panel"><div class="card center"><h3>✂️ الگوساز</h3><p>با اندازه‌های خودت الگوی بالاتنه، آستین، دامن و شلوار بساز و برای چاپ A4 یا فایل خروجی بگیر.</p><a class="btn" href="app.html?tab=pattern">ساختن الگو</a></div></div>
 </section>
 
 <section><div class="center"><span class="pill">اشتراک‌ها</span><h2>از رایگان شروع کن</h2></div>
 <div class="grid">
-<div class="card"><h3>رایگان</h3><div class="price">رایگان</div><ul><li>متراژ پارچه</li><li>راهنمای اندازه‌گیری</li><li>الگوساز پایه</li></ul><a class="btn light" href="app.html">شروع رایگان</a></div>
-<div class="card pop"><span class="pill">پیشنهاد ما</span><h3>پرو</h3><div class="price">به‌زودی</div><ul><li>همه امکانات رایگان</li><li>پرو مجازی بیشتر</li><li>خروجی‌های کامل الگو</li></ul><a class="btn" href="subscriptions.html">دیدن اشتراک پرو</a></div>
-<div class="card"><h3>پرومکس</h3><div class="price">به‌زودی</div><ul><li>همه امکانات پرو</li><li>استفاده حرفه‌ای خیاطی</li><li>پشتیبانی سریع‌تر</li></ul><a class="btn light" href="subscriptions.html">دیدن پرومکس</a></div>
+<div class="card"><h3>رایگان</h3><div class="price">رایگان</div><ul><li>متراژ پارچه</li><li>راهنمای اندازه‌گیری</li><li>الگوساز پایه</li></ul><a class="btn light" href="app.html?tab=meterage">شروع رایگان</a></div>
+<div class="card pop"><span class="pill">پیشنهاد ما</span><h3>پرو</h3><div class="price">به‌زودی</div><ul><li>همه امکانات رایگان</li><li>پرو مجازی بیشتر</li><li>خروجی‌های کامل الگو</li></ul><a class="btn" href="checkout.html?plan=pro">دیدن اشتراک پرو</a></div>
+<div class="card"><h3>پرومکس</h3><div class="price">به‌زودی</div><ul><li>همه امکانات پرو</li><li>استفاده حرفه‌ای خیاطی</li><li>پشتیبانی سریع‌تر</li></ul><a class="btn light" href="checkout.html?plan=promax">دیدن پرومکس</a></div>
 </div></section>
 
 <section id="guide"><div class="grid" style="grid-template-columns:1fr 1fr;align-items:center">
 <div><span class="pill">راهنمای اندازه‌گیری</span><h2>اندازه‌گیری درست، الگوی درست</h2>
 <p class="lead">راهنمای تصویری قدم‌به‌قدم داخل اپ هست؛ از دور گردن تا کمر تا زمین، دقیقاً نشون می‌ده متر کجا قرار بگیره.</p>
-<a class="btn" href="app.html">باز کردن راهنما در اپ</a></div>
+<a class="btn" href="app.html?tab=pattern&guide=1">باز کردن راهنما در اپ</a></div>
 <div class="card"><h3>قبل از شروع</h3><ul><li>متر نواری نرم استفاده کن.</li><li>اندازه‌ها رو روی لباس نازک بگیر.</li><li>متر رو نه شل بگیر، نه سفت.</li><li>برای هر اندازه، راهنمای همون بخش رو ببین.</li></ul></div>
 </div></section>
 
@@ -129,9 +129,9 @@ html[data-mode="dark"] #dayNightToggleBtn{background:#111;color:#F0CD74;border-c
 
 <footer><div class="wrap foot">
 <div><div class="logo" style="color:#fff">دوزیار</div><p>متراژ پارچه، پرو مجازی و الگوساز؛ ساده، سریع و دقیق.</p></div>
-<div><h3>دسترسی سریع</h3><a href="app.html">ورود به پنل</a><a href="subscriptions.html">اشتراک‌ها</a><a href="panel.html">پنل کاربری</a></div>
-<div><h3>راهنما</h3><a href="index.html#guide">راهنمای اندازه‌گیری</a><a href="index.html#faq">پرسش‌های پرتکرار</a><a href="index.html#features">معرفی بخش‌ها</a></div>
-<div><h3>حساب کاربری</h3><a href="panel.html">پنل من</a><a href="checkout.html">پرداخت</a><a href="index.html">صفحه اصلی</a></div>
+<div><h3>دسترسی سریع</h3><button type="button" onclick="openLogin('app.html')" style="background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0">ورود به پنل</button><a href="subscriptions.html">اشتراک‌ها</a><a href="panel.html">پنل شخصی</a></div>
+<div><h3>راهنما</h3><a href="app.html?tab=pattern&guide=1">راهنمای اندازه‌گیری</a><a href="index.html#faq">پرسش‌های پرتکرار</a><a href="index.html#features">معرفی بخش‌ها</a></div>
+<div><h3>حساب کاربری</h3><a href="panel.html">پنل شخصی</a><a href="checkout.html">تسویه</a><a href="payment-result.html">نتیجهٔ پرداخت</a><a href="index.html">صفحه اصلی</a></div>
 </div><div class="wrap" style="margin-top:28px;opacity:.75">© دوزیار</div></footer>
 <div class="modal" id="loginModal" role="dialog" aria-modal="true"><div class="modal-box">
 <button type="button" class="close" onclick="closeLogin()" aria-label="بستن">×</button>
@@ -152,27 +152,29 @@ html[data-mode="dark"] #dayNightToggleBtn{background:#111;color:#F0CD74;border-c
 <script>
 let authStep='check',authContact='';
 function switchTab(p){document.getElementById('tabPhone').className=p?'btn':'btn light';document.getElementById('tabEmail').className=p?'btn light':'btn';var i=document.getElementById('loginId');i.placeholder=p?'شماره تماس (نام کاربری)':'آدرس ایمیل';i.type=p?'tel':'email'}
-function openLogin(){document.getElementById('loginModal').classList.add('open');setTimeout(()=>document.getElementById('loginId').focus(),50)}
+function dzReturnTarget(fallback){try{return sessionStorage.getItem('dozyar_return_to')||fallback||'app.html'}catch(e){return fallback||'app.html'}}
+function openLogin(returnTo){var target=returnTo||(location.pathname.split('/').pop()||'index.html')+location.search+location.hash;try{sessionStorage.setItem('dozyar_return_to',target);if(localStorage.getItem('authToken')||localStorage.getItem('tailoring_active_user_v1')){location.href=target;return}}catch(e){}document.getElementById('loginModal').classList.add('open');if(typeof switchTab==='function')switchTab(true);setTimeout(()=>document.getElementById('loginId').focus(),50)}
+function goApp(e){e.preventDefault();var v=e.target.querySelector('input')?e.target.querySelector('input').value.trim():'';openLogin('app.html');if(v)document.getElementById('loginId').value=v}
 function closeLogin(){document.getElementById('loginModal').classList.remove('open')}
 async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'خطا پیش آمد');return d}
 async function authSubmit(e){e.preventDefault();const msg=document.getElementById('authMsg');msg.textContent='';
 try{
- if(authStep==='check'){authContact=document.getElementById('loginId').value.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[^0-9]/g,'');if(!/^09\d{9}$/.test(authContact))throw new Error('شماره تماس درست نیست؛ مثل 09123456789 بزن.');
+ if(authStep==='check'){var raw=document.getElementById('loginId').value.trim();if(raw.includes('@')){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw))throw new Error('آدرس ایمیل را صحیح وارد نکرده‌اید.');authContact=raw.toLowerCase()}else{authContact=raw.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[^0-9]/g,'');if(authContact.startsWith('98'))authContact='0'+authContact.slice(2);if(!/^09\d{9}$/.test(authContact))throw new Error('شماره موبایل را صحیح وارد نکرده‌اید.')}}
   const d=await api('/api/auth/check',{contact:authContact});
   document.getElementById('loginPass').style.display='block';
   if(d.registered||d.exists){authStep='login';document.getElementById('authTitle').textContent='ورود';document.getElementById('authHint').textContent='خوش برگشتی! رمزت رو بزن.'}
   else{authStep='signup';document.getElementById('signupFields').style.display='block';document.getElementById('authTitle').textContent='عضویت';document.getElementById('authHint').textContent='تازه‌ای؛ همهٔ جاخالی‌ها رو کامل پر کن و یه رمز انتخاب کن.'}
   document.getElementById('authBtn').textContent=authStep==='login'?'ورود':'ثبت‌نام و ورود';return}
  if(authStep==='login'){const d=await api('/api/auth/login',{contact:authContact,password:document.getElementById('loginPass').value});
-  if(d.token)localStorage.setItem('authToken',d.token);location.href='app.html';return}
+  if(d.token)localStorage.setItem('authToken',d.token);var dzTarget=dzReturnTarget('app.html');try{sessionStorage.removeItem('dozyar_return_to')}catch(e){}location.href=dzTarget;return}
  const v=id=>document.getElementById(id).value.trim();
  const ship={name:v('signupName'),phone:authContact,city:v('signupCity'),address:v('signupAddress'),postal:v('signupPostal').replace(/[^0-9]/g,''),birth:v('signupBirth')};
  if(!ship.name||!ship.city||!ship.address||ship.postal.length!==10||!ship.birth||!document.getElementById('loginPass').value)throw new Error('همهٔ جاخالی‌ها رو کامل پر کن؛ کد پستی هم ۱۰ رقم باشه.');
  const d=await api('/api/auth/register',{contact:authContact,name:ship.name,phone:ship.phone,city:ship.city,address:ship.address,postal:ship.postal,birth:ship.birth,password:document.getElementById('loginPass').value});
  localStorage.setItem('tailoring_shipping_v1',JSON.stringify(ship));
- if(d.token)localStorage.setItem('authToken',d.token);location.href='app.html';
+ if(d.token)localStorage.setItem('authToken',d.token);var dzTarget2=dzReturnTarget('app.html');try{sessionStorage.removeItem('dozyar_return_to')}catch(e){}location.href=dzTarget2;
 }catch(err){msg.textContent=err.message}}
-document.getElementById('loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')closeLogin()});
+document.getElementById('loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')closeLogin()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLogin()});
 </script><style>button,a,[role="button"],.ios-pill{transition:transform .18s cubic-bezier(.34,1.56,.64,1)!important}button:hover,a:hover,[role="button"]:hover,.ios-pill:hover{transform:translateY(-1px) scale(1.04)!important}button:active,a:active,[role="button"]:active{transform:scale(.98)!important}</style>
 
 <script id="dz-landing-theme-script">(function(){var b=document.getElementById('dayNightToggleBtn');function paint(){if(b)b.textContent=document.documentElement.getAttribute('data-mode')==='dark'?'☀':'☾'}paint();if(b)b.addEventListener('click',function(){var m=document.documentElement.getAttribute('data-mode')==='dark'?'light':'dark';document.documentElement.setAttribute('data-mode',m);try{localStorage.setItem('dozyar_theme_v1',m)}catch(e){}paint()})})();</script>
