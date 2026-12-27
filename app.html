@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-mode="light">
 <head>
+<script>(function(){try{var m=localStorage.getItem('dozyar_theme_v1');if(m==='dark'||m==='light')document.documentElement.setAttribute('data-mode',m)}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/vendor/fonts/webfonts/Vazirmatn-Regular.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/vendor/fonts/webfonts/Vazirmatn-ExtraBold.woff2">
@@ -180,7 +181,29 @@
 .ai-width-btn:active,.ai-pattern-btn:active,.ai-fabric-btn:active,#quickRefGarmentChips button:active{background:#dbeafe!important}
 .ai-width-btn.active,.ai-pattern-btn.active,.ai-fabric-btn.active,#quickRefGarmentChips button.active{background:#bfdbfe!important;border-color:#1d4ed8!important;color:#1e3a8a!important}
 </style>
-</head>
+
+<style id="dz-theme-stage1">
+html[data-mode="dark"] .primary-btn{color:#000!important}
+html[data-mode="dark"] .hero-card{background:linear-gradient(135deg,#151005 0%,#2A1C06 100%)!important;border:1px solid rgba(233,196,106,.45);color:#FFF6D6}
+html[data-mode="dark"] .hero-card .bg-white{background:#E9C46A!important;color:#000!important}
+html[data-mode="dark"] input[type="range"],html[data-mode="dark"] input[type=range].measure-slider{accent-color:#E9C46A!important}
+html[data-mode="dark"] .ai-width-btn,html[data-mode="dark"] .ai-pattern-btn,html[data-mode="dark"] .ai-fabric-btn,html[data-mode="dark"] #quickRefGarmentChips button{background:#111!important;color:#F5EFE0!important;border-color:rgba(233,196,106,.4)!important}
+html[data-mode="dark"] .ai-width-btn.active,html[data-mode="dark"] .ai-pattern-btn.active,html[data-mode="dark"] .ai-fabric-btn.active,html[data-mode="dark"] #quickRefGarmentChips button.active{background:#E9C46A!important;border-color:#F0CD74!important;color:#000!important}
+html[data-mode="dark"] input,html[data-mode="dark"] select,html[data-mode="dark"] textarea{background:#111!important;color:#FFF6D6!important;border-color:rgba(233,196,106,.42)!important}
+html[data-mode="dark"] input::placeholder,html[data-mode="dark"] textarea::placeholder{color:#B8AD93!important}
+html[data-mode="dark"] .bg-white{background:#111!important;color:#F5EFE0!important}
+html[data-mode="dark"] .bg-blue-600,html[data-mode="dark"] .bg-blue-100{background:#E9C46A!important;color:#000!important}
+html[data-mode="dark"] .border-blue-600{border-color:#E9C46A!important}
+html[data-mode="dark"] #panel178>div{background:#050505!important;color:#F5EFE0!important;border:1px solid rgba(233,196,106,.35)}
+html[data-mode="dark"] #panel178 .p178tab,html[data-mode="dark"] #panel178 .p178btn2,html[data-mode="dark"] #panel178Close{background:#111!important;color:#F5EFE0!important;border-color:rgba(233,196,106,.42)!important}
+html[data-mode="dark"] #panel178 .p178tab.on,html[data-mode="dark"] #panel178 .p178btn{background:#E9C46A!important;color:#000!important;border-color:#E9C46A!important}
+html[data-mode="dark"] #panel178 .p178card{background:#0D0D0D!important;color:#F5EFE0!important;border-color:rgba(233,196,106,.3)!important}
+html[data-mode="dark"] #panel178 .p178inp,html[data-mode="dark"] #panel178 select,html[data-mode="dark"] #panel178 input{background:#111!important;color:#FFF6D6!important;border-color:rgba(233,196,106,.42)!important}
+html[data-mode="dark"] #panel178 th,html[data-mode="dark"] #panel178 td{border-bottom-color:rgba(233,196,106,.18)!important}
+html[data-mode="dark"] .p178navbtn{background:rgba(233,196,106,.16)!important;color:#F0CD74!important}
+html[data-mode="dark"] #authBox>div>h3{background:#050505!important;color:#F5EFE0!important}
+html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to right,rgba(233,196,106,.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(233,196,106,.09) 1px,transparent 1px)}
+</style></head>
 <body class="min-h-screen pb-16">
 
   <!-- Ultra-Clean iOS Frosted Header -->
@@ -1076,7 +1099,7 @@
   <script>
     // ---- Utilities ----
     let toastTimer = null;
-    let currentMode = 'light';
+    let currentMode = document.documentElement.getAttribute('data-mode')==='dark' ? 'dark' : 'light';
 
     function toFaDigits(str) {
       const fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
@@ -1096,20 +1119,21 @@
 
     function getThemeColors() {
       return currentMode === 'dark'
-        ? { primary: '#0A84FF', primarySoft: 'rgba(10,132,255,0.16)', secondary: '#5AC8FA', cutRed: '#FF453A', appleGreen: '#30D158', text: '#F5F5F7', grid: '#3A3A3C' }
+        ? { primary: '#E9C46A', primarySoft: 'rgba(233,196,106,0.16)', secondary: '#D9A849', cutRed: '#FF453A', appleGreen: '#30D158', text: '#F5EFE0', grid: '#3A3325' }
         : { primary: '#0071E3', primarySoft: 'rgba(0,113,227,0.08)', secondary: '#0066CC', cutRed: '#FF3B30', appleGreen: '#248A3D', text: '#1D1D1F', grid: '#D2D2D7' };
     }
 
     // ---- Day / Night Toggle ----
+    (function dzThemeIconInit(){var i=document.getElementById('dayNightIcon');if(i)i.setAttribute('data-lucide',currentMode==='dark'?'sun':'moon')})();
     document.getElementById('dayNightToggleBtn').addEventListener('click', () => {
       currentMode = currentMode === 'light' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-mode', currentMode);
+      document.documentElement.setAttribute('data-mode', currentMode); try{localStorage.setItem('dozyar_theme_v1',currentMode)}catch(e){}
       const iconEl = document.getElementById('dayNightIcon');
       iconEl.setAttribute('data-lucide', currentMode === 'light' ? 'moon' : 'sun');
       if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
       renderPatternModule();
     renderAiHistory();
-      showToast(currentMode === 'light' ? 'تم روز آیفون فعال شد' : 'تم شب آیفون فعال شد');
+      showToast(currentMode === 'light' ? 'حالت روز فعال شد' : 'حالت شب سیاه‌وطلایی فعال شد');
     });
 
     // ---- Tab Navigation ----
