@@ -90,7 +90,7 @@ html[data-mode="dark"] #dayNightToggleBtn{background:#111;color:#F0CD74;border-c
 <div class="modal" id="loginModal" role="dialog" aria-modal="true"><div class="modal-box">
 <button type="button" class="close" onclick="closeLogin()" aria-label="بستن">×</button>
 <div style="direction:ltr;letter-spacing:.65em;font-weight:800;color:#000;text-align:center;margin-bottom:12px">DOZYAR</div><h2 id="authTitle">ورود / ثبت‌نام</h2><p class="muted" id="authHint">برای ادامه وارد حساب خود شوید</p>
-<form id="authForm" onsubmit="authSubmit(event)">
+<form id="authForm" novalidate onsubmit="authSubmit(event)">
 <div style="display:flex;gap:6px;margin:10px 0"><button type="button" id="tabPhone" class="btn" style="flex:1" onclick="switchTab(true)">با شماره موبایل</button><button type="button" id="tabEmail" class="btn light" style="flex:1" onclick="switchTab(false)">با آدرس ایمیل</button></div><span id="dzPhonePrefix" dir="ltr" style="display:inline-flex;align-items:center;gap:7px;font-weight:900;color:#0A66E6;margin:2px 0 6px"><svg width="26" height="18" viewBox="0 0 26 18" aria-label="ایران" role="img" style="border-radius:3px;overflow:hidden"><rect width="26" height="6" fill="#239f40"/><rect y="6" width="26" height="6" fill="#fff"/><rect y="12" width="26" height="6" fill="#da0000"/></svg>+98</span><input id="loginId" type="tel" inputmode="tel" placeholder="شماره تماس (نام کاربری)" required>
 <div id="signupFields" style="display:none">
 <input id="signupName" type="text" placeholder="نام و نام خانوادگی *">
