@@ -58,11 +58,23 @@ html[data-mode="dark"] .note{background:rgba(233,196,106,.13);border-color:rgba(
 html[data-mode="dark"] input,html[data-mode="dark"] select,html[data-mode="dark"] textarea{background:#111!important;color:#FFF6D6!important;border-color:rgba(233,196,106,.45)!important}
 html[data-mode="dark"] input::placeholder{color:#B8AD93}
 html[data-mode="dark"] .modal-box{background-image:linear-gradient(180deg,#0A0A0A,#111),linear-gradient(135deg,#E9C46A,transparent 40%,transparent 60%,#E9C46A)}
-</style></head><body>
+</style>
+<style id="dz-landing-stage2">
+body{overflow-x:hidden}
+.dz-decor{position:fixed;z-index:0;pointer-events:none;opacity:.15;border-radius:50%;background:#0071e3;filter:blur(70px)}
+html[data-mode="dark"] .dz-decor{background:#E9C46A}
+header,main,footer{position:relative;z-index:1}
+.logo{display:inline-flex;align-items:center;gap:10px}
+#dzLogoIcon{width:36px;height:36px;border-radius:12px;background:#0071E3;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+html[data-mode="dark"] #dzLogoIcon{background:#E9C46A;color:#000}
+#dzLogoIcon svg{width:18px;height:18px}
+#dayNightToggleBtn{width:40px;height:40px;border-radius:50%;border:1px solid #cfe6ff;background:#fff;color:#12233d;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-size:18px;flex:0 0 auto}
+html[data-mode="dark"] #dayNightToggleBtn{background:#111;color:#F0CD74;border-color:rgba(233,196,106,.45)}
+</style></head><body><div class="dz-decor" aria-hidden="true" style="width:340px;height:340px;top:30%;left:-120px"></div><div class="dz-decor" aria-hidden="true" style="width:280px;height:280px;top:8%;right:-140px"></div><div class="dz-decor" aria-hidden="true" style="width:240px;height:240px;top:62%;right:-110px"></div>
 <header><div class="wrap nav">
-<a class="logo" href="index.html">دوزیار</a>
+<a class="logo" href="index.html"><span id="dzLogoIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></span><span>دوزیار</span></a>
 <nav class="menu"><a href="index.html#features">بخش‌ها</a><a href="index.html#guide">راهنمای اندازه‌گیری</a><a href="subscriptions.html">اشتراک‌ها</a><a href="index.html#faq">پرسش‌ها</a></nav>
-<div class="actions"><a class="btn light" href="subscriptions.html">اشتراک</a><button type="button" class="btn" onclick="openLogin()">ورود به پنل</button></div>
+<div class="actions"><a class="btn light" href="subscriptions.html">اشتراک</a><button id="dayNightToggleBtn" type="button" aria-label="تغییر حالت روز و شب" title="تغییر حالت روز و شب">☾</button><button type="button" class="btn" onclick="openLogin()">ورود به پنل</button></div>
 </div></header>
 <main class="wrap">
 <div class="hero"><div>
@@ -162,4 +174,5 @@ try{
 }catch(err){msg.textContent=err.message}}
 document.getElementById('loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')closeLogin()});
 </script><style>button,a,[role="button"],.ios-pill{transition:transform .18s cubic-bezier(.34,1.56,.64,1)!important}button:hover,a:hover,[role="button"]:hover,.ios-pill:hover{transform:translateY(-1px) scale(1.04)!important}button:active,a:active,[role="button"]:active{transform:scale(.98)!important}</style>
-</body></html>
+
+<script id="dz-landing-theme-script">(function(){var b=document.getElementById('dayNightToggleBtn');function paint(){if(b)b.textContent=document.documentElement.getAttribute('data-mode')==='dark'?'☀':'☾'}paint();if(b)b.addEventListener('click',function(){var m=document.documentElement.getAttribute('data-mode')==='dark'?'light':'dark';document.documentElement.setAttribute('data-mode',m);try{localStorage.setItem('dozyar_theme_v1',m)}catch(e){}paint()})})();</script></body></html>
