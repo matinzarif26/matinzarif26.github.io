@@ -89,4 +89,12 @@ function closeLogin(){document.getElementById('loginModal').classList.remove('op
 function goApp(e){e.preventDefault();location.href='app.html'}
 document.getElementById('loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')closeLogin()});
 (function(){var p=new URLSearchParams(location.search).get('plan');var names={pro:'اشتراک پرو',promax:'اشتراک پرومکس'};if(names[p])document.getElementById('planName').textContent=names[p];})();
-</script></body></html>
+</script>
+<style id="dz-shadow-stage3">
+html body *,html body *:hover,html body *:active,html body *:focus{box-shadow:none!important}
+html body #dzLogoIcon{box-shadow:0 8px 18px -4px rgba(37,99,235,.55),0 3px 8px -2px rgba(37,99,235,.40)!important}
+html body #dayNightToggleBtn{box-shadow:0 8px 18px -4px rgba(0,0,0,.45),0 3px 8px -2px rgba(0,0,0,.35)!important}
+html body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rgba(37,99,235,.45),0 3px 8px -2px rgba(37,99,235,.35)!important}
+html[data-mode="dark"] body #dzLogoIcon{box-shadow:0 8px 18px -4px rgba(233,196,106,.5),0 3px 8px -2px rgba(233,196,106,.35)!important}
+html[data-mode="dark"] body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rgba(233,196,106,.45),0 3px 8px -2px rgba(233,196,106,.32)!important}
+</style></body></html>

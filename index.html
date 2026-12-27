@@ -175,4 +175,12 @@ try{
 document.getElementById('loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')closeLogin()});
 </script><style>button,a,[role="button"],.ios-pill{transition:transform .18s cubic-bezier(.34,1.56,.64,1)!important}button:hover,a:hover,[role="button"]:hover,.ios-pill:hover{transform:translateY(-1px) scale(1.04)!important}button:active,a:active,[role="button"]:active{transform:scale(.98)!important}</style>
 
-<script id="dz-landing-theme-script">(function(){var b=document.getElementById('dayNightToggleBtn');function paint(){if(b)b.textContent=document.documentElement.getAttribute('data-mode')==='dark'?'☀':'☾'}paint();if(b)b.addEventListener('click',function(){var m=document.documentElement.getAttribute('data-mode')==='dark'?'light':'dark';document.documentElement.setAttribute('data-mode',m);try{localStorage.setItem('dozyar_theme_v1',m)}catch(e){}paint()})})();</script></body></html>
+<script id="dz-landing-theme-script">(function(){var b=document.getElementById('dayNightToggleBtn');function paint(){if(b)b.textContent=document.documentElement.getAttribute('data-mode')==='dark'?'☀':'☾'}paint();if(b)b.addEventListener('click',function(){var m=document.documentElement.getAttribute('data-mode')==='dark'?'light':'dark';document.documentElement.setAttribute('data-mode',m);try{localStorage.setItem('dozyar_theme_v1',m)}catch(e){}paint()})})();</script>
+<style id="dz-shadow-stage3">
+html body *,html body *:hover,html body *:active,html body *:focus{box-shadow:none!important}
+html body #dzLogoIcon{box-shadow:0 8px 18px -4px rgba(37,99,235,.55),0 3px 8px -2px rgba(37,99,235,.40)!important}
+html body #dayNightToggleBtn{box-shadow:0 8px 18px -4px rgba(0,0,0,.45),0 3px 8px -2px rgba(0,0,0,.35)!important}
+html body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rgba(37,99,235,.45),0 3px 8px -2px rgba(37,99,235,.35)!important}
+html[data-mode="dark"] body #dzLogoIcon{box-shadow:0 8px 18px -4px rgba(233,196,106,.5),0 3px 8px -2px rgba(233,196,106,.35)!important}
+html[data-mode="dark"] body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rgba(233,196,106,.45),0 3px 8px -2px rgba(233,196,106,.32)!important}
+</style></body></html>
