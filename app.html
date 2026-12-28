@@ -876,6 +876,7 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
                 خروجی صنعتی (DXF)
               </button>
             </div>
+            <p class="text-xs text-slate-500">SVG برای برنامه‌های طراحی و DXF برای دستگاه برش و برنامه‌های صنعتی است.</p>
           </div>
         </div>
 
@@ -4191,7 +4192,7 @@ document.querySelectorAll('button').forEach(b=>{if(!b.getAttribute('aria-label')
 <script>
 document.querySelectorAll('[data-v185tab]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.getAttribute('data-v185tab'));if(t){t.click();window.scrollTo({top:0,behavior:'smooth'})}})});
 // BUG-09 strengthen: clamp on input end for any paired number/range, incl. min/max attrs
-document.addEventListener('blur',function(e){var t=e.target;if(t&&t.type==='number'){var v=parseFloat(t.value);if(isNaN(v))return;var lo=parseFloat(t.min),hi=parseFloat(t.max);if(!isNaN(lo))v=Math.max(lo,v);if(!isNaN(hi))v=Math.min(hi,v);if(v!==parseFloat(t.value)){if(window.showToast)showToast('این اندازه خارج از بازه مجاز بود و به نزدیک‌ترین مقدار برگشت.');t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}}},true);
+document.addEventListener('blur',function(e){var t=e.target;if(t&&t.type==='number'){var v=parseFloat(t.value);if(isNaN(v)){if(window.showToast)showToast('این اندازه خالی است؛ یک عدد وارد کن.');return;}var lo=parseFloat(t.min),hi=parseFloat(t.max);if(!isNaN(lo))v=Math.max(lo,v);if(!isNaN(hi))v=Math.min(hi,v);if(v!==parseFloat(t.value)){if(window.showToast)showToast('این اندازه خارج از بازه مجاز بود و به نزدیک‌ترین مقدار برگشت.');t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}}},true);
 // a11y: labels for icon-only buttons added dynamically too
 function v185Label(){document.querySelectorAll('button').forEach(function(b){if(!b.getAttribute('aria-label')){var t=(b.textContent||'').trim();b.setAttribute('aria-label',t?t.slice(0,60):(b.title||'دکمه'))}})}
 v185Label();setTimeout(v185Label,1600);
