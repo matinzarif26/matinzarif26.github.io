@@ -1445,6 +1445,9 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
       let factor = 1.0;
       if (sharedProject.patternType === 'striped' || sharedProject.patternType === 'floral') factor += 0.08;
       else if (sharedProject.patternType === 'plaid' || sharedProject.patternType === 'directional') factor += 0.14;
+      else if (sharedProject.patternType === 'bordered_one') factor += 0.18;
+      else if (sharedProject.patternType === 'bordered_both') factor += 0.28;
+      if (['گیپور','دانتل ساده','دانتل کار‌شده','دانتل کارشده'].includes(window.__fabricType || '') && !String(sharedProject.patternType||'').startsWith('bordered')) factor += 0.18;
       if (['مخمل','تدی','خز'].includes(window.__fabricType || '')) factor += 0.08;
       if (sharedProject.shrinkagePct && sharedProject.shrinkagePct > 0) factor += sharedProject.shrinkagePct / 100;
       if (sharedProject.patternRepeatCm && sharedProject.patternRepeatCm > 0) {
@@ -1880,6 +1883,7 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
       { id: 'square', label: 'صاف (-۱)' }
     ];
     const STD_SIZE_CHART = {
+      36: { bust: 84, waist: 64, hip: 90, neck: 34, shoulder: 11.8, frontBodiceLen: 42, backBodiceLen: 39.5, frontKaror: 31, backKaror: 33, armholeWidth: 10, armholeCircum: 39.5, bustDepth: 25, bustSpan: 17, armCircum: 27, wristCircum: 17, sleeveLen: 58.5, hipDepth: 19, crotchDepth: 25, inseamLen: 77, waistToKnee: 55.5, waistToHem: 101.5, kneeCircum: 40, hemCircum: 38 },
       38: { bust: 88, waist: 68, hip: 94, neck: 34.5, shoulder: 12.2, frontBodiceLen: 42.5, backBodiceLen: 40, frontKaror: 32, backKaror: 34, armholeWidth: 10.5, armholeCircum: 41, bustDepth: 25.5, bustSpan: 17.5, armCircum: 28, wristCircum: 17.5, sleeveLen: 59, hipDepth: 19.5, crotchDepth: 25.5, inseamLen: 77, waistToKnee: 56, waistToHem: 102, kneeCircum: 41, hemCircum: 39 },
       40: { bust: 92, waist: 72, hip: 98, neck: 35.5, shoulder: 12.6, frontBodiceLen: 43, backBodiceLen: 40.5, frontKaror: 33, backKaror: 35, armholeWidth: 11.2, armholeCircum: 42.5, bustDepth: 26, bustSpan: 18.2, armCircum: 29.5, wristCircum: 18, sleeveLen: 59.5, hipDepth: 20, crotchDepth: 26.2, inseamLen: 77, waistToKnee: 56.5, waistToHem: 103, kneeCircum: 42.5, hemCircum: 40.5 },
       42: { bust: 96, waist: 76, hip: 102, neck: 36, shoulder: 13, frontBodiceLen: 44, backBodiceLen: 41, frontKaror: 34, backKaror: 36, armholeWidth: 12, armholeCircum: 44, bustDepth: 27, bustSpan: 19, armCircum: 31, wristCircum: 19, sleeveLen: 60, hipDepth: 20, crotchDepth: 27, inseamLen: 77, waistToKnee: 57, waistToHem: 104, kneeCircum: 44, hemCircum: 42 },
