@@ -203,7 +203,7 @@ html[data-mode="dark"] #panel178 th,html[data-mode="dark"] #panel178 td{border-b
 html[data-mode="dark"] .p178navbtn{background:rgba(233,196,106,.16)!important;color:#F0CD74!important}
 html[data-mode="dark"] #authBox>div>h3{background:#050505!important;color:#F5EFE0!important}
 html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to right,rgba(233,196,106,.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(233,196,106,.09) 1px,transparent 1px)}
-</style><style id="dozyar-dark-brand">html[data-mode="dark"] header a span,html[data-mode="dark"] .logo{color:#E9C46A!important}</style></head>
+</style><style id="dozyar-dark-brand">html[data-mode="dark"] .logo{color:#E9C46A!important}html[data-mode="dark"] #dzLogoIcon{color:#000!important}</style></head>
 <body class="min-h-screen pb-16">
 
   <!-- Ultra-Clean iOS Frosted Header -->
@@ -3646,7 +3646,7 @@ const wn2=document.getElementById('aiWidthNum');if(wn2&&wr){wn2.addEventListener
     setTimeout(function(){$('authContact177').focus()},50);}
   function close(){$('authBox').style.display='none'}
   var authTab177='phone';
-  function setAuthTab177(phone){authTab177=phone?'phone':'email';var ci=$('authContact177');if(ci)ci.value='';var cm=$('authMsg');if(cm)cm.textContent='';var a=$('authTabPhone177'),b=$('authTabEmail177'),i=$('authContact177');if(!a||!b||!i)return;a.style.background=phone?'#0071e3':'#fff';a.style.color=phone?'#fff':'#12233d';a.style.border=phone?'0':'1px solid #cfe6ff';b.style.background=phone?'#fff':'#0071e3';b.style.color=phone?'#12233d':'#fff';b.style.border=phone?'1px solid #cfe6ff':'0';i.type=phone?'tel':'email';i.inputMode=phone?'tel':'email';i.placeholder=phone?'912 345 6789':'آدرس ایمیل';var pf=$('dzPhonePrefix177');if(pf)pf.style.display=phone?'inline-flex':'none';i.setAttribute('aria-label',phone?'شماره تماس':'آدرس ایمیل')}
+  function setAuthTab177(phone){authTab177=phone?'phone':'email';var ci=$('authContact177');if(ci)ci.value='';var cm=$('authMsg');if(cm)cm.textContent='';var a=$('authTabPhone177'),b=$('authTabEmail177'),i=$('authContact177');if(!a||!b||!i)return;a.style.background=phone?'#0071e3':'#fff';a.style.color=phone?'#fff':'#12233d';a.style.border=phone?'0':'1px solid #cfe6ff';b.style.background=phone?'#fff':'#0071e3';b.style.color=phone?'#12233d':'#fff';b.style.border=phone?'1px solid #cfe6ff':'0';i.type=phone?'tel':'email';i.inputMode=phone?'tel':'email';i.placeholder=phone?'۹۱۲ ۳۴۵ ۶۷۸۹':'آدرس ایمیل';var pf=$('dzPhonePrefix177');if(pf)pf.style.display=phone?'inline-flex':'none';i.setAttribute('aria-label',phone?'شماره تماس':'آدرس ایمیل')}
   if($('authTabPhone177'))$('authTabPhone177').addEventListener('click',function(){setAuthTab177(true);$('authContact177').focus()});
   if($('authTabEmail177'))$('authTabEmail177').addEventListener('click',function(){setAuthTab177(false);$('authContact177').focus()});
   $('authContact177').addEventListener('blur',function(){var v=norm(this.value);if(!v)return;if(authTab177==='email'){$('authMsg').textContent=isEmail(v)?'':'آدرس ایمیل را صحیح وارد نکرده‌اید.'}else{var d=v;if(d.startsWith('+98'))d='0'+d.slice(3);else if(d.startsWith('0098'))d='0'+d.slice(4);else if(d.startsWith('98')&&d.length===12)d='0'+d.slice(2);else if(/^9\d{9}$/.test(d))d='0'+d;$('authMsg').textContent=isPhone(d)?'':'شماره موبایل را صحیح وارد نکرده‌اید.'}});/*dzAuth177Blur*/
