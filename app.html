@@ -646,7 +646,7 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
   <button id="tvPersonBtn" type="button" class="py-3 rounded-2xl primary-btn font-extrabold text-sm">لباس رو تن خودم ببین</button>
   <button id="tvMannequinBtn" type="button" class="py-3 rounded-2xl ios-well font-extrabold text-sm">با مانکن اندازه‌های من ببین</button>
  </div>
- <p id="tvStatus" class="text-xs font-bold text-primary"></p>
+ <p class="text-xs font-bold text-slate-500">مدل لباس دقیقاً همان نمونه می‌ماند و عوض نمی‌شود.</p><p id="tvStatus" class="text-xs font-bold text-primary"></p>
  <p id="tvFit" class="text-sm leading-relaxed"></p>
 </div>
 <script>
@@ -656,7 +656,7 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
  async function run(mode){
   const garment=await toPng(document.getElementById('tryonGarmentPreview').src);
   const person=await toPng(document.getElementById('tryonUserPreview').src);
-  if(!garment||garment.endsWith('/')){$('tvStatus').textContent='اول عکس لباس رو انتخاب کن.';return;}
+  if(!garment||garment.endsWith('/')){$('tvStatus').textContent=(mode==='person'&&(!person||person.endsWith('/')))?'اول عکس لباس و عکس خودت رو انتخاب کن.':'اول عکس لباس رو انتخاب کن.';return;}
   if(mode==='person'&&(!person||person.endsWith('/'))){$('tvStatus').textContent='اول عکس خودت رو انتخاب کن.';return;}
   $('tvStatus').textContent='هوش مصنوعی داره لباس رو پرو می‌کنه، کمی صبر کن...';
   const flaws=[...document.querySelectorAll('.tvFlaw:checked')].map(x=>x.value);
@@ -4191,7 +4191,7 @@ document.querySelectorAll('button').forEach(b=>{if(!b.getAttribute('aria-label')
 <script>
 document.querySelectorAll('[data-v185tab]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.getAttribute('data-v185tab'));if(t){t.click();window.scrollTo({top:0,behavior:'smooth'})}})});
 // BUG-09 strengthen: clamp on input end for any paired number/range, incl. min/max attrs
-document.addEventListener('blur',function(e){var t=e.target;if(t&&t.type==='number'){var v=parseFloat(t.value);if(isNaN(v))return;var lo=parseFloat(t.min),hi=parseFloat(t.max);if(!isNaN(lo))v=Math.max(lo,v);if(!isNaN(hi))v=Math.min(hi,v);if(v!==parseFloat(t.value)){t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}}},true);
+document.addEventListener('blur',function(e){var t=e.target;if(t&&t.type==='number'){var v=parseFloat(t.value);if(isNaN(v))return;var lo=parseFloat(t.min),hi=parseFloat(t.max);if(!isNaN(lo))v=Math.max(lo,v);if(!isNaN(hi))v=Math.min(hi,v);if(v!==parseFloat(t.value)){if(window.showToast)showToast('این اندازه خارج از بازه مجاز بود و به نزدیک‌ترین مقدار برگشت.');t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}}},true);
 // a11y: labels for icon-only buttons added dynamically too
 function v185Label(){document.querySelectorAll('button').forEach(function(b){if(!b.getAttribute('aria-label')){var t=(b.textContent||'').trim();b.setAttribute('aria-label',t?t.slice(0,60):(b.title||'دکمه'))}})}
 v185Label();setTimeout(v185Label,1600);
