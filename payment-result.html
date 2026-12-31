@@ -140,18 +140,20 @@ html[data-mode="dark"] body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rg
 </style><script id="dz-landing-theme-script">(function(){var b=document.getElementById('dayNightToggleBtn');function paint(){if(b)b.innerHTML=document.documentElement.getAttribute('data-mode')==='dark'?'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'}paint();if(b)b.addEventListener('click',function(){var m=document.documentElement.getAttribute('data-mode')==='dark'?'light':'dark';document.documentElement.setAttribute('data-mode',m);try{localStorage.setItem('dozyar_theme_v1',m)}catch(e){}paint()})})();</script><script id="dz-payment-result">(function(){var q=new URLSearchParams(location.search);var plan=q.get('plan')||'pro';var names={pro:'اشتراک پرو',promax:'اشتراک پرو‌مکس',free:'رایگان'};var status=q.get('status')||'pending';document.getElementById('payPlan').textContent=(names[plan]||'اشتراک پرو')+' — به‌زودی';document.getElementById('payCheckout').href='checkout.html?plan='+encodeURIComponent(plan);document.getElementById('paySubscriptions').href='subscriptions.html?plan='+encodeURIComponent(plan);try{sessionStorage.setItem('dozyar_selected_plan',plan)}catch(e){}if(status==='success'){document.getElementById('payTitle').textContent='پرداخت ثبت شد';document.getElementById('payText').textContent='اگر درگاه در آینده پرداخت را تأیید کند، نتیجهٔ نهایی همین‌جا نشان داده می‌شود.';document.getElementById('payStatus').textContent='وضعیت: موفق'}else if(status==='failed'||status==='cancelled'){document.getElementById('payTitle').textContent='پرداخت کامل نشد';document.getElementById('payStatus').textContent='وضعیت: ناموفق یا لغوشده'}})();</script>
 <style id="dz-eye-slider-shadow-20261231">
 /* چشمک رمز عبور */
-.dz-pass-wrap{position:relative;display:block;width:100%}
-.dz-pass-wrap>input{width:100%;box-sizing:border-box;padding-left:44px!important}
+.dz-pass-wrap{position:relative;display:block;width:100%;line-height:0}
+.dz-pass-wrap>input{display:block;width:100%;box-sizing:border-box;padding-left:44px!important}
 .dz-pass-eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;color:#64748B;box-shadow:none!important}
 .dz-pass-eye svg{width:20px;height:20px;pointer-events:none}
 html[data-mode="dark"] .dz-pass-eye{color:#E9C46A}
 /* اسلایدر شب هم‌فرم روز: فقط رنگ عوض می‌شود، هیچ کادر و مستطیل اضافه‌ای نیست */
-html[data-mode="dark"] input[type=range]{accent-color:#D9A849!important;background:transparent!important;border:0!important;box-shadow:none!important}
-html[data-mode="dark"] input[type=range]::-webkit-slider-runnable-track{background:#3A3A3C!important;box-shadow:none!important}
-html[data-mode="dark"] input[type=range]::-webkit-slider-thumb{background:#E9C46A!important;border-color:#D9A849!important;box-shadow:none!important}
-html[data-mode="dark"] input[type=range]::-moz-range-track{background:#3A3A3C!important;box-shadow:none!important}
-html[data-mode="dark"] input[type=range]::-moz-range-progress{background:#E9C46A!important}
-html[data-mode="dark"] input[type=range]::-moz-range-thumb{background:#E9C46A!important;border-color:#D9A849!important;box-shadow:none!important}
+html[data-mode="dark"] input[type=range].measure-slider{-webkit-appearance:none;appearance:none;accent-color:#D9A849!important;background:transparent!important;border:0!important;box-shadow:none!important;height:20px;cursor:pointer}
+html[data-mode="dark"] input[type=range].measure-slider::-webkit-slider-runnable-track{height:4px;border-radius:999px;border:0;background:linear-gradient(to left,#E9C46A var(--dz-fill,50%),#3A3A3C var(--dz-fill,50%))!important;box-shadow:none!important}
+html[data-mode="dark"] input[type=range].measure-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#E9C46A!important;border:0!important;box-shadow:none!important}
+html[data-mode="dark"] input[type=range].measure-slider::-moz-range-track{height:4px;border-radius:999px;border:0;background:#3A3A3C!important;box-shadow:none!important}
+html[data-mode="dark"] input[type=range].measure-slider::-moz-range-progress{height:4px;border-radius:999px;background:#E9C46A!important}
+html[data-mode="dark"] input[type=range].measure-slider::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#E9C46A!important;border:0!important;box-shadow:none!important}
+html[data-mode="dark"] #authBox .a177btn{box-shadow:0 8px 18px -4px rgba(233,196,106,.45),0 3px 8px -2px rgba(233,196,106,.32)!important}
+html[data-mode="dark"] #toast{background:#111!important;color:#E9C46A!important;border:1px solid rgba(233,196,106,.45);box-shadow:0 8px 18px -4px rgba(233,196,106,.35)!important}
 /* سایه و رنگ اشتباه: چک‌باکس روز آبی، شب طلایی؛ فوکوس شب طلایی؛ سایه دکمه ماه در شب طلایی */
 input[type=checkbox]{accent-color:#0071e3}
 html[data-mode="dark"] input[type=checkbox]{accent-color:#D9A849}

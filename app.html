@@ -5070,18 +5070,20 @@ html[data-mode="dark"] body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rg
 
 <style id="dz-eye-slider-shadow-20261231">
 /* چشمک رمز عبور */
-.dz-pass-wrap{position:relative;display:block;width:100%}
-.dz-pass-wrap>input{width:100%;box-sizing:border-box;padding-left:44px!important}
+.dz-pass-wrap{position:relative;display:block;width:100%;line-height:0}
+.dz-pass-wrap>input{display:block;width:100%;box-sizing:border-box;padding-left:44px!important}
 .dz-pass-eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;color:#64748B;box-shadow:none!important}
 .dz-pass-eye svg{width:20px;height:20px;pointer-events:none}
 html[data-mode="dark"] .dz-pass-eye{color:#E9C46A}
 /* اسلایدر شب هم‌فرم روز: فقط رنگ عوض می‌شود، هیچ کادر و مستطیل اضافه‌ای نیست */
-html[data-mode="dark"] input[type=range]{accent-color:#D9A849!important;background:transparent!important;border:0!important;box-shadow:none!important}
-html[data-mode="dark"] input[type=range]::-webkit-slider-runnable-track{background:#3A3A3C!important;box-shadow:none!important}
-html[data-mode="dark"] input[type=range]::-webkit-slider-thumb{background:#E9C46A!important;border-color:#D9A849!important;box-shadow:none!important}
-html[data-mode="dark"] input[type=range]::-moz-range-track{background:#3A3A3C!important;box-shadow:none!important}
-html[data-mode="dark"] input[type=range]::-moz-range-progress{background:#E9C46A!important}
-html[data-mode="dark"] input[type=range]::-moz-range-thumb{background:#E9C46A!important;border-color:#D9A849!important;box-shadow:none!important}
+html[data-mode="dark"] input[type=range].measure-slider{-webkit-appearance:none;appearance:none;accent-color:#D9A849!important;background:transparent!important;border:0!important;box-shadow:none!important;height:20px;cursor:pointer}
+html[data-mode="dark"] input[type=range].measure-slider::-webkit-slider-runnable-track{height:4px;border-radius:999px;border:0;background:linear-gradient(to left,#E9C46A var(--dz-fill,50%),#3A3A3C var(--dz-fill,50%))!important;box-shadow:none!important}
+html[data-mode="dark"] input[type=range].measure-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#E9C46A!important;border:0!important;box-shadow:none!important}
+html[data-mode="dark"] input[type=range].measure-slider::-moz-range-track{height:4px;border-radius:999px;border:0;background:#3A3A3C!important;box-shadow:none!important}
+html[data-mode="dark"] input[type=range].measure-slider::-moz-range-progress{height:4px;border-radius:999px;background:#E9C46A!important}
+html[data-mode="dark"] input[type=range].measure-slider::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#E9C46A!important;border:0!important;box-shadow:none!important}
+html[data-mode="dark"] #authBox .a177btn{box-shadow:0 8px 18px -4px rgba(233,196,106,.45),0 3px 8px -2px rgba(233,196,106,.32)!important}
+html[data-mode="dark"] #toast{background:#111!important;color:#E9C46A!important;border:1px solid rgba(233,196,106,.45);box-shadow:0 8px 18px -4px rgba(233,196,106,.35)!important}
 /* سایه و رنگ اشتباه: چک‌باکس روز آبی، شب طلایی؛ فوکوس شب طلایی؛ سایه دکمه ماه در شب طلایی */
 input[type=checkbox]{accent-color:#0071e3}
 html[data-mode="dark"] input[type=checkbox]{accent-color:#D9A849}
@@ -5124,6 +5126,19 @@ function init(){
    })});
  }).observe(document.body,{childList:true,subtree:true});
 }
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script id="dz-slider-fill-20261231">
+(function(){
+function pct(el){var min=parseFloat(el.min),max=parseFloat(el.max),v=parseFloat(el.value);if(isNaN(min))min=0;if(isNaN(max)||max<=min)max=min+100;if(isNaN(v))v=min;v=Math.max(min,Math.min(max,v));return ((v-min)/(max-min)*100);}
+function paint(el){if(el&&el.classList&&el.classList.contains('measure-slider'))el.style.setProperty('--dz-fill',pct(el).toFixed(2)+'%');}
+function paintAll(){document.querySelectorAll('input[type="range"].measure-slider').forEach(paint);}
+function soon(){requestAnimationFrame(paintAll);}
+document.addEventListener('input',soon,true);
+document.addEventListener('change',soon,true);
+function init(){paintAll();setTimeout(paintAll,80);setTimeout(paintAll,400);
+ new MutationObserver(function(muts){var hit=false;muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&(n.matches&&n.matches('input[type="range"].measure-slider')||n.querySelector&&n.querySelector('input[type="range"].measure-slider')))hit=true;});});if(hit)soon();}).observe(document.body,{childList:true,subtree:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
