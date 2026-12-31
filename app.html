@@ -5147,5 +5147,54 @@ function init(){paintAll();setTimeout(paintAll,80);setTimeout(paintAll,400);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<style id="dz-dark-phone-prefix">html[data-mode="dark"] #dzPhonePrefix,html[data-mode="dark"] #dzPhonePrefix177{color:#E9C46A!important}</style></body>
+<style id="dz-dark-phone-prefix">html[data-mode="dark"] #dzPhonePrefix,html[data-mode="dark"] #dzPhonePrefix177{color:#E9C46A!important}</style>
+<style id="dz-login-popup-fix-20261231">
+/* پاپ‌آپ ورود روی همه لایه‌ها؛ فرم شب و روز یکی، فقط رنگ */
+#loginModal,#authBox{z-index:100000!important}
+.dz-decor{pointer-events:none!important}
+html[data-mode="dark"] #authBox{background:#050505!important}
+html[data-mode="dark"] #authBox>div{background-image:linear-gradient(180deg,#0A0A0A,#111),linear-gradient(135deg,#E9C46A,transparent 40%,transparent 60%,#E9C46A)!important;background-color:#050505!important;color:#F5EFE0!important;border-color:transparent!important}
+html[data-mode="dark"] #authBox #authClose177{background:#111!important;color:#E9C46A!important;border-color:rgba(233,196,106,.45)!important}
+html[data-mode="dark"] #authBox p,html[data-mode="dark"] #authBox .a177link{color:#B8AD93!important}
+html[data-mode="dark"] #authTabPhone177,html[data-mode="dark"] #authTabEmail177{background:#111!important;color:#F0CD74!important;border:1px solid rgba(233,196,106,.45)!important}
+html[data-mode="dark"] #authTabPhone177.dz-tab-on,html[data-mode="dark"] #authTabEmail177.dz-tab-on{background:#E9C46A!important;color:#000!important;border:0!important}
+</style>
+<script id="dz-login-popup-fix-script-20261231">
+(function(){
+/* تب انتخابی ورود app: کلاس وضعیت تا رنگ شب طلایی شود، روز دست نخورد */
+function markTab(phone){
+  var a=document.getElementById('authTabPhone177'),b=document.getElementById('authTabEmail177');
+  if(a)a.classList.toggle('dz-tab-on',!!phone);
+  if(b)b.classList.toggle('dz-tab-on',!phone);
+}
+function initTabs(){
+  var a=document.getElementById('authTabPhone177'),b=document.getElementById('authTabEmail177');
+  if(!a&&!b)return;
+  markTab(true);
+  if(a)a.addEventListener('click',function(){markTab(true)});
+  if(b)b.addEventListener('click',function(){markTab(false)});
+}
+/* توکن قدیمی: کلیک ورود نباید همان صفحه را دوباره بارگذاری کند؛ کاربر واردشده مستقیم به پنل برود */
+function guardOpenLogin(){
+  if(typeof window.openLogin!=='function'||window.openLogin.dzGuarded)return;
+  var orig=window.openLogin;
+  var wrapped=function(returnTo){
+    var has=false;
+    try{has=!!(localStorage.getItem('authToken')||localStorage.getItem('tailoring_active_user_v1'))}catch(e){}
+    if(has){
+      var cur=(location.pathname.split('/').pop()||'index.html');
+      var target=returnTo||'app.html';
+      if(target.split(/[?#]/)[0]===cur)target='app.html';
+      if(target.split(/[?#]/)[0]!==cur){location.href=target;return;}
+    }
+    return orig.apply(this,arguments);
+  };
+  wrapped.dzGuarded=true;
+  window.openLogin=wrapped;
+}
+function init(){initTabs();guardOpenLogin();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
 </html>
