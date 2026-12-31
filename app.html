@@ -9,11 +9,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="app-version" content="v204" />
   <title>دوزیار | ساده، سریع و دقیق</title>
-<meta name="description" content="دوزیار: تخمین متراژ پارچه، پرو مجازی و الگوساز دقیق">
+<meta name="description" content="دوزیار: تخمین متراژ پارچه، شبیه‌سازی تقریبی پرو مجازی و الگوساز">
 <meta property="og:title" content="دوزیار"><meta property="og:description" content="متراژ پارچه، پرو مجازی، الگوساز"><meta property="og:type" content="website">
 <meta name="theme-color" content="#2563eb">
-<meta name="robots" content="index,follow"><link rel="canonical" href="https://matin.mattysadeghi.ir/">
-<meta property="og:url" content="https://matin.mattysadeghi.ir/"><meta property="og:locale" content="fa_IR">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://matin.mattysadeghi.ir/app.html">
+<meta property="og:url" content="https://matin.mattysadeghi.ir/app.html"><meta property="og:locale" content="fa_IR">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="دوزیار"><meta name="twitter:description" content="متراژ پارچه، پرو مجازی، الگوساز">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white'%3E%E2%9C%82%3C/text%3E%3C/svg%3E">
@@ -474,7 +474,7 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
                 <i data-lucide="scan-search" class="w-5 h-5 text-white"></i>
               </div>
               <div class="text-sm font-extrabold text-white">آماده تحلیل عکس لباس شما</div>
-              <p class="text-xs text-white/80 leading-relaxed">عکس لباس را آپلود کرده و «تخمین متراژ پارچه» را بزنید تا بازه دقیق متراژ، ویژگی‌های مدل و فرض‌های محاسبه نمایش داده شود.</p>
+              <p class="text-xs text-white/80 leading-relaxed">عکس لباس را آپلود کرده و «تخمین متراژ پارچه» را بزنید تا بازهٔ تخمینی متراژ، ویژگی‌های مدل و فرض‌های محاسبه نمایش داده شود. عکس فقط با زدن دکمهٔ تخمین برای تحلیل به سرور دوزیار و سرویس پردازش تصویر فرستاده می‌شود.</p>
             </div>
 
             <div id="aiResLoading" class="hidden py-7 text-center space-y-3">
@@ -485,7 +485,7 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
 
             <div id="aiResSuccess" class="hidden space-y-4">
               <div>
-                <div class="text-xs text-white/80 font-bold mb-1">بازه متراژ پیشنهادی خرید (هوش مصنوعی):</div>
+                <div class="text-xs text-white/80 font-bold mb-1">بازهٔ تخمینی متراژ پیشنهادی خرید (هوش مصنوعی):</div>
                 <div id="aiResRange" class="text-3xl sm:text-4xl font-black text-white tracking-tight">—</div>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
@@ -646,7 +646,7 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
   <button id="tvPersonBtn" type="button" class="py-3 rounded-2xl primary-btn font-extrabold text-sm">لباس رو تن خودم ببین</button>
   <button id="tvMannequinBtn" type="button" class="py-3 rounded-2xl ios-well font-extrabold text-sm">با مانکن اندازه‌های من ببین</button>
  </div>
- <p class="text-xs font-bold text-slate-500">مدل لباس دقیقاً همان نمونه می‌ماند و عوض نمی‌شود.</p><p id="tvStatus" class="text-xs font-bold text-primary"></p>
+ <p class="text-xs font-bold text-slate-500">شبیه‌سازی تقریبی است؛ ممکن است مدل لباس با عکس نمونه فرق کند.</p><p id="tvStatus" class="text-xs font-bold text-primary"></p>
  <p id="tvFit" class="text-sm leading-relaxed"></p>
 </div>
 <script>
@@ -705,7 +705,7 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
               <canvas id="tryonResultCanvas" width="640" height="400" class="w-full h-auto block"></canvas>
             </div>
             <p class="text-[11px] text-muted leading-relaxed">
-              این پیش‌نمایش شبیه‌سازی مرورگری است؛ در نسخه اصلی، با اتصال به API پرو مجازی، لباس کاملاً واقعی روی تن شخص قرار می‌گیرد.
+              این پیش‌نمایش شبیه‌سازی تقریبی است و مبنای برش نیست.
             </p>
             <button id="tryonToMeterageBtn" type="button" class="w-full py-2.5 rounded-xl primary-btn text-xs font-bold flex items-center justify-center gap-1.5">
               <i data-lucide="drafting-compass" class="w-4 h-4"></i>
@@ -3491,24 +3491,26 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
       if(__daily.date !== __today) __daily = {date:__today, hashes:[]};
       let __cache = null; try{ const __map=JSON.parse(localStorage.getItem('aiCacheMap')||'{}'); __cache = __map[__hash] || JSON.parse(localStorage.getItem('aiPhotoCache')||'null'); }catch(e){}
       if(__cache && __cache.hash === __hash && __cache.result){
-        const b = __cache.result, bp = __cache.params;
-        const sizeF = 1 + ((Number(payload.size)||42) - (Number(bp.size)||42)) * 0.015;
-        const widthF = Math.pow(bp.fabric_width_cm / payload.fabric_width_cm, 0.7);
-        const border = ['گیپور','دانتل ساده','دانتل کار‌شده'].includes(payload.fabric_type) || String(payload.pattern_type||'').startsWith('bordered');
-        const r05 = n => Math.round(n*20)/20;
+        const b = __cache.result, bp = __cache.params || payload;
         const data = {...b, fabric_width_cm: payload.fabric_width_cm,
-          fabric_meters_min: r05(b.fabric_meters_min*sizeF*widthF),
-          fabric_meters_max: r05(b.fabric_meters_max*sizeF*widthF),
-          notes: 'این عکس قبلاً یک بار با هوش مصنوعی تحلیل شده؛ متراژ جدید با سایز و عرض و جنس انتخابی، بدون مصرف دوباره هوش مصنوعی، از همان تحلیل حساب شد.' + (border ? ' متراژ بر حسب عرض پارچه حساب شد؛ حاشیه پارچه در پایین قد لباس و لبه سر آستین قرار می‌گیرد.' : '')};
+          _baseMin: b.fabric_meters_min, _baseMax: b.fabric_meters_max, _baseParams: bp,
+          _dzNote: 'این عکس قبلاً یک بار با هوش مصنوعی تحلیل شده؛ متراژ با قد، آستین، آبرفت، عرض، سایز و طرح فعلی، بدون مصرف دوبارهٔ هوش مصنوعی، از همان تحلیل و با موتور واحد محاسبه شد.'};
         document.getElementById('aiResEmpty').classList.add('hidden');
         document.getElementById('aiResSuccess').classList.remove('hidden');
         document.getElementById('aiDetailsCard').classList.remove('hidden');
-        document.getElementById('aiResRange').textContent = `${toFaDigits(data.fabric_meters_min.toFixed(2))} تا ${toFaDigits(data.fabric_meters_max.toFixed(2))} متر`;
         document.getElementById('aiResGarment').textContent = data.garment||'';
         document.getElementById('aiResWidthVal').textContent = `${toFaDigits(data.fabric_width_cm)} سانتی‌متر`;
         document.getElementById('aiResWidthBadge').textContent = `عرض ${toFaDigits(data.fabric_width_cm)} سانت`;
-        document.getElementById('aiResNotes').textContent = data.notes;
+        const featWrapC = document.getElementById('aiResFeatures');
+        featWrapC.innerHTML = '';
+        (Array.isArray(data.features) ? data.features : []).forEach(f => {
+          const span = document.createElement('span');
+          span.className = 'px-2.5 py-1 rounded-full bg-primary-soft text-primary-dark text-[11px] font-bold';
+          span.textContent = String(f);
+          featWrapC.appendChild(span);
+        });
         sharedProject.aiResult = data; syncSharedViews();
+        if (window.__dzRenderAi) window.__dzRenderAi();
         return;
       }
       let __owner = localStorage.getItem('siteOwner')==='1';
@@ -3525,6 +3527,7 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
         return;
       }
 
+      const __reqId = (window.__dzAiReq = (window.__dzAiReq || 0) + 1);
       setAiLoading(true);
       try {
         const resp = await fetch('https://matin.mattysadeghi.ir/api/estimate-fabric', {
@@ -3533,6 +3536,7 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
           body: JSON.stringify(payload)
         });
 
+        if (__reqId !== window.__dzAiReq) return; /* stale AI response must not overwrite newer state */
         let data = null;
         try {
           data = await resp.json();
@@ -3578,10 +3582,12 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
           featWrap.appendChild(span);
         });
         document.getElementById('aiResNotes').textContent = data.notes || '';
+        data._baseMin = data.fabric_meters_min; data._baseMax = data.fabric_meters_max; data._baseParams = payload;
         sharedProject.aiResult = data;
         try{ localStorage.setItem('aiPhotoCache', JSON.stringify({hash:__hash,result:data,params:payload})); const __map2=JSON.parse(localStorage.getItem('aiCacheMap')||'{}'); __map2[__hash]={hash:__hash,result:data,params:payload}; localStorage.setItem('aiCacheMap', JSON.stringify(__map2));
              if(!__daily.hashes.includes(__hash)){__daily.hashes.push(__hash); localStorage.setItem('aiDailyPhotos', JSON.stringify(__daily));} }catch(e){}
         syncSharedViews();
+        if (window.__dzRenderAi) window.__dzRenderAi();
       } catch (err) {
         setAiLoading(false);
         document.getElementById('aiResEmpty').classList.remove('hidden');
@@ -4043,7 +4049,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
       '<div class="p178card"><b>سفارش‌های من</b>'+orderRows(mine,false)+'</div>'}
   function renderCart(){
     var c=cart();var total=c.reduce(function(a,i){return a+i.price*i.qty},0);
-    var shop='<div class="p178card"><b>خرید</b>'+PRODUCTS.map(function(pr){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eef3f9"><span>'+esc(pr.name)+'<br><small style="color:#666">'+money(pr.price)+'</small></span><button class="p178btn2" data-add="'+pr.id+'" type="button">افزودن به سبد</button></div>'}).join('')+'</div>';
+    var shop='<div class="p178card"><b>خرید (به‌زودی)</b><p style="color:#666;font-size:13px">فروش و درگاه پرداخت هنوز فعال نیست و قیمت‌های زیر نهایی نیستند؛ فعلاً سفارشی ثبت نمی‌شود و وجهی گرفته نمی‌شود.</p>'+PRODUCTS.map(function(pr){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eef3f9"><span>'+esc(pr.name)+'<br><small style="color:#666">'+money(pr.price)+'</small></span><button class="p178btn2" data-add="'+pr.id+'" type="button">افزودن به سبد</button></div>'}).join('')+'</div>';
     var body=c.length?c.map(function(i){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #eef3f9"><span>'+esc(i.name)+'<br><small style="color:#666">'+money(i.price)+'</small></span><span style="display:flex;gap:6px;align-items:center"><button class="p178btn2" data-dec="'+i.id+'" type="button">−</button><b>'+Number(i.qty).toLocaleString('fa-IR')+'</b><button class="p178btn2" data-inc="'+i.id+'" type="button">+</button><button class="p178btn2" data-del="'+i.id+'" type="button">حذف</button></span></div>'}).join('')+
       '<div style="display:flex;justify-content:space-between;font-weight:900;padding:12px 0"><span>جمع کل</span><span>'+money(total)+'</span></div>'+
       (function(){var u=me()||{};var p=read('tailoring_shipping_v1',{});function f(id,label,val,type,ph){return '<label style="display:block;font-weight:800;font-size:13px;margin-top:8px">'+label+' *<input class="p178inp" id="'+id+'" type="'+(type||'text')+'" placeholder="'+(ph||label)+'" value="'+esc(val||'')+'" required></label>'}
@@ -4052,7 +4058,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
       f('shipCity','شهری که زندگی می‌کنی',p.city)+f('shipAddress','آدرس کامل',p.address)+
       f('shipPostal','کد پستی',p.postal,'text','کد پستی ۱۰ رقمی')+f('shipBirth','تاریخ تولد',p.birth,'text','مثل 1370/05/12')+
       '<p id="shipErr" style="color:#c0392b;font-weight:800"></p></div>'})()+
-      '<button class="p178btn" id="p178Checkout" type="button" style="width:100%">ثبت سفارش و رفتن به درگاه</button><p style="font-size:12px;color:#888">درگاه واقعی هنوز وصل نیست؛ سفارش با وضعیت «در انتظار پرداخت» ثبت می‌شود.</p>'
+      '<button class="p178btn" id="p178Checkout" type="button" disabled style="width:100%;opacity:.55;cursor:not-allowed">ثبت سفارش به‌زودی</button><p style="font-size:12px;color:#888">درگاه پرداخت وصل نیست و قیمت نهایی هنوز مشخص نشده؛ پس سفارش واقعی ثبت نمی‌شود.</p>'
       :'<p style="color:#666">سبد خرید خالی است.</p>';
     return shop+'<div class="p178card"><b>سبد من</b>'+body+'</div>'}
 
@@ -4494,5 +4500,534 @@ html[data-mode="dark"] body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rg
 <script id="dz-deep-link-stage4">(function(){var q=new URLSearchParams(location.search);var tab=q.get('tab');var ids={meterage:'tabMeterage',tryon:'tabTryon',pattern:'tabPattern'};function go(){if(ids[tab]){var b=document.getElementById(ids[tab]);if(b)b.click()}if(q.get('guide')==='1'){var g=document.getElementById('openMeasureGuideBtn3')||document.getElementById('openMeasureGuideBtn1');if(g)setTimeout(function(){g.click()},350)}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,250)});else setTimeout(go,250)})();</script>
 <style id="dz-auth177-dark">html[data-mode="dark"] #authBox>div{background:#050505!important;color:#F5EFE0!important;border:1px solid rgba(233,196,106,.35)}html[data-mode="dark"] #authBox input{background:#111!important;color:#FFF6D6!important;border-color:rgba(233,196,106,.42)!important}html[data-mode="dark"] #authBox .a177btn{background:#E9C46A!important;color:#000!important}</style>
 <style id="dz-auth-title-static">#authBox>div>h3{position:static!important;background:transparent!important;padding:0!important;margin:0 0 6px!important;box-shadow:none!important}</style>
-<style id="dz-app-brand-gold">[data-mode="dark"] header .brand-name,[data-mode="dark"] header .brand,[data-mode="dark"] .app-header .brand-name{color:#E9C46A!important}</style></body>
+<style id="dz-app-brand-gold">[data-mode="dark"] header .brand-name,[data-mode="dark"] header .brand,[data-mode="dark"] .app-header .brand-name{color:#E9C46A!important}</style><script id="dz-audit-2026-12-31">
+/* Dozyar audit 2026-12-31 — Phase 1/3/4 frontend fixes (pattern section untouched).
+   Pure meter engine first (testable in Node), browser glue after. */
+(function (global) {
+  'use strict';
+
+  var DZ_TABLE = [
+    { id: 'manto', label: 'مانتو', defLen: 95, w150: { xs_s: [2.0, 2.45], m_l: [2.25, 2.75], xl_2xl: [2.6, 3.15], xxl_plus: [2.95, 3.6] }, w110: { xs_s: [2.75, 3.3], m_l: [3.1, 3.7], xl_2xl: [3.5, 4.2], xxl_plus: [3.95, 4.7] } },
+    { id: 'shomiz', label: 'پیراهن / شومیز', defLen: 68, w150: { xs_s: [1.35, 1.65], m_l: [1.55, 1.9], xl_2xl: [1.85, 2.25], xxl_plus: [2.15, 2.6] }, w110: { xs_s: [1.85, 2.2], m_l: [2.1, 2.55], xl_2xl: [2.45, 2.95], xxl_plus: [2.85, 3.4] } },
+    { id: 'coat', label: 'کت / بلیزر', defLen: 72, w150: { xs_s: [1.65, 2.0], m_l: [1.85, 2.25], xl_2xl: [2.15, 2.6], xxl_plus: [2.45, 2.95] }, w110: { xs_s: [2.25, 2.7], m_l: [2.55, 3.05], xl_2xl: [2.9, 3.45], xxl_plus: [3.25, 3.9] } },
+    { id: 'skirt', label: 'دامن', defLen: 80, w150: { xs_s: [0.95, 1.3], m_l: [1.1, 1.5], xl_2xl: [1.3, 1.75], xxl_plus: [1.55, 2.05] }, w110: { xs_s: [1.35, 1.85], m_l: [1.55, 2.1], xl_2xl: [1.85, 2.45], xxl_plus: [2.15, 2.85] } },
+    { id: 'pants', label: 'شلوار', defLen: 105, w150: { xs_s: [1.25, 1.5], m_l: [1.35, 1.65], xl_2xl: [1.65, 2.05], xxl_plus: [1.95, 2.4] }, w110: { xs_s: [1.85, 2.2], m_l: [2.05, 2.45], xl_2xl: [2.4, 2.85], xxl_plus: [2.75, 3.25] } },
+    { id: 'dress', label: 'پیراهن مجلسی / ماکسی', defLen: 135, w150: { xs_s: [2.6, 3.3], m_l: [2.95, 3.7], xl_2xl: [3.35, 4.25], xxl_plus: [3.8, 4.8] }, w110: { xs_s: [3.5, 4.4], m_l: [3.95, 4.95], xl_2xl: [4.45, 5.6], xxl_plus: [5.0, 6.2] } },
+    { id: 'top', label: 'تاپ / بلوز کوتاه', defLen: 55, w150: { xs_s: [0.8, 1.1], m_l: [0.95, 1.25], xl_2xl: [1.15, 1.5], xxl_plus: [1.35, 1.75] }, w110: { xs_s: [1.1, 1.45], m_l: [1.3, 1.7], xl_2xl: [1.55, 2.0], xxl_plus: [1.8, 2.3] } },
+    { id: 'hoodie', label: 'هودی / سویشرت', defLen: 70, w150: { xs_s: [1.65, 2.0], m_l: [1.85, 2.25], xl_2xl: [2.15, 2.6], xxl_plus: [2.45, 2.95] }, w110: { xs_s: [2.2, 2.65], m_l: [2.45, 2.95], xl_2xl: [2.85, 3.4], xxl_plus: [3.2, 3.85] } },
+    { id: 'kids', label: 'لباس کودک', defLen: 60, w150: { xs_s: [0.75, 1.15], m_l: [0.95, 1.4], xl_2xl: [1.15, 1.65], xxl_plus: [1.35, 1.9] }, w110: { xs_s: [1.0, 1.5], m_l: [1.25, 1.85], xl_2xl: [1.5, 2.15], xxl_plus: [1.75, 2.45] } }
+  ];
+  var DZ_PATTERN_LABELS = { plain: 'ساده', striped: 'راه‌راه', plaid: 'چهارخانه', floral: 'گل‌دار / طرح‌دار', directional: 'طرح جهت‌دار', bordered_one: 'حاشیه‌دار یک‌طرفه', bordered_both: 'دو سر حاشیه' };
+  var DZ_SLEEVELESS = { skirt: 1, pants: 1, top: 1 };
+
+  function dzNum(v, fallback) { var n = Number(v); return Number.isFinite(n) ? n : fallback; }
+  function dzClamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function dzRound05(n) { return Math.round(n * 20) / 20; }
+  function dzRow(id) { for (var i = 0; i < DZ_TABLE.length; i++) if (DZ_TABLE[i].id === id) return DZ_TABLE[i]; return DZ_TABLE[0]; }
+  function dzBand(size) {
+    if (size === 'کودک') return 'xs_s';
+    var n = dzNum(size, 42);
+    if (n <= 38) return 'xs_s'; if (n <= 44) return 'm_l'; if (n <= 50) return 'xl_2xl'; return 'xxl_plus';
+  }
+  /* Table range for garment/size/width. Width interpolation is the site's
+     existing approved behaviour; clamped so 90..200 stays monotonic. */
+  function dzTableRange(garmentId, size, widthCm) {
+    var row = dzRow(garmentId), band = dzBand(size);
+    var w = dzClamp(dzNum(widthCm, 150), 90, 200);
+    /* 110->150 linear (approved table); above 150 diminishing returns so
+       170 and 200 still differ without extrapolating to absurd values. */
+    var t = w <= 150 ? dzClamp((w - 110) / 40, -0.5, 1) : 1 + ((w - 150) / 50) * 0.35;
+    return {
+      minM: row.w110[band][0] + (row.w150[band][0] - row.w110[band][0]) * t,
+      maxM: row.w110[band][1] + (row.w150[band][1] - row.w110[band][1]) * t
+    };
+  }
+  function dzGarmentIdFromLabel(label) {
+    var s = String(label || '');
+    if (/مانتو|عبا|پانچو|شنل/.test(s)) return 'manto';
+    if (/کت|بلیزر|پالتو|بارانی/.test(s)) return 'coat';
+    if (/هودی|سویشرت|دورس/.test(s)) return 'hoodie';
+    if (/دامن/.test(s)) return 'skirt';
+    if (/شلوار|سرهمی|اورال/.test(s)) return 'pants';
+    if (/ماکسی|مجلسی|پیراهن بلند/.test(s)) return 'dress';
+    if (/کودک|بچگانه/.test(s)) return 'kids';
+    if (/تاپ|کراپ/.test(s)) return 'top';
+    if (/شومیز|بلوز|پیراهن|تیشرت|تونیک|تیونیک/.test(s)) return 'shomiz';
+    return 'manto';
+  }
+  /* Multiplier relative to reference params (default length, sleeve 60,
+     plain fabric, no shrinkage/repeat, bust 96 / hip 102).
+     Shrinkage is applied exactly once: divide by (1 - rate). */
+  function dzParamFactor(p, garmentId) {
+    p = p || {};
+    var row = dzRow(garmentId);
+    var warnings = [];
+    var len = dzNum(p.garmentLenCm, row.defLen);
+    if (!(len >= 25 && len <= 220)) { warnings.push('قد لباس نامعتبر بود و قد معمول مدل مبنا قرار گرفت.'); len = row.defLen; }
+    var sleeve = DZ_SLEEVELESS[garmentId] ? 0 : dzNum(p.sleeveLenCm, 60);
+    if (!(sleeve >= 0 && sleeve <= 110)) { warnings.push('قد آستین نامعتبر بود و ۶۰ سانت مبنا قرار گرفت.'); sleeve = DZ_SLEEVELESS[garmentId] ? 0 : 60; }
+    var refSleeve = DZ_SLEEVELESS[garmentId] ? 0 : 60;
+    var lengthFactor = (len + 0.55 * sleeve + 25) / (row.defLen + 0.55 * refSleeve + 25);
+
+    var patternFactor = 1;
+    if (p.patternType === 'striped' || p.patternType === 'floral') patternFactor += 0.08;
+    else if (p.patternType === 'plaid' || p.patternType === 'directional') patternFactor += 0.14;
+    else if (p.patternType === 'bordered_one') patternFactor += 0.18;
+    else if (p.patternType === 'bordered_both') patternFactor += 0.28;
+
+    var fabricFactor = 1;
+    var ft = String(p.fabricType || '');
+    if (['گیپور', 'دانتل ساده', 'دانتل کار‌شده', 'دانتل کارشده'].indexOf(ft) >= 0 &&
+        String(p.patternType || '').indexOf('bordered') !== 0) fabricFactor += 0.18;
+    if (['مخمل', 'تدی', 'خز'].indexOf(ft) >= 0) fabricFactor += 0.08;
+
+    var repeat = dzNum(p.patternRepeatCm, 0);
+    if (repeat < 0 || repeat > 120) { warnings.push('تکرار نقش نامعتبر بود و لحاظ نشد.'); repeat = 0; }
+    var repeatFactor = 1 + repeat * 0.0065;
+
+    var shrink = dzNum(p.shrinkagePct, 0);
+    if (shrink < 0) { warnings.push('درصد آب‌رفت منفی نامعتبر است و صفر در نظر گرفته شد.'); shrink = 0; }
+    if (shrink > 30) { warnings.push('آب‌رفت بیش از ۳۰٪ غیرمعمول است؛ برای محاسبه سقف ۳۰٪ اعمال شد.'); shrink = 30; }
+    var shrinkFactor = 1 / (1 - shrink / 100);
+
+    var bust = dzNum(p.bustCm, 96), hip = dzNum(p.hipCm, 102);
+    var bodyFactor = dzClamp(1 + ((bust - 96) + (hip - 102)) * 0.0015, 0.85, 1.3);
+
+    return {
+      factor: lengthFactor * patternFactor * fabricFactor * repeatFactor * shrinkFactor * bodyFactor,
+      lengthFactor: lengthFactor, patternFactor: patternFactor, fabricFactor: fabricFactor,
+      repeatFactor: repeatFactor, shrinkFactor: shrinkFactor, bodyFactor: bodyFactor,
+      len: len, sleeve: sleeve, shrink: shrink, repeat: repeat, warnings: warnings
+    };
+  }
+  function dzFinish(minM, maxM) {
+    minM = dzRound05(minM); maxM = dzRound05(maxM);
+    if (maxM <= minM) maxM = dzRound05(minM + 0.25);
+    return { minM: minM, maxM: maxM };
+  }
+  /* Quick reference: approved table (size/width) x param factor. */
+  function dzQuick(p) {
+    var garmentId = p.garmentId || 'manto';
+    var base = dzTableRange(garmentId, p.size, p.widthCm);
+    var f = dzParamFactor(p, garmentId);
+    var r = dzFinish(base.minM * f.factor, base.maxM * f.factor);
+    r.factor = f; r.garmentId = garmentId;
+    return r;
+  }
+  /* AI result: server meters at baseParams, rescaled to current params by
+     table ratio (garment/size/width) x param-factor ratio. No new AI call. */
+  function dzAiRescale(baseMin, baseMax, baseParams, p) {
+    var baseGarment = (baseParams && baseParams.garmentId) || p.garmentId || 'manto';
+    var garmentId = p.garmentId || baseGarment;
+    var tBase = dzTableRange(baseGarment, baseParams && baseParams.size, baseParams && baseParams.widthCm);
+    var tNow = dzTableRange(garmentId, p.size, p.widthCm);
+    var fBase = dzParamFactor(baseParams || {}, baseGarment);
+    var fNow = dzParamFactor(p, garmentId);
+    var ratioMin = (tNow.minM / tBase.minM) * (fNow.factor / fBase.factor);
+    var ratioMax = (tNow.maxM / tBase.maxM) * (fNow.factor / fBase.factor);
+    var r = dzFinish(baseMin * ratioMin, baseMax * ratioMax);
+    r.factor = fNow; r.baseFactor = fBase; r.garmentId = garmentId;
+    return r;
+  }
+
+  var api = {
+    TABLE: DZ_TABLE, PATTERN_LABELS: DZ_PATTERN_LABELS, row: dzRow, band: dzBand,
+    tableRange: dzTableRange, garmentIdFromLabel: dzGarmentIdFromLabel,
+    paramFactor: dzParamFactor, quick: dzQuick, aiRescale: dzAiRescale, round05: dzRound05
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.DzMeter = api;
+
+  /* ---------------- Browser glue (skipped in Node tests) ---------------- */
+  if (typeof document === 'undefined' || typeof sharedProject === 'undefined') return;
+
+  function fa(n) { return typeof toFaDigits === 'function' ? toFaDigits(n) : String(n); }
+  function currentParams(garmentId) {
+    return {
+      garmentId: garmentId || sharedProject.quickGarmentId || 'manto',
+      size: sharedProject.size,
+      widthCm: sharedProject.fabricWidthCm,
+      patternType: sharedProject.patternType,
+      fabricType: global.__fabricType || 'کرپ',
+      garmentLenCm: sharedProject.garmentLenCm,
+      sleeveLenCm: sharedProject.sleeveLenCm,
+      patternRepeatCm: sharedProject.patternRepeatCm,
+      shrinkagePct: sharedProject.shrinkagePct,
+      bustCm: sharedProject.bustCm, waistCm: sharedProject.waistCm, hipCm: sharedProject.hipCm
+    };
+  }
+  function assumptionsText(p, f) {
+    var row = dzRow(p.garmentId);
+    var parts = [
+      'مدل مبنا: ' + row.label,
+      'سایز ' + fa(p.size),
+      'عرض پارچه ' + fa(p.widthCm) + ' سانت',
+      'قد لباس ' + fa(f.len) + ' سانت' + (sharedProject.garmentLenCm ? '' : ' (قد معمول مدل؛ اگر قد دیگری می‌خواهی واردش کن)'),
+      DZ_SLEEVELESS[p.garmentId] ? 'بدون آستین' : 'قد آستین ' + fa(f.sleeve) + ' سانت',
+      'طرح پارچه: ' + (DZ_PATTERN_LABELS[p.patternType] || 'ساده'),
+      'جنس انتخابی: ' + (p.fabricType || 'کرپ')
+    ];
+    if (f.repeat > 0) parts.push('تکرار نقش ' + fa(f.repeat) + ' سانت لحاظ شد');
+    if (f.shrink > 0) parts.push('آب‌رفت ' + fa(f.shrink) + '٪ فقط یک بار لحاظ شد (تقسیم بر ' + fa((1 - f.shrink / 100).toFixed(2)) + ')');
+    if (String(p.patternType || '').indexOf('bordered') === 0) parts.push('حاشیه در پایین قد لباس و لبهٔ سر آستین؛ قطعه‌ها قدی و عمود بر حاشیه');
+    parts.push('عدد تخمینی است، نه قطعی؛ پیش از برش با الگو و عرض واقعی پارچه چک شود');
+    return parts.join(' • ') + (f.warnings.length ? ' ⚠ ' + f.warnings.join(' ') : '');
+  }
+
+  /* Unified quick reference (replaces table-only calculation). */
+  var origQuick = (typeof computeQuickReference === 'function') ? computeQuickReference : null;
+  computeQuickReference = function () {
+    var p = currentParams(sharedProject.quickGarmentId);
+    var r = dzQuick(p);
+    return {
+      garment: dzRow(p.garmentId).label, minM: r.minM, maxM: r.maxM,
+      widthCm: p.widthCm, patternLabel: DZ_PATTERN_LABELS[p.patternType] || 'ساده',
+      assumptions: assumptionsText(p, r.factor)
+    };
+  };
+
+  function aiBaseParams(res) {
+    var bp = res._baseParams || {};
+    return {
+      garmentId: res._garmentId || dzGarmentIdFromLabel(res.garment),
+      size: bp.size != null ? bp.size : sharedProject.size,
+      widthCm: bp.fabric_width_cm != null ? bp.fabric_width_cm : (res.fabric_width_cm || sharedProject.fabricWidthCm),
+      patternType: bp.pattern_type || 'plain',
+      fabricType: bp.fabric_type || 'کرپ',
+      garmentLenCm: bp.garment_length_cm != null ? bp.garment_length_cm : null,
+      sleeveLenCm: bp.sleeve_length_cm != null ? bp.sleeve_length_cm : 60,
+      patternRepeatCm: bp.pattern_repeat_cm != null ? bp.pattern_repeat_cm : null,
+      shrinkagePct: bp.shrinkage_percent != null ? bp.shrinkage_percent : null,
+      bustCm: bp.bust_cm != null ? bp.bust_cm : 96,
+      waistCm: bp.waist_cm != null ? bp.waist_cm : 76,
+      hipCm: bp.hip_cm != null ? bp.hip_cm : 102
+    };
+  }
+  function aiCurrent() {
+    var res = sharedProject.aiResult;
+    if (!res) return null;
+    var baseMin = res._baseMin != null ? res._baseMin : res.fabric_meters_min;
+    var baseMax = res._baseMax != null ? res._baseMax : res.fabric_meters_max;
+    var bp = aiBaseParams(res);
+    var p = currentParams(res._correctedGarmentId || bp.garmentId);
+    var r = dzAiRescale(baseMin, baseMax, bp, p);
+    return { res: res, p: p, r: r };
+  }
+
+  var origSummary = (typeof getActiveEstimateSummary === 'function') ? getActiveEstimateSummary : null;
+  getActiveEstimateSummary = function () {
+    var cur = aiCurrent();
+    if (cur) {
+      return {
+        isAi: true, garment: cur.res.garment, minM: cur.r.minM, maxM: cur.r.maxM,
+        widthCm: cur.p.widthCm, features: cur.res.features || [], notes: cur.res.notes || ''
+      };
+    }
+    return origSummary ? origSummary() : { isAi: false, garment: 'مانتو', minM: 0, maxM: 0, widthCm: 150, features: [], notes: '' };
+  };
+
+  function ensureAiExtras() {
+    var card = document.getElementById('aiDetailsCard');
+    if (!card || document.getElementById('dzAiCorrect')) return;
+    var box = document.createElement('div');
+    box.id = 'dzAiCorrect';
+    box.className = 'pt-3 border-t border-ios space-y-2';
+    var opts = DZ_TABLE.map(function (r) { return '<option value="' + r.id + '">' + r.label + '</option>'; }).join('');
+    box.innerHTML =
+      '<div class="text-xs font-extrabold text-ink">مشخصات تشخیص‌داده‌شده را چک و در صورت نیاز اصلاح کن</div>' +
+      '<p class="text-[11px] text-muted leading-relaxed">هوش مصنوعی نوع لباس را از روی عکس حدس می‌زند و جنس و اندازهٔ واقعی پارچه از عکس قابل اثبات نیست؛ اگر اشتباه بود همین‌جا درستش کن تا متراژ بدون تحلیل دوبارهٔ عکس از نو حساب شود.</p>' +
+      '<div class="grid grid-cols-2 gap-2">' +
+      '<label class="text-[11px] font-bold">نوع لباس<select id="dzAiGarmentSel" class="w-full mt-1 px-2 py-2 rounded-xl border border-ios bg-[var(--surface)] text-ink text-xs font-bold">' + opts + '</select></label>' +
+      '<label class="text-[11px] font-bold">نوع آستین<select id="dzAiSleeveSel" class="w-full mt-1 px-2 py-2 rounded-xl border border-ios bg-[var(--surface)] text-ink text-xs font-bold">' +
+      '<option value="0">بدون آستین</option><option value="25">کوتاه</option><option value="45">سه‌ربع</option><option value="60">بلند</option></select></label></div>' +
+      '<p id="dzAiAssumptions" class="text-[11px] text-muted leading-relaxed"></p>';
+    card.appendChild(box);
+    document.getElementById('dzAiGarmentSel').addEventListener('change', function (e) {
+      if (sharedProject.aiResult) sharedProject.aiResult._correctedGarmentId = e.target.value;
+      sharedProject.quickGarmentId = e.target.value;
+      if (typeof syncUI === 'function') syncUI();
+    });
+    document.getElementById('dzAiSleeveSel').addEventListener('change', function (e) {
+      sharedProject.sleeveLenCm = Number(e.target.value);
+      var inp = document.getElementById('aiSleeveLenCm');
+      if (inp) inp.value = e.target.value;
+      if (typeof syncUI === 'function') syncUI();
+    });
+  }
+
+  function renderAiCard() {
+    var cur = aiCurrent();
+    if (!cur) return;
+    ensureAiExtras();
+    var range = document.getElementById('aiResRange');
+    if (range) range.textContent = fa(cur.r.minM.toFixed(2)) + ' تا ' + fa(cur.r.maxM.toFixed(2)) + ' متر';
+    var g = document.getElementById('aiResGarment');
+    if (g) g.textContent = (cur.res._correctedGarmentId ? dzRow(cur.p.garmentId).label + ' (اصلاح‌شده توسط شما)' : (cur.res.garment || dzRow(cur.p.garmentId).label));
+    var wv = document.getElementById('aiResWidthVal');
+    if (wv) wv.textContent = fa(cur.p.widthCm) + ' سانتی‌متر';
+    var sel = document.getElementById('dzAiGarmentSel');
+    if (sel && document.activeElement !== sel) sel.value = cur.p.garmentId;
+    var ssel = document.getElementById('dzAiSleeveSel');
+    if (ssel && document.activeElement !== ssel) {
+      var sv = DZ_SLEEVELESS[cur.p.garmentId] ? 0 : (sharedProject.sleeveLenCm != null ? sharedProject.sleeveLenCm : 60);
+      ssel.value = String([0, 25, 45, 60].reduce(function (a, b) { return Math.abs(b - sv) < Math.abs(a - sv) ? b : a; }, 60));
+    }
+    var asm = document.getElementById('dzAiAssumptions');
+    if (asm) asm.textContent = 'فرضیات و دلیل عدد: ' + assumptionsText(cur.p, cur.r.factor) +
+      ' تغییر قد، آستین، آبرفت، عرض، سایز یا طرح، عدد را همین‌جا بدون فراخوانی دوبارهٔ هوش مصنوعی به‌روز می‌کند.';
+    var notes = document.getElementById('aiResNotes');
+    if (notes && cur.res._dzNote) notes.textContent = cur.res._dzNote;
+  }
+  global.__dzRenderAi = renderAiCard;
+
+  /* Re-render AI card + quick assumptions after every shared sync. */
+  if (typeof syncSharedViews === 'function') {
+    var origSyncShared = syncSharedViews;
+    syncSharedViews = function () {
+      origSyncShared();
+      try {
+        renderAiCard();
+        var q = computeQuickReference();
+        var sum = document.getElementById('quickRefSummary');
+        if (sum && q.assumptions) sum.textContent = 'فرضیات: ' + q.assumptions;
+        saveGuestState();
+      } catch (e) {}
+    };
+  }
+
+  /* Guest state: non-sensitive meterage inputs only (no photo/identity). */
+  var GUEST_KEY = 'dozyar_guest_meterage_v1';
+  var guestRestored = false;
+  function saveGuestState() {
+    if (!guestRestored) return;
+    try {
+      sessionStorage.setItem(GUEST_KEY, JSON.stringify({
+        size: sharedProject.size, fabricWidthCm: sharedProject.fabricWidthCm,
+        patternType: sharedProject.patternType, patternRepeatCm: sharedProject.patternRepeatCm,
+        shrinkagePct: sharedProject.shrinkagePct, heightCm: sharedProject.heightCm,
+        bustCm: sharedProject.bustCm, waistCm: sharedProject.waistCm, hipCm: sharedProject.hipCm,
+        garmentLenCm: sharedProject.garmentLenCm, sleeveLenCm: sharedProject.sleeveLenCm,
+        quickGarmentId: sharedProject.quickGarmentId, fabricType: global.__fabricType || null
+      }));
+    } catch (e) {}
+  }
+  function restoreGuestState() {
+    try {
+      var raw = sessionStorage.getItem(GUEST_KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        ['size', 'fabricWidthCm', 'patternType', 'patternRepeatCm', 'shrinkagePct', 'heightCm',
+         'bustCm', 'waistCm', 'hipCm', 'garmentLenCm', 'sleeveLenCm', 'quickGarmentId'].forEach(function (k) {
+          if (s[k] != null) sharedProject[k] = s[k];
+        });
+        if (s.fabricType) global.__fabricType = s.fabricType;
+        var setVal = function (id, v) { var el = document.getElementById(id); if (el && v != null) el.value = v; };
+        setVal('aiSizeSelect', sharedProject.size);
+        setVal('aiHeightCm', sharedProject.heightCm);
+        setVal('aiBustCm', sharedProject.bustCm); setVal('aiWaistCm', sharedProject.waistCm);
+        setVal('aiHipCm', sharedProject.hipCm); setVal('aiGarmentLenCm', sharedProject.garmentLenCm);
+        setVal('aiSleeveLenCm', sharedProject.sleeveLenCm);
+        setVal('aiPatternRepeatCm', sharedProject.patternRepeatCm);
+        setVal('aiShrinkagePct', sharedProject.shrinkagePct);
+        setVal('aiWidthNum', sharedProject.fabricWidthCm);
+        setVal('aiWidthRange', sharedProject.fabricWidthCm);
+        document.querySelectorAll('.ai-pattern-btn').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.aiPattern === sharedProject.patternType);
+        });
+        document.querySelectorAll('.ai-fabric-btn').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.aiFabric === global.__fabricType);
+        });
+        if (typeof syncPatternInputsFromShared === 'function') syncPatternInputsFromShared();
+      }
+    } catch (e) {}
+    guestRestored = true;
+    if (typeof syncUI === 'function') syncUI();
+  }
+
+  /* Tab URL sync + back/forward, without touching pattern logic. */
+  function dzSetTabUrl(tab, push) {
+    try {
+      var url = new URL(location.href);
+      if (url.searchParams.get('tab') === tab) return;
+      url.searchParams.set('tab', tab);
+      if (push) history.pushState({ dzTab: tab }, '', url);
+      else history.replaceState({ dzTab: tab }, '', url);
+    } catch (e) {}
+  }
+  if (typeof switchTab === 'function') {
+    var origSwitchTab = switchTab;
+    var dzFromPop = false;
+    switchTab = function (tab) {
+      origSwitchTab(tab);
+      dzSetTabUrl(tab, !dzFromPop);
+    };
+    global.addEventListener('popstate', function (e) {
+      var tab = (e.state && e.state.dzTab) || new URLSearchParams(location.search).get('tab');
+      if (['meterage', 'tryon', 'pattern'].indexOf(tab) >= 0) {
+        dzFromPop = true;
+        try { switchTab(tab); } finally { dzFromPop = false; }
+      }
+    });
+  }
+
+  /* Accessibility labels for sliders and icon-only controls. */
+  function labelControls() {
+    var labels = {
+      aiWidthRange: 'عرض پارچه بر حسب سانتی‌متر',
+      aiHeightCmRange: 'قد بر حسب سانتی‌متر', aiBustCmRange: 'دور سینه بر حسب سانتی‌متر',
+      aiWaistCmRange: 'دور کمر بر حسب سانتی‌متر', aiHipCmRange: 'دور باسن بر حسب سانتی‌متر',
+      aiGarmentLenCmRange: 'قد لباس بر حسب سانتی‌متر', aiSleeveLenCmRange: 'قد آستین بر حسب سانتی‌متر',
+      aiPatternRepeatCmRange: 'تکرار نقش پارچه بر حسب سانتی‌متر', aiShrinkagePctRange: 'درصد آب‌رفت پارچه'
+    };
+    Object.keys(labels).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && !el.getAttribute('aria-label')) el.setAttribute('aria-label', labels[id]);
+    });
+    document.querySelectorAll('input[type="range"]:not([aria-label])').forEach(function (el) {
+      var wrap = el.closest('div');
+      var lab = wrap ? wrap.querySelector('label') : null;
+      el.setAttribute('aria-label', lab ? lab.textContent.trim() : 'اسلایدر تنظیم اندازه');
+    });
+    ['tabMeterage', 'tabTryon', 'tabPattern'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) { el.setAttribute('role', 'tab'); }
+    });
+  }
+
+  function init() { labelControls(); restoreGuestState(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 60); });
+  else setTimeout(init, 60);
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ---- Try-on honesty/privacy glue (browser only) ---- */
+(function () {
+  if (typeof document === 'undefined') return;
+  function $(id) { return document.getElementById(id); }
+  function init() {
+    var box = $('tryonV2');
+    if (!box || $('dzTryonConsent')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'space-y-2';
+    wrap.innerHTML =
+      '<p class="text-xs leading-relaxed" style="color:var(--muted,#666)">' +
+      'این بخش <b>شبیه‌سازی تقریبی</b> است: تصویر با هوش مصنوعی ساخته می‌شود و ممکن است مدل، قد، آستین یا جزئیات لباس با عکس نمونه فرق کند؛ نتیجه را با عکس لباس کنار هم مقایسه کن و مبنای برش قرار نده.</p>' +
+      '<label class="flex items-start gap-2 text-xs font-bold cursor-pointer">' +
+      '<input id="dzTryonConsent" type="checkbox" class="w-4 h-4 mt-0.5">' +
+      '<span>می‌دانم عکس لباس و (در حالت پرو روی خودم) عکس من برای ساخت تصویر به سرور دوزیار و سرویس پردازش تصویر فرستاده می‌شود و با زدن دکمه با ارسالش موافقم.</span></label>' +
+      '<p class="text-[11px] leading-relaxed" style="color:var(--muted,#666)">' +
+      'اگر «تار کردن چهره» روشن باشد، ناحیهٔ بالای عکس (جای تقریبی چهره، بدون تشخیص چهرهٔ واقعی) پیش از ارسال در مرورگر خودت تار می‌شود و عکس پیش از ارسال کوچک و بدون اطلاعات پنهان فایل (مثل مکان) بازنویسی می‌شود. فرمت مجاز JPEG/PNG/WebP و حداکثر حجم فایل اصلی ۱۵ مگابایت است.</p>' +
+      '<button id="dzTryonCancel" type="button" class="hidden py-2 px-4 rounded-xl ios-well text-xs font-extrabold">لغو درخواست</button>' +
+      '<div id="dzTryonCompare" class="hidden grid grid-cols-2 gap-3"></div>';
+    box.appendChild(wrap);
+
+    var controller = null;
+    function loadImg(src) {
+      return new Promise(function (res, rej) {
+        var im = new Image();
+        im.onload = function () { res(im); };
+        im.onerror = rej;
+        im.src = src;
+      });
+    }
+    /* Resize + strip metadata; optional pre-send face-area blur. */
+    async function prepare(src, blurFace) {
+      if (!src || src.endsWith('/')) return null;
+      if (!/^data:image\/(jpeg|png|webp|svg\+xml)/.test(src) && !/^https?:/.test(src)) {
+        throw new Error('فرمت عکس مجاز نیست؛ فقط JPEG، PNG یا WebP.');
+      }
+      if (src.length > 22 * 1024 * 1024) throw new Error('حجم عکس بیش از حد مجاز است؛ عکس سبک‌تری انتخاب کن.');
+      var im = await loadImg(src);
+      var w = im.naturalWidth || 300, h = im.naturalHeight || 400;
+      if (w < 80 || h < 80) throw new Error('ابعاد عکس خیلی کوچک است؛ عکس واضح‌تری انتخاب کن.');
+      var scale = Math.min(1, 1280 / Math.max(w, h));
+      var c = document.createElement('canvas');
+      c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+      var x = c.getContext('2d');
+      x.drawImage(im, 0, 0, c.width, c.height);
+      if (blurFace) {
+        var fw = c.width * 0.46, fh = c.height * 0.24;
+        x.save();
+        x.beginPath();
+        x.ellipse(c.width / 2, fh * 0.52, fw / 2, fh / 2, 0, 0, Math.PI * 2);
+        x.clip();
+        x.filter = 'blur(' + Math.max(12, Math.round(c.width / 45)) + 'px)';
+        x.drawImage(c, 0, 0);
+        x.restore();
+      }
+      return c.toDataURL('image/jpeg', 0.88);
+    }
+
+    async function run(mode) {
+      var status = $('tvStatus');
+      var garmentSrc = $('tryonGarmentPreview').src;
+      var personSrc = $('tryonUserPreview').src;
+      var hasGarment = garmentSrc && !garmentSrc.endsWith('/');
+      var hasPerson = personSrc && !personSrc.endsWith('/');
+      if (!hasGarment) { status.textContent = (mode === 'person' && !hasPerson) ? 'اول عکس لباس و عکس خودت رو انتخاب کن.' : 'اول عکس لباس رو انتخاب کن.'; return; }
+      if (mode === 'person' && !hasPerson) { status.textContent = 'اول عکس خودت رو انتخاب کن.'; return; }
+      if (!$('dzTryonConsent').checked) {
+        status.textContent = 'برای ارسال عکس، اول تیک رضایت ارسال را بزن.';
+        $('dzTryonConsent').focus();
+        return;
+      }
+      var blur = !!($('tryonBlurFace') && $('tryonBlurFace').checked);
+      var cancelBtn = $('dzTryonCancel');
+      try {
+        status.textContent = 'مرحله ۱ از ۳: آماده‌سازی عکس در مرورگر' + (blur && mode === 'person' ? ' و تار کردن ناحیهٔ چهره پیش از ارسال…' : '…');
+        var garment = await prepare(garmentSrc, false);
+        var person = mode === 'person' ? await prepare(personSrc, blur) : null;
+        var flaws = Array.prototype.map.call(document.querySelectorAll('.tvFlaw:checked'), function (el) { return el.value; });
+        controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        cancelBtn.classList.remove('hidden');
+        status.textContent = 'مرحله ۲ از ۳: ارسال به سرور دوزیار و ساخت شبیه‌سازی تقریبی…';
+        var r = await fetch('https://matin.mattysadeghi.ir/api/tryon', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          signal: controller ? controller.signal : undefined,
+          body: JSON.stringify({
+            mode: mode, garment: garment, person: person, blurFace: blur,
+            measurements: { height: $('tvHeight').value, bust: $('tvBust').value, waist: $('tvWaist').value, hip: $('tvHip').value },
+            flaws: flaws
+          })
+        });
+        var d = await r.json().catch(function () { return {}; });
+        if (!r.ok) throw new Error(d.message || d.error || 'سرویس پرو مجازی پاسخ نداد؛ کمی بعد دوباره امتحان کن.');
+        if (!d.image) throw new Error('پاسخ سرویس تصویر نداشت؛ دوباره امتحان کن.');
+        status.textContent = 'مرحله ۳ از ۳: آماده‌سازی نتیجه…';
+        var outImg = d.image;
+        $('tvResult').src = outImg;
+        $('tvResult').classList.remove('hidden');
+        $('tvOutputEmpty').classList.add('hidden');
+        var dl = $('tvDownload');
+        dl.href = outImg; dl.classList.remove('hidden'); dl.classList.add('block');
+        var cmp = $('dzTryonCompare');
+        cmp.innerHTML =
+          '<figure class="space-y-1"><img src="' + garmentSrc + '" alt="عکس مرجع لباس" class="w-full rounded-2xl border border-ios object-contain" style="max-height:320px">' +
+          '<figcaption class="text-[11px] font-bold text-center">عکس مرجع لباس</figcaption></figure>' +
+          '<figure class="space-y-1"><img src="' + outImg + '" alt="شبیه‌سازی تقریبی پرو" class="w-full rounded-2xl border border-ios object-contain" style="max-height:320px">' +
+          '<figcaption class="text-[11px] font-bold text-center">شبیه‌سازی تقریبی (ممکن است با مدل نمونه فرق کند)</figcaption></figure>';
+        cmp.classList.remove('hidden');
+        if ($('tvFit')) $('tvFit').textContent = d.fit || '';
+        status.textContent = 'آماده شد ✅ این شبیه‌سازی تقریبی است؛ برای ساخت دوباره همان دکمه را بزن یا عکس تازه انتخاب کن.';
+        $('tvOutput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (e) {
+        status.textContent = (e && e.name === 'AbortError')
+          ? 'درخواست لغو شد؛ اگر پردازش در سرور شروع شده باشد ممکن است همان‌جا تمام شود، ولی نتیجه‌ای اینجا نشان داده نمی‌شود.'
+          : 'نشد: ' + (e.message || e);
+      } finally {
+        cancelBtn.classList.add('hidden');
+        controller = null;
+      }
+    }
+    $('dzTryonCancel').addEventListener('click', function () { if (controller) controller.abort(); });
+    if ($('tvPersonBtn')) $('tvPersonBtn').onclick = function () { run('person'); };
+    if ($('tvMannequinBtn')) $('tvMannequinBtn').onclick = function () { run('mannequin'); };
+    var old = $('runTryonBtn');
+    if (old) old.onclick = function () { run('person'); };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 80); });
+  else setTimeout(init, 80);
+})();
+
+</script>
+</body>
 </html>
