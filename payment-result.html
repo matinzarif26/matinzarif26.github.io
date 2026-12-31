@@ -159,6 +159,11 @@ input[type=checkbox]{accent-color:#0071e3}
 html[data-mode="dark"] input[type=checkbox]{accent-color:#D9A849}
 html[data-mode="dark"] :focus-visible{outline-color:#E9C46A!important}
 html[data-mode="dark"] body #dayNightToggleBtn{box-shadow:0 8px 18px -4px rgba(233,196,106,.45),0 3px 8px -2px rgba(233,196,106,.32)!important}
+
+/* اصلاح سوم: چشمک در فوکوس و هاور جابه‌جا نشود و جداکننده زیر دکمه ورود در شب طلایی باشد */
+.dz-pass-eye,.dz-pass-eye:hover,.dz-pass-eye:active,.dz-pass-eye:focus,.dz-pass-eye:focus-visible{transform:translateY(-50%)!important;transition:none!important}
+html[data-mode="dark"] #authBtn + div{background:linear-gradient(90deg,transparent,rgba(233,196,106,.55),transparent)!important}
+html[data-mode="dark"] #authBox .a177btn,html[data-mode="dark"] #authBox #authBtn{border-color:#E9C46A!important;outline-color:#E9C46A!important}
 </style>
 <script id="dz-eye-script-20261231">
 (function(){
