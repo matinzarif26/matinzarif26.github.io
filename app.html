@@ -1857,9 +1857,9 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
       { id: 'matin', label: 'متد شخصی متین' }
     ];
     const PAT_EASES = [
-      { id: 'fitted', label: 'اندامی', bustEase: 4, waistEase: 2, hipEase: 3, armEase: 3 },
-      { id: 'regular', label: 'معمولی', bustEase: 6, waistEase: 4, hipEase: 4, armEase: 4.5 },
-      { id: 'loose', label: 'آزاد', bustEase: 10, waistEase: 8, hipEase: 6, armEase: 6.5 }
+      { id: 'fitted', label: 'اندامی' },
+      { id: 'regular', label: 'معمولی' },
+      { id: 'loose', label: 'آزاد' }
     ];
     const PAT_MANIPS = {
       bodice: [
@@ -1927,318 +1927,53 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
       seam: 1.5, showSeam: true, showA4: true
     };
 
-    // ---- TailorCAD 1:1 Mathematical Geometry Kernel (in real centimeters) ----
-    function getEaseSpec() {
-      return PAT_EASES.find(e => e.id === pat.ease) || PAT_EASES[1];
+    // ---- TailorCAD 1:1 Mathematical 
+    // ---- Pattern client (server-side engine; browser only sends measurements) ----
+    let __patSeq = 0, __patTimer = null;
+    function __patPayload(output) {
+      return { pat: Object.assign({}, pat), output: output || 'preview',
+               theme: (document.documentElement.getAttribute('data-mode') === 'dark') ? 'dark' : 'light' };
     }
-
-    function cubicPt(p0, p1, p2, p3, t) {
-      const mt = 1 - t;
-      return {
-        x: mt*mt*mt*p0.x + 3*mt*mt*t*p1.x + 3*mt*t*t*p2.x + t*t*t*p3.x,
-        y: mt*mt*mt*p0.y + 3*mt*mt*t*p1.y + 3*mt*t*t*p2.y + t*t*t*p3.y
-      };
+    async function __patFetch(output) {
+      const r = await fetch('https://matin.mattysadeghi.ir/api/pattern', {
+        method: 'POST', credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(__patPayload(output)) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok) throw new Error(d.message || 'موتور الگوسازی در دسترس نیست.');
+      return d;
     }
-
-    function cubicLengthCm(p0, p1, p2, p3, steps = 32) {
-      let len = 0, prev = p0;
-      for (let i = 1; i <= steps; i++) {
-        const cur = cubicPt(p0, p1, p2, p3, i / steps);
-        len += Math.hypot(cur.x - prev.x, cur.y - prev.y);
-        prev = cur;
-      }
-      return len;
+    function drawPatternSvg() {
+      clearTimeout(__patTimer);
+      __patTimer = setTimeout(async () => {
+        const seq = ++__patSeq;
+        try {
+          const d = await __patFetch('preview');
+          if (seq !== __patSeq) return;
+          const svg = document.getElementById('patternSvg');
+          if (svg) svg.innerHTML = d.svgInner || '';
+          const t = document.getElementById('patternBoardTitle');
+          if (t && d.title) t.textContent = d.title;
+          const c = document.getElementById('patA4Count');
+          if (c && d.a4Count) c.textContent = d.a4Count;
+          const bar = document.getElementById('cadChecksBar');
+          if (bar && d.checksHtml != null) bar.innerHTML = d.checksHtml;
+          const g = document.getElementById('draftGuideBody');
+          if (g && d.guideHtml != null) g.innerHTML = d.guideHtml;
+        } catch (e) { if (seq === __patSeq) showToast(e.message); }
+      }, 180);
     }
-
-    function sampleCubic(p0, p1, p2, p3, steps = 16) {
-      const pts = [];
-      for (let i = 0; i <= steps; i++) pts.push(cubicPt(p0, p1, p2, p3, i / steps));
-      return pts;
+    async function downloadPatternFromServer(output, filename, mime) {
+      try {
+        const d = await __patFetch(output);
+        const blob = new Blob([d.content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      } catch (e) { showToast(e.message); }
     }
-
-    // Build exact real-cm polylines for DXF & 1:1 SVG export + CAD verification metrics
-    function getMethodLabel() {
-      return (PAT_METHODS.find(m => m.id === pat.method) || PAT_METHODS[0]).label;
-    }
-
-    function computeCadModel() {
-      const ez = getEaseSpec();
-      const isMuller = pat.method === 'matin';
-      const isGrlavin = pat.method === 'grlavin';
-      const mLabel = getMethodLabel();
-
-      if (pat.block === 'bodice') {
-        const halfBust = (pat.bust + ez.bustEase) / 2;
-        const shoulderSlopeAdj = pat.shoulderFix === 'sloping' ? 1.5 : pat.shoulderFix === 'square' ? -1.0 : 0;
-        const frontBustAdj = (pat.fixFullBust ? 1.5 : 0) + (pat.fixFullBelly ? 1.0 : 0);
-        const backArmholeDepth = (isGrlavin ? (pat.bust / 4 - 1.5) : isMuller ? (pat.bust / 10 + 10.5) : (pat.bust / 10 + 11.2)) + shoulderSlopeAdj * 0.4;
-        const minBodiceLen = Math.min(pat.frontBodiceLen, pat.backBodiceLen);
-        const maxBodiceLen = Math.max(pat.frontBodiceLen, pat.backBodiceLen);
-        const diffCm = Math.max(1.5, Math.abs(pat.frontBodiceLen - pat.backBodiceLen));
-        const sideSeamCm = Math.max(14, minBodiceLen - backArmholeDepth);
-        const frontAboveArmCm = Math.max(16, minBodiceLen - sideSeamCm);
-        const backAboveArmCm = frontAboveArmCm + diffCm; // Back is always vertically taller above the armhole line
-        const neckW = isGrlavin ? (pat.neck / 6 + 0.6) : isMuller ? (pat.neck / 6 + 0.5) : (pat.neck / 6 + 0.8);
-        const neckFrontD = isGrlavin ? (neckW + 1.5) : (neckW + 1.0);
-        const conv = (pat.manip.bodice || 'base') === 'garment';
-        const convBust = conv ? 1.75 : 0, convWaist = conv ? 1 : 0, convHip = conv ? 1 : 0, convDrop = conv ? 1.75 : 0, convOpen = conv ? 2.25 : 0;
-        const backW = (pat.bust + ez.bustEase) / 4 - 1 + convBust;
-        const frontW = (pat.bust + ez.bustEase) / 4 + 1 + frontBustAdj + convBust;
-        const bustDartCm = Math.max(2.0, Math.min(11.5, (pat.bust - 76) * 0.14 + 3.2 + (pat.fixFullBust ? 2.0 : 0)));
-        const waistDiff = Math.max(0, (pat.bust + ez.bustEase - (pat.waist + ez.waistEase)) / 4);
-        const waistDartBackRaw = Math.min(3.5, Math.max(1.5, waistDiff * 0.55));
-        const waistDartFront = Math.min(3.5, Math.max(1.5, waistDiff * 0.5));
-        const cbWaistIndent = pat.fixSwayBack ? 2.5 : 2.0;
-        // Compensate the center-back intake so the finished back waist stays
-        // at the given measurement: shrink the back waist dart first; any
-        // remainder is taken up by the side point in backWaistW below.
-        const cbDartReduction = Math.min(cbWaistIndent, Math.max(0, waistDartBackRaw - 0.5));
-        const waistDartBack = waistDartBackRaw - cbDartReduction;
-        const backWaistW = Math.max(14, cbWaistIndent + (pat.waist + ez.waistEase) / 4 + waistDartBack) + convWaist;
-        const frontWaistW = Math.max(14, (pat.waist + ez.waistEase) / 4 + waistDartFront) + (pat.fixFullBelly ? 1.5 : 0) + convWaist;
-
-        // Exact armhole curves in cm (Back is taller above shared armhole line; side seam is strictly equal)
-        const backTotalH = sideSeamCm + backAboveArmCm;
-        const frontTotalH = sideSeamCm + frontAboveArmCm;
-        const isShoulderDartOpen = (pat.manip.bodice || 'base') === 'base';
-        const frontShoulderDrawnCm = isShoulderDartOpen ? (pat.shoulder + bustDartCm) : pat.shoulder;
-        const bShEnd = { x: neckW + pat.shoulder * 0.96, y: 2.0 };
-        const bArmEnd = { x: backW, y: backAboveArmCm };
-        const bArmLen = cubicLengthCm(bShEnd, { x: pat.backKaror / 2, y: backAboveArmCm * 0.52 }, { x: backW - 3.4, y: backAboveArmCm }, bArmEnd);
-
-        const fShEnd = { x: neckW + frontShoulderDrawnCm * 0.95, y: 3.2 };
-        const fArmEnd = { x: frontW, y: frontAboveArmCm };
-        const fArmLen = cubicLengthCm(fShEnd, { x: pat.frontKaror / 2, y: frontAboveArmCm * 0.54 }, { x: frontW - 3.6, y: frontAboveArmCm }, fArmEnd);
-
-        const totalArmholeCm = bArmLen + fArmLen;
-        const armDiff = totalArmholeCm - pat.armholeCircum;
-
-        // Extend Back & Front smoothly down to Hipline (خط باسن)
-        const backHipW = (pat.hip + ez.hipEase) / 4 - 1 + convHip;
-        const frontHipW = (pat.hip + ez.hipEase) / 4 + 1 + (pat.fixFullBelly ? 1.0 : 0) + convHip;
-        const hipBottomY = backTotalH + pat.hipDepth;
-
-        // Polylines in cm for DXF/1:1 export (extended to hip line; Back taller above shared armhole)
-        const backPoly = [
-          { x: 0, y: 2 }, { x: neckW, y: 0 }, bShEnd,
-          ...sampleCubic(bShEnd, { x: pat.backKaror / 2, y: backAboveArmCm * 0.52 }, { x: backW - 3.4, y: backAboveArmCm }, bArmEnd, 14),
-          { x: backWaistW, y: backTotalH },
-          ...sampleCubic({ x: backWaistW, y: backTotalH }, { x: backHipW, y: backTotalH + pat.hipDepth * 0.35 }, { x: backHipW, y: hipBottomY - 3 }, { x: backHipW, y: hipBottomY }, 10),
-          { x: 0, y: hipBottomY },
-          ...(cbWaistIndent > 0 ? [{ x: cbWaistIndent, y: backTotalH }, { x: 0, y: backAboveArmCm }] : []),
-          { x: 0, y: 2 }
-        ];
-        const ox = Math.max(backW, backHipW) + 8;
-        const yOff = backTotalH - frontTotalH;
-        const frontPoly = [
-          { x: ox, y: yOff + neckFrontD }, { x: ox + neckW, y: yOff }, { x: ox + fShEnd.x, y: yOff + fShEnd.y },
-          ...sampleCubic(
-            { x: ox + fShEnd.x, y: yOff + fShEnd.y },
-            { x: ox + pat.frontKaror / 2, y: yOff + frontAboveArmCm * 0.54 },
-            { x: ox + frontW - 3.6, y: yOff + frontAboveArmCm },
-            { x: ox + frontW, y: yOff + frontAboveArmCm }, 14
-          ),
-          { x: ox + frontWaistW, y: backTotalH },
-          ...sampleCubic({ x: ox + frontWaistW, y: backTotalH }, { x: ox + frontHipW, y: backTotalH + pat.hipDepth * 0.35 }, { x: ox + frontHipW, y: hipBottomY - 3 }, { x: ox + frontHipW, y: hipBottomY }, 10),
-          { x: ox - convOpen, y: hipBottomY }, { x: ox - convOpen, y: yOff + neckFrontD }
-        ];
-
-        return {
-          pieces: [{ name: 'BACK_BODICE', pts: backPoly }, { name: 'FRONT_BODICE', pts: frontPoly }],
-          checks: [
-            { label: 'طول خط پهلو (پشت = جلو)', val: fmtCm(sideSeamCm), ok: true, note: `${mLabel} • تطابق ۰٫۰ سانت` },
-            { label: 'محیط حلقه رسم‌شده', val: fmtCm(totalArmholeCm), ok: Math.abs(armDiff) <= 3.5, note: `هدف: ${fmtCm(pat.armholeCircum)}` },
-            { label: 'پنس سینه (کنفورماسیون)', val: fmtCm(bustDartCm), ok: true, note: `پنس کمر: ${fmtCm(waistDartFront)}` }
-          ],
-          metrics: { conv, convBust, convWaist, convHip, convDrop, convOpen, backArmholeDepth, sideSeamCm, frontAboveArmCm, backAboveArmCm, backTotalH, frontTotalH, diffCm, neckW, neckFrontD, backW, frontW, backHipW, frontHipW, bustDartCm, waistDartBack, waistDartFront, backWaistW, frontWaistW, totalArmholeCm, shoulderSlopeAdj, isShoulderDartOpen, frontShoulderDrawnCm, cbWaistIndent }
-        };
-      }
-
-      if (pat.block === 'sleeve') {
-        // Frame method from the user's voice notes (measurements: arm, shoulder, shoulder-to-elbow, shoulder-to-wrist, wrist)
-        const frameW = pat.armCircum / 2 + 4;
-        const frameH = Math.max(20, pat.sleeveLen - pat.shoulder);
-        const cx = frameW / 2;
-        const capTop = { x: cx, y: -pat.shoulder };
-        const rPt = { x: frameW, y: frameW / 2 };
-        const lPt = { x: 0, y: 2 };
-        const drop = 1.75; // underarm drop carried from bodice conversion
-        const off = (a, b, t, d) => { const mx = a.x + (b.x - a.x) * t, my = a.y + (b.y - a.y) * t; const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1; return { x: mx + (-dy / L) * d, y: my + (dx / L) * d }; };
-        const elbowY = Math.max(8, (pat.elbowLen || pat.sleeveLen * 0.55) - pat.shoulder);
-        const wristL = { x: 2, y: frameH }, wristR = { x: frameW - 2, y: frameH };
-        const poly = [
-          ...sampleCubic(lPt, off(lPt, capTop, 0.33, -1), { x: cx - 4.5, y: capTop.y }, capTop, 12),
-          ...sampleCubic(capTop, { x: cx + 4.5, y: capTop.y }, off(capTop, rPt, 0.8, 1.2), rPt, 12),
-          { x: frameW, y: elbowY }, wristR, wristL, { x: 0, y: elbowY }, lPt
-        ];
-        const capCurveCm = poly.slice(0, 25).reduce((acc, q, i, arr) => i ? acc + Math.hypot(q.x - arr[i-1].x, q.y - arr[i-1].y) : acc, 0);
-        const capEase = capCurveCm - pat.armholeCircum;
-        return {
-          pieces: [{ name: 'SLEEVE', pts: poly }],
-          lines: [{ name: 'SLEEVE_CENTER', pts: [capTop, { x: cx, y: frameH }] }, { name: 'SLEEVE_ELBOW', pts: [{ x: 0, y: elbowY }, { x: frameW, y: elbowY }] }],
-          checks: [
-            { label: 'عرض کادر آستین', val: fmtCm(frameW), ok: true, note: `${mLabel}` },
-            { label: 'محیط تاج آستین', val: fmtCm(capCurveCm), ok: true, note: `قد آستین: ${fmtCm(pat.sleeveLen)}` },
-            { label: 'میزان خوردِ آستین', val: (capEase >= 0 ? '+' : '') + fmtCm(capEase), ok: capEase >= -1 && capEase <= 6, note: `هدف حلقه: ${fmtCm(pat.armholeCircum)}` }
-          ],
-          metrics: { capH: pat.shoulder, bicepW: frameW * 2, wristW: frameW - 4, capCurveCm, capEase, frameW, frameH, elbowY }
-        };
-      }
-
-      if (pat.block === 'skirt') {
-        const hipW = (pat.hip + ez.hipEase) / 4;
-        const waistW = (pat.waist + ez.waistEase) / 4;
-        const totalDart = Math.max(1.5, hipW - waistW);
-        const waistDart = Math.min(3.5, totalDart * 0.6);
-        const sideCurve = Math.max(0, totalDart - waistDart);
-        const backPoly = [
-          { x: 0, y: 1 }, { x: waistW + waistDart, y: 0 }, { x: hipW, y: pat.hipDepth },
-          { x: hipW, y: pat.skirtLen }, { x: 0, y: pat.skirtLen }, { x: 0, y: 1 }
-        ];
-        const ox = hipW + 6;
-        const frontPoly = [
-          { x: ox, y: 0.5 }, { x: ox + waistW + waistDart, y: 0 }, { x: ox + hipW, y: pat.hipDepth },
-          { x: ox + hipW, y: pat.skirtLen }, { x: ox, y: pat.skirtLen }, { x: ox, y: 0.5 }
-        ];
-        return {
-          pieces: [{ name: 'BACK_SKIRT', pts: backPoly }, { name: 'FRONT_SKIRT', pts: frontPoly }],
-          checks: [
-            { label: 'پهنای پنس کمر', val: fmtCm(waistDart), ok: true, note: 'طول پنس: ۱۰ جلو / ۱۲ پشت' },
-            { label: 'انحنای پهلو (باسن به کمر)', val: fmtCm(sideCurve), ok: true, note: 'مساوی در جلو و پشت' },
-            { label: 'عرض ۱/۴ باسن با آزادی', val: fmtCm(hipW), ok: true, note: `قد باسن: ${fmtCm(pat.hipDepth)}` }
-          ],
-          metrics: { hipW, waistW, waistDart, sideCurve }
-        };
-      }
-
-      // Pants: point construction from the user's voice notes; back drafted over front, then separated
-      const P = {};
-      P[1] = { x: 0, y: 0 };
-      P[2] = { x: 0, y: 1.25 };
-      P[3] = { x: 0, y: Math.max(8, pat.crotchDepth - 4) };
-      P[4] = { x: 0, y: P[2].y + pat.waistToHem };
-      P[5] = { x: 0, y: P[2].y + pat.waistToKnee };
-      P[6] = { x: 0, y: P[3].y - (pat.hip / 20 + 3) };
-      P[7] = { x: pat.hip / 4 - 1, y: P[6].y };
-      P[8] = { x: P[7].x + pat.hip / 20 + 1.25, y: P[7].y };
-      P[9] = { x: P[7].x, y: P[2].y };
-      P['9a'] = { x: P[9].x - 1, y: P[9].y };
-      P['7a'] = { x: P[7].x + 0.5, y: P[7].y };
-      const creaseX = (P[6].x + P[7].x) / 2;
-      P[10] = { x: creaseX, y: P[6].y };
-      P[11] = { x: creaseX, y: P[2].y };
-      P[12] = { x: creaseX, y: P[4].y };
-      P[13] = { x: creaseX, y: P[5].y };
-      const fKneeW = pat.kneeCircum / 2 - 1, fHemW = pat.hemCircum / 2 - 1;
-      P[14] = { x: creaseX - fHemW / 2, y: P[4].y };
-      P[15] = { x: creaseX + fHemW / 2, y: P[4].y };
-      P[16] = { x: creaseX - fKneeW / 2, y: P[5].y };
-      P[17] = { x: creaseX + fKneeW / 2, y: P[5].y };
-      P[18] = P[8];
-      P[19] = { x: P['9a'].x - pat.waist / 4, y: P['9a'].y };
-      P['19a'] = { x: P[19].x, y: P[19].y - 1 };
-      const frontPantsPoly = [P['19a'], P['9a'], P['7a'],
-        ...sampleCubic(P['7a'], { x: P[18].x - 1, y: P['7a'].y + 2 }, { x: P[18].x, y: P[17].y - 6 }, P[17], 8),
-        P[15], P[14], P[16],
-        ...sampleCubic(P[16], { x: P[14].x - 0.5, y: (P[16].y + P[6].y) / 2 }, { x: P[6].x, y: P[6].y + 4 }, P[6], 8),
-        P['19a']];
-      // Back over front
-      P[20] = { x: 0, y: P[3].y - (pat.fixSwayBack ? 3 : 4) };
-      P[21] = { x: creaseX + 1, y: P[10].y };
-      P[24] = { x: P[14].x - 1.5, y: P[6].y - 1 };
-      P[33] = { x: P[24].x + 4, y: P[2].y - 2.5 };
-      P[32] = { x: P[33].x + 1, y: P[33].y + 1 };
-      P[31] = { x: P[33].x + pat.waist / 4 + 2, y: P[33].y - 1 };
-      P[23] = { x: P[31].x + 1, y: P[31].y + 4 };
-      P[22] = { x: P[23].x + 1, y: P[23].y + 6 };
-      P[25] = { x: P[14].x - 1, y: P[14].y };
-      P[26] = { x: P[15].x + 1, y: P[15].y };
-      P[27] = { x: P[17].x + 1, y: P[17].y };
-      P[28] = { x: P[16].x - 1, y: P[16].y };
-      P[29] = { x: P[21].x, y: P[2].y - 2 };
-      P[36] = { x: P[18].x + pat.hip / 10 - 1, y: P[18].y + 0.5 };
-      const backRaw = [P[33], P[31], P[23], P[22],
-        ...sampleCubic(P[22], { x: P[36].x - 2, y: P[22].y + 4 }, { x: P[36].x, y: P[36].y - 4 }, P[36], 8),
-        ...sampleCubic(P[36], { x: P[27].x + 3, y: P[36].y + 8 }, { x: P[27].x + 0.5, y: P[27].y - 10 }, P[27], 8),
-        P[26], P[25], P[28],
-        ...sampleCubic(P[28], { x: P[25].x - 0.5, y: (P[28].y + P[24].y) / 2 }, { x: P[24].x, y: P[24].y + 5 }, P[24], 8),
-        ...sampleCubic(P[24], { x: (P[24].x + P[33].x) / 2, y: P[24].y - 3 }, { x: P[33].x + 2, y: P[33].y + 2 }, P[33], 8)];
-      const shiftX = Math.max(...frontPantsPoly.map(q => q.x)) + 10 - Math.min(...backRaw.map(q => q.x));
-      const sh = q => ({ x: q.x + shiftX, y: q.y });
-      const backPantsPoly = backRaw.map(sh);
-      const dartMid = { x: (P[31].x + P[32].x) / 2, y: (P[31].y + P[32].y) / 2 };
-      const calcInseam = Math.max(50, pat.waistToHem - pat.crotchDepth);
-      const inseamDiff = Math.abs(calcInseam - pat.inseamLen);
-      return {
-        pieces: [{ name: 'FRONT_PANTS', pts: frontPantsPoly }, { name: 'BACK_PANTS', pts: backPantsPoly }],
-        lines: [
-          { name: 'CREASE_FRONT', pts: [P[11], P[10], P[13], P[12]] },
-          { name: 'CREASE_BACK', pts: [sh(P[29]), sh(P[21]), sh({ x: P[21].x, y: P[5].y }), sh({ x: P[21].x, y: P[4].y })] },
-          { name: 'BACK_DART', pts: [sh({ x: dartMid.x - 1, y: dartMid.y }), sh({ x: dartMid.x, y: dartMid.y + 11 }), sh({ x: dartMid.x + 1, y: dartMid.y })] }
-        ],
-        checks: [
-          { label: 'جداسازی جلو و پشت شلوار', val: 'انجام شد', ok: true, note: `${mLabel}` },
-          { label: 'خط اتوی جلو و پشت', val: 'رسم شد', ok: true, note: `زانو: ${fmtCm(pat.waistToKnee)}` },
-          { label: 'تطابق قد داخلی پا', val: fmtCm(calcInseam), ok: inseamDiff <= 3, note: `اندازه واردشده: ${fmtCm(pat.inseamLen)}` }
-        ],
-        metrics: { fHipW: pat.hip / 4 - 1, bHipW: pat.hip / 4 + 1, fWaistW: pat.waist / 4, bWaistW: pat.waist / 4 + 2, fCrotch: pat.hip / 20 + 1.25, bCrotch: pat.hip / 10, fKnee: fKneeW, bKnee: fKneeW + 2, fHem: fHemW, bHem: fHemW + 2, pts: P, shiftX }
-      };
-    }
-
-    function renderCadChecks(cad) {
-      const el = document.getElementById('cadChecksBar');
-      if (!el || !cad || !cad.checks) return;
-      el.innerHTML = cad.checks.map(c => `
-        <div class="ios-well p-2.5 border ${c.ok ? 'border-emerald-500/30' : 'border-amber-500/40'}">
-          <div class="flex items-center justify-between gap-1 text-[10px] font-bold text-muted">
-            <span class="truncate">${c.label}</span>
-            <span class="${c.ok ? 'text-emerald-600' : 'text-amber-600'} font-black">${c.ok ? '✓' : '!'}</span>
-          </div>
-          <div class="text-xs font-black text-ink mt-0.5">${c.val}</div>
-          <div class="text-[10px] text-muted mt-0.5">${c.note}</div>
-        </div>
-      `).join('');
-    }
-
-    function buildReal1to1Svg(cad) {
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      cad.pieces.forEach(pc => pc.pts.forEach(p => {
-        if (p.x < minX) minX = p.x; if (p.y < minY) minY = p.y;
-        if (p.x > maxX) maxX = p.x; if (p.y > maxY) maxY = p.y;
-      }));
-      const pad = 4;
-      const wCm = Math.ceil(maxX - minX + pad * 2);
-      const hCm = Math.ceil(maxY - minY + pad * 2 + 8);
-      const ox = -minX + pad, oy = -minY + pad + 7;
-      const paths = cad.pieces.map(pc => {
-        const d = pc.pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.x + ox).toFixed(2)} ${(p.y + oy).toFixed(2)}`).join(' ') + ' Z';
-        return `<path d="${d}" fill="none" stroke="#0071E3" stroke-width="0.18"/>`;
-      }).join('\n  ');
-      return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${wCm}cm" height="${hCm}cm" viewBox="0 0 ${wCm} ${hCm}">\n  <!-- 5x5 cm Calibration Test Square -->\n  <rect x="2" y="1.5" width="5" height="5" fill="none" stroke="#0066CC" stroke-width="0.12"/>\n  <text x="4.5" y="4.3" text-anchor="middle" font-size="1" font-family="sans-serif" fill="#0066CC">5x5 cm</text>\n  ${paths}\n  ${(cad.lines || []).map(ln => `<path d="${ln.pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.x + ox).toFixed(2)} ${(p.y + oy).toFixed(2)}`).join(' ')}" fill="none" stroke="#0066CC" stroke-width="0.12" stroke-dasharray="0.8 0.5"/>`).join('\n  ')}\n</svg>`;
-    }
-
-    function buildIndustrialDxf(cad) {
-      // Standard AutoCAD/GeminiCAD ASCII DXF (units: millimeters)
-      let lines = ['0', 'SECTION', '2', 'HEADER', '9', '$INSUNITS', '70', '4', '0', 'ENDSEC', '0', 'SECTION', '2', 'ENTITIES'];
-      cad.pieces.forEach(pc => {
-        const pts = pc.pts;
-        for (let i = 0; i < pts.length - 1; i++) {
-          const a = pts[i], b = pts[i + 1];
-          lines.push(
-            '0', 'LINE', '8', pc.name,
-            '10', (a.x * 10).toFixed(2), '20', (-a.y * 10).toFixed(2), '30', '0.0',
-            '11', (b.x * 10).toFixed(2), '21', (-b.y * 10).toFixed(2), '31', '0.0'
-          );
-        }
-      });
-      (cad.lines || []).forEach(ln => { for (let i = 0; i < ln.pts.length - 1; i++) { const a = ln.pts[i], b = ln.pts[i + 1]; lines.push('0', 'LINE', '8', ln.name, '10', (a.x * 10).toFixed(2), '20', (-a.y * 10).toFixed(2), '30', '0.0', '11', (b.x * 10).toFixed(2), '21', (-b.y * 10).toFixed(2), '31', '0.0'); } });
-      lines.push('0', 'ENDSEC', '0', 'EOF');
-      return lines.join('\n');
-    }
-
-    let lastRenderedBlock = null;
-
-    function sliderCardHtml(f) {
+function sliderCardHtml(f) {
       return `
         <div class="ios-well p-2">
           <div class="flex items-center justify-between gap-1 text-[11px] mb-1">
@@ -2295,542 +2030,6 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
         secGrid.innerHTML = '';
       }
     }
-
-    function drawPatternSvg() {
-      document.getElementById('patSeamVal').textContent = pat.standardSeam
-        ? 'یقه ۱ / پهلو ۱٫۵ / لبه ۳ سانت'
-        : `${toFaDigits(pat.seam)} سانت (یکسان)`;
-      document.getElementById('patCustomSeamWrap').classList.toggle('hidden', pat.standardSeam);
-      document.getElementById('patSeamAllowance').value = pat.seam;
-
-      const cad = computeCadModel();
-      const m = cad.metrics;
-      const mLabel = getMethodLabel();
-      const tc = getThemeColors();
-      const activeManip = pat.manip[pat.block] || 'base';
-
-      let grid = '';
-      if (pat.showA4) {
-        for (let gx = 24; gx < 628; gx += 118) grid += `<line x1="${gx}" y1="12" x2="${gx}" y2="488" stroke="${tc.grid}" stroke-width="1" stroke-dasharray="4 4"/>`;
-        for (let gy = 12; gy < 488; gy += 156) grid += `<line x1="24" y1="${gy}" x2="628" y2="${gy}" stroke="${tc.grid}" stroke-width="1" stroke-dasharray="4 4"/>`;
-      }
-
-      let body = '';
-      let marks = '';
-
-      if (pat.block === 'bodice') {
-        document.getElementById('patternBoardTitle').textContent = `الگوی بدنه تا خط باسن (${mLabel} | پشت بلندتر از کف حلقه به بالا)`;
-        const totalCmH = m.backTotalH + pat.hipDepth;
-        const S = Math.min(6.3, 434 / Math.max(52, totalCmH));
-
-        const bw = m.backW * S;
-        const fw = m.frontW * S;
-        const bWaistW = m.backWaistW * S;
-        const fWaistW = m.frontWaistW * S;
-        const bHipW = m.backHipW * S;
-        const fHipW = m.frontHipW * S;
-
-        // Shared Hipline, Shared Waistline, Shared Armhole Line => Identical Side Seams!
-        const hipY = 468;
-        const waistY = hipY - pat.hipDepth * S;
-        const armY = waistY - m.sideSeamCm * S;
-        const topFrontY = Math.max(42, armY - m.frontAboveArmCm * S);
-        const topBackY = Math.max(22, topFrontY - m.diffCm * S);
-
-        const neckW = Math.max(22, m.neckW * S);
-        const neckFrontD = Math.max(26, m.neckFrontD * S);
-        const backKarorY = topBackY + (armY - topBackY) * 0.52;
-        const frontKarorY = topFrontY + (armY - topFrontY) * 0.54;
-        const backKarorW = Math.min(bw - 6, (pat.backKaror / 2) * S);
-        const frontKarorW = Math.min(fw - 8, (pat.frontKaror / 2) * S);
-        const shSlopeBack = (2.0 + (m.shoulderSlopeAdj || 0) * 0.5) * S;
-        const shSlopeFront = (3.2 + (m.shoulderSlopeAdj || 0) * 0.5) * S;
-
-        const bx = 66;
-        const fx = 352;
-
-        const bpX = fx + Math.min(fw - 14, (pat.bustSpan / 2) * S);
-        const bpY = Math.min(waistY - 16, topFrontY + pat.bustDepth * S);
-        const backShEndX = bx + neckW + pat.shoulder * S * 0.88;
-        const dartWpx = m.isShoulderDartOpen ? Math.min(34, m.bustDartCm * S * 0.82) : 0;
-        const frontShEndX = fx + neckW + pat.shoulder * S * 0.88 + dartWpx; // Wider by exact open dart intake!
-        const shDartStartX = fx + neckW + pat.shoulder * S * 0.32;
-        const shDartY1 = topFrontY + shSlopeFront * 0.34;
-        const shDartY2 = topFrontY + shSlopeFront * 0.52;
-
-        const cbIndentPx = (m.cbWaistIndent || 0) * S;
-        // Complete Back & Front Bodice Paths Extended Smoothly to Hipline (with 2cm Center-Back waist dart in Grlavin / Sway-Back)
-        const pBack = cbIndentPx > 0
-          ? `M ${bx} ${topBackY + 10} Q ${bx + neckW * 0.65} ${topBackY + 10} ${bx + neckW} ${topBackY} L ${backShEndX} ${topBackY + shSlopeBack} C ${bx + backKarorW} ${backKarorY}, ${bx + bw - 3.4 * S} ${armY}, ${bx + bw} ${armY} L ${bx + bWaistW} ${waistY} Q ${bx + bHipW} ${waistY + (hipY - waistY) * 0.35} ${bx + bHipW} ${hipY} L ${bx} ${hipY} Q ${bx + cbIndentPx} ${waistY + (hipY - waistY) * 0.35} ${bx + cbIndentPx} ${waistY} L ${bx} ${armY} Z`
-          : `M ${bx} ${topBackY + 10} Q ${bx + neckW * 0.65} ${topBackY + 10} ${bx + neckW} ${topBackY} L ${backShEndX} ${topBackY + shSlopeBack} C ${bx + backKarorW} ${backKarorY}, ${bx + bw - 3.4 * S} ${armY}, ${bx + bw} ${armY} L ${bx + bWaistW} ${waistY} Q ${bx + bHipW} ${waistY + (hipY - waistY) * 0.35} ${bx + bHipW} ${hipY} L ${bx} ${hipY} Z`;
-        const pFront = m.isShoulderDartOpen
-          ? `M ${fx} ${topFrontY + neckFrontD} Q ${fx + neckW * 0.72} ${topFrontY + neckFrontD} ${fx + neckW} ${topFrontY} L ${shDartStartX} ${shDartY1} L ${bpX} ${bpY} L ${shDartStartX + dartWpx} ${shDartY2} L ${frontShEndX} ${topFrontY + shSlopeFront} C ${fx + frontKarorW + dartWpx * 0.35} ${frontKarorY}, ${fx + fw - 3.6 * S} ${armY}, ${fx + fw} ${armY} L ${fx + fWaistW} ${waistY} Q ${fx + fHipW} ${waistY + (hipY - waistY) * 0.35} ${fx + fHipW} ${hipY} L ${fx} ${hipY} Z`
-          : `M ${fx} ${topFrontY + neckFrontD} Q ${fx + neckW * 0.72} ${topFrontY + neckFrontD} ${fx + neckW} ${topFrontY} L ${frontShEndX} ${topFrontY + shSlopeFront} C ${fx + frontKarorW} ${frontKarorY}, ${fx + fw - 3.6 * S} ${armY}, ${fx + fw} ${armY} L ${fx + fWaistW} ${waistY} Q ${fx + fHipW} ${waistY + (hipY - waistY) * 0.35} ${fx + fHipW} ${hipY} L ${fx} ${hipY} Z`;
-
-        body = `
-          ${pat.showSeam && pat.seam > 0 ? `<path d="${pBack}" fill="none" stroke="${tc.cutRed}" stroke-width="${pat.seam * 2.8}" stroke-dasharray="7 4" opacity="0.72"/><path d="${pFront}" fill="none" stroke="${tc.cutRed}" stroke-width="${pat.seam * 2.8}" stroke-dasharray="7 4" opacity="0.72"/>` : ''}
-          <!-- Shared Armhole, Waist & Hip Horizontal Reference Lines -->
-          <line x1="${bx - 12}" y1="${armY}" x2="${fx + Math.max(fw, fHipW) + 12}" y2="${armY}" stroke="${tc.appleGreen}" stroke-width="1.3" stroke-dasharray="5 3" opacity="0.75"/>
-          <line x1="${bx - 12}" y1="${waistY}" x2="${fx + Math.max(fw, fHipW) + 12}" y2="${waistY}" stroke="${tc.text}" stroke-width="1.3" stroke-dasharray="5 3" opacity="0.55"/>
-          <line x1="${bx - 12}" y1="${hipY}" x2="${fx + Math.max(fw, fHipW) + 12}" y2="${hipY}" stroke="${tc.appleGreen}" stroke-width="1.3" stroke-dasharray="5 3" opacity="0.7"/>
-          <!-- Main Stitch Outlines -->
-          <path d="${pBack}" fill="${tc.primarySoft}" stroke="${tc.primary}" stroke-width="2.3"/>
-          <path d="${pFront}" fill="${tc.primarySoft}" stroke="${tc.primary}" stroke-width="2.3"/>
-          <!-- Equal Side Seams Highlighted in Red -->
-          <line x1="${bx + bw}" y1="${armY}" x2="${bx + bWaistW}" y2="${waistY}" stroke="${tc.cutRed}" stroke-width="2.6"/>
-          <line x1="${fx + fw}" y1="${armY}" x2="${fx + fWaistW}" y2="${waistY}" stroke="${tc.cutRed}" stroke-width="2.6"/>
-          <!-- Center Labels Between Back & Front -->
-          <text x="${(bx + Math.max(bw, bHipW) + fx) / 2}" y="${armY - 5}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="9" font-weight="800">خط کف حلقه</text>
-          <text x="${(bx + Math.max(bw, bHipW) + fx) / 2}" y="${(armY + waistY) / 2 + 3}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="9" font-weight="800">پهلو ${toFaDigits(m.sideSeamCm.toFixed(1))} سانت</text>
-          <text x="${(bx + Math.max(bw, bHipW) + fx) / 2}" y="${waistY - 5}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="9" font-weight="800">خط کمر مشترک</text>
-          <text x="${(bx + Math.max(bw, bHipW) + fx) / 2}" y="${(waistY + hipY) / 2 + 3}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="9" font-weight="800">قد باسن ${toFaDigits(pat.hipDepth)} سانت</text>
-          <!-- Karor Lines -->
-          <line x1="${bx}" y1="${backKarorY}" x2="${bx + backKarorW}" y2="${backKarorY}" stroke="${tc.appleGreen}" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="${bx + backKarorW / 2}" y="${backKarorY - 4}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="9" font-weight="800">کارور پشت ${toFaDigits(pat.backKaror)}</text>
-          <line x1="${fx}" y1="${frontKarorY}" x2="${fx + frontKarorW}" y2="${frontKarorY}" stroke="${tc.appleGreen}" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="${fx + frontKarorW / 2}" y="${frontKarorY - 4}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="9" font-weight="800">کارور جلو ${toFaDigits(pat.frontKaror)}</text>
-          <!-- Bust Point -->
-          <circle cx="${bpX}" cy="${bpY}" r="3.8" fill="${tc.cutRed}"/>
-          <text x="${bpX + 7}" y="${bpY + 15}" text-anchor="start" fill="${tc.text}" font-family="Vazirmatn" font-size="8.5" font-weight="800">نوک سینه</text>
-          <!-- Method-Driven Width & Height Labels -->
-          <text x="${bx + bw / 2}" y="${armY + 12}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="9" font-weight="800">سینه پشت ${toFaDigits(m.backW.toFixed(1))}</text>
-          <text x="${fx + fw / 2}" y="${armY + 12}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="9" font-weight="800">سینه جلو ${toFaDigits(m.frontW.toFixed(1))}</text>
-          <text x="${bx + bHipW / 2}" y="${hipY - 6}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="9" font-weight="800">باسن ${toFaDigits(m.backHipW.toFixed(1))} سانت</text>
-          <text x="${fx + fHipW / 2}" y="${hipY - 6}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="9" font-weight="800">باسن ${toFaDigits(m.frontHipW.toFixed(1))} سانت</text>
-          <text x="${bx + neckW / 2}" y="${topBackY - 6}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="8.8" font-weight="800">پشت بلندتر (+${toFaDigits(m.diffCm.toFixed(1))} سانت)</text>
-          <text x="${fx + neckW + 26}" y="${topFrontY - 6}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="8.8" font-weight="800">${m.isShoulderDartOpen ? `سرشانه جلو با پنس باز: ${toFaDigits(m.frontShoulderDrawnCm.toFixed(1))} سانت` : `سرشانه جلو (پنس بسته): ${toFaDigits(pat.shoulder)} سانت`}</text>
-          <text x="${bx + bHipW / 2}" y="${hipY + 19}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="11.5" font-weight="800">الگوی پشت تا باسن (${mLabel})</text>
-          <text x="${fx + fHipW / 2}" y="${hipY + 19}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="11.5" font-weight="800">الگوی جلو تا باسن (${mLabel})</text>`;
-
-        // Double-ended diamond waist darts (extending down toward hip!) + fold marks + notches + bust dart / manipulation
-        const bDartX = bx + bWaistW * 0.46;
-        const bDartHalf = Math.max(4, m.waistDartBack * S * 0.45);
-        const fDartHalf = Math.max(4, m.waistDartFront * S * 0.45);
-        const dartDownPx = Math.min((hipY - waistY) * 0.72, 12 * S);
-
-        marks = `
-          ${cbIndentPx > 0 ? `
-          <!-- Straight original CB line & shaded 2cm sway-back dart wedge -->
-          <line x1="${bx}" y1="${armY}" x2="${bx}" y2="${hipY}" stroke="${tc.grid}" stroke-width="1.3" stroke-dasharray="4 3"/>
-          <path d="M ${bx} ${armY} L ${bx + cbIndentPx} ${waistY} Q ${bx + cbIndentPx} ${waistY + (hipY - waistY) * 0.35} ${bx} ${hipY} Z" fill="${tc.cutRed}" fill-opacity="0.18" stroke="${tc.cutRed}" stroke-width="1.8"/>
-          <text x="${bx / 2}" y="${waistY + 8}" text-anchor="middle" fill="${tc.cutRed}" font-family="Vazirmatn" font-size="9.5" font-weight="800">${pat.fixSwayBack ? 'گودی کمر' : 'ساسون وسط پشت'}</text>
-          <text x="${bx / 2}" y="${waistY + 23}" text-anchor="middle" fill="${tc.cutRed}" font-family="Vazirmatn" font-size="9.5" font-weight="800">${toFaDigits(m.cbWaistIndent)} سانت</text>
-          <text x="${bx + cbIndentPx + 7}" y="${(armY + waistY) / 2}" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="8.2" font-weight="800" transform="rotate(-90 ${bx + cbIndentPx + 7} ${(armY + waistY) / 2})" text-anchor="middle">درز وسط پشت</text>` : `<text x="${bx + 11}" y="${(armY + hipY) / 2}" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="8.5" font-weight="800" transform="rotate(-90 ${bx + 11} ${(armY + hipY) / 2})" text-anchor="middle">دولای بسته پشت</text>`}
-          <text x="${fx + 11}" y="${(armY + hipY) / 2}" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="8.5" font-weight="800" transform="rotate(-90 ${fx + 11} ${(armY + hipY) / 2})" text-anchor="middle">دولای بسته جلو</text>
-          <!-- Double-Ended Diamond Waist Darts (ساسون کمر به سمت سینه و باسن) -->
-          <polygon points="${bDartX},${armY + 14} ${bDartX + bDartHalf},${waistY} ${bDartX},${waistY + dartDownPx} ${bDartX - bDartHalf},${waistY}" fill="${tc.cutRed}" fill-opacity="0.1" stroke="${tc.cutRed}" stroke-width="1.4"/>
-          <polygon points="${bpX},${bpY + 12} ${bpX + fDartHalf},${waistY} ${bpX},${waistY + dartDownPx * 0.85} ${bpX - fDartHalf},${waistY}" fill="${tc.cutRed}" fill-opacity="0.1" stroke="${tc.cutRed}" stroke-width="1.4"/>
-          <!-- Notches (چرت موازنه حلقه) -->
-          <line x1="${bx + bw - 10}" y1="${armY - 18}" x2="${bx + bw - 2}" y2="${armY - 18}" stroke="${tc.cutRed}" stroke-width="2"/>
-          <line x1="${bx + bw - 10}" y1="${armY - 13}" x2="${bx + bw - 2}" y2="${armY - 13}" stroke="${tc.cutRed}" stroke-width="2"/>
-          <line x1="${fx + fw - 10}" y1="${armY - 16}" x2="${fx + fw - 2}" y2="${armY - 16}" stroke="${tc.cutRed}" stroke-width="2"/>`;
-
-        if (activeManip === 'side_dart') {
-          const sideDartPx = Math.max(10, m.bustDartCm * S * 0.72);
-          marks += `<polygon points="${fx + fw - 2},${armY + 24} ${fx + fw - 4},${armY + 24 + sideDartPx} ${bpX + 5},${bpY}" fill="${tc.cutRed}" fill-opacity="0.14" stroke="${tc.cutRed}" stroke-width="1.9"/>`;
-        } else if (activeManip === 'princess') {
-          marks += `<path d="M ${fx + fw - 12} ${armY - 32} Q ${bpX + 16} ${bpY - 14} ${bpX} ${bpY} L ${bpX} ${hipY}" fill="none" stroke="${tc.cutRed}" stroke-width="2.2" stroke-dasharray="6 3"/>`;
-        } else {
-          // Highlight the open V-cut shoulder dart legs in Red
-          marks += `<path d="M ${shDartStartX} ${shDartY1} L ${bpX} ${bpY} L ${shDartStartX + dartWpx} ${shDartY2}" fill="${tc.cutRed}" fill-opacity="0.14" stroke="${tc.cutRed}" stroke-width="2"/>`;
-        }
-      } else if (pat.block === 'sleeve') {
-        document.getElementById('patternBoardTitle').textContent = `الگوی پایه آستین (${mLabel} | قالب تن)`;
-        const S = 6.4;
-        const hw = Math.min(225, (m.bicepW * S) / 2);
-        const wristHw = Math.min(hw - 14, (m.wristW * S) / 2);
-        const capHpx = Math.max(58, Math.min(148, m.capH * S));
-        const cy = 44 + capHpx;
-        const by = Math.min(454, 44 + pat.sleeveLen * S);
-        const pSl = `M ${320 - hw} ${cy} C ${320 - hw * 0.52} ${cy}, ${320 - hw * 0.42} 44, 320 44 C ${320 + hw * 0.42} 44, ${320 + hw * 0.52} ${cy}, ${320 + hw} ${cy} L ${320 + wristHw} ${by} L ${320 - wristHw} ${by} Z`;
-        body = `
-          ${pat.showSeam && pat.seam > 0 ? `<path d="${pSl}" fill="none" stroke="${tc.cutRed}" stroke-width="${pat.seam * 3}" stroke-dasharray="7 4" opacity="0.72"/>` : ''}
-          <path d="${pSl}" fill="${tc.primarySoft}" stroke="${tc.primary}" stroke-width="2.5"/>
-          <line x1="${320 - hw}" y1="${cy}" x2="${320 + hw}" y2="${cy}" stroke="${tc.appleGreen}" stroke-width="1.6" stroke-dasharray="4 3"/>
-          <line x1="320" y1="54" x2="320" y2="${by}" stroke="${tc.grid}" stroke-width="1.4" stroke-dasharray="5 3"/>
-          <text x="320" y="${cy - 6}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="10.5" font-weight="800">بازو ${toFaDigits(m.bicepW.toFixed(1))} | تاج ${toFaDigits(m.capH.toFixed(1))} سانت</text>
-          <text x="320" y="${by - 8}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="10.5" font-weight="800">عرض مچ ${toFaDigits(m.wristW.toFixed(1))} سانت</text>
-          <text x="320" y="${by + 24}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="12" font-weight="800">آستین یک‌تکه (${mLabel} • قد ${toFaDigits(pat.sleeveLen)} سانت)</text>`;
-        marks = `
-          <text x="320" y="72" text-anchor="middle" fill="${tc.cutRed}" font-family="Vazirmatn" font-size="9" font-weight="800">چرت تاج ▲</text>
-          <text x="235" y="142" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="8.5" font-weight="800">موازنه جلو (۱ چرت)</text>
-          <text x="405" y="142" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="8.5" font-weight="800">موازنه پشت (۲ چرت)</text>`;
-        if (activeManip === 'two_piece') marks += `<line x1="278" y1="68" x2="294" y2="${by}" stroke="${tc.cutRed}" stroke-width="2" stroke-dasharray="6 3"/>`;
-        else if (activeManip === 'puffy') marks += `<path d="M 270 60 Q 320 26 370 60" fill="none" stroke="${tc.cutRed}" stroke-width="2.2" stroke-dasharray="5 3"/>`;
-      } else if (pat.block === 'skirt') {
-        document.getElementById('patternBoardTitle').textContent = `الگوی پایه دامن (${mLabel})`;
-        const S = 5.4;
-        const w = Math.min(215, m.hipW * S);
-        const wWaist = Math.min(w - 6, (m.waistW + m.waistDart) * S);
-        const hipY = 60 + pat.hipDepth * S;
-        const h = Math.min(392, pat.skirtLen * S);
-        const s1 = `M 96 68 Q ${96 + wWaist * 0.55} 68 ${96 + wWaist} 64 Q ${96 + w} ${(64 + hipY) / 2} ${96 + w} ${hipY} L ${96 + w} ${64 + h} L 96 ${64 + h} Z`;
-        const s2 = `M 356 66 Q ${356 + wWaist * 0.55} 66 ${356 + wWaist} 64 Q ${356 + w} ${(64 + hipY) / 2} ${356 + w} ${hipY} L ${356 + w} ${64 + h} L 356 ${64 + h} Z`;
-        body = `
-          ${pat.showSeam && pat.seam > 0 ? `<path d="${s1}" fill="none" stroke="${tc.cutRed}" stroke-width="${pat.seam * 3}" stroke-dasharray="7 4" opacity="0.72"/><path d="${s2}" fill="none" stroke="${tc.cutRed}" stroke-width="${pat.seam * 3}" stroke-dasharray="7 4" opacity="0.72"/>` : ''}
-          <path d="${s1}" fill="${tc.primarySoft}" stroke="${tc.primary}" stroke-width="2.4"/>
-          <path d="${s2}" fill="${tc.primarySoft}" stroke="${tc.primary}" stroke-width="2.4"/>
-          <line x1="96" y1="${hipY}" x2="${96 + w}" y2="${hipY}" stroke="${tc.appleGreen}" stroke-width="1.6" stroke-dasharray="4 3"/>
-          <line x1="356" y1="${hipY}" x2="${356 + w}" y2="${hipY}" stroke="${tc.appleGreen}" stroke-width="1.6" stroke-dasharray="4 3"/>
-          <text x="${96 + wWaist / 2}" y="54" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="9.5" font-weight="800">کمر ${toFaDigits((m.waistW + m.waistDart).toFixed(1))} سانت</text>
-          <text x="${356 + wWaist / 2}" y="54" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="9.5" font-weight="800">کمر ${toFaDigits((m.waistW + m.waistDart).toFixed(1))} سانت</text>
-          <text x="${96 + w / 2}" y="${hipY - 5}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="9.5" font-weight="800">باسن ${toFaDigits(m.hipW.toFixed(1))} سانت</text>
-          <text x="${356 + w / 2}" y="${hipY - 5}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="9.5" font-weight="800">باسن ${toFaDigits(m.hipW.toFixed(1))} سانت</text>
-          <text x="${96 + w / 2}" y="${86 + h}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="12" font-weight="800">پشت دامن (قد ${toFaDigits(pat.skirtLen)} سانت)</text>
-          <text x="${356 + w / 2}" y="${86 + h}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="12" font-weight="800">جلو دامن (قد ${toFaDigits(pat.skirtLen)} سانت)</text>`;
-        marks = `<polygon points="145,67 157,67 151,122" fill="none" stroke="${tc.cutRed}" stroke-width="1.6"/><polygon points="405,65 417,65 411,112" fill="none" stroke="${tc.cutRed}" stroke-width="1.6"/>`;
-        if (activeManip === 'aline' || activeManip === 'klosh') {
-          const flare = activeManip === 'klosh' ? 42 : 20;
-          marks += `<line x1="${96 + w}" y1="${hipY}" x2="${96 + w + flare}" y2="${64 + h}" stroke="${tc.cutRed}" stroke-width="2" stroke-dasharray="5 3"/><line x1="${356 + w}" y1="${hipY}" x2="${356 + w + flare}" y2="${64 + h}" stroke="${tc.cutRed}" stroke-width="2" stroke-dasharray="5 3"/>`;
-        }
-      } else {
-        document.getElementById('patternBoardTitle').textContent = `الگوی شلوار جلو و پشت جدا (${mLabel})`;
-        const allPts = cad.pieces.flatMap(pc => pc.pts);
-        const minX = Math.min(...allPts.map(q => q.x)), maxX = Math.max(...allPts.map(q => q.x));
-        const minY = Math.min(...allPts.map(q => q.y)), maxY = Math.max(...allPts.map(q => q.y));
-        const S = Math.min(560 / (maxX - minX), 420 / (maxY - minY));
-        const X = q => 40 + (q.x - minX) * S, Y = q => 36 + (q.y - minY) * S;
-        const pathOf = pts => pts.map((q, i) => `${i === 0 ? 'M' : 'L'} ${X(q).toFixed(1)} ${Y(q).toFixed(1)}`).join(' ') + ' Z';
-        const lineOf = pts => pts.map((q, i) => `${i === 0 ? 'M' : 'L'} ${X(q).toFixed(1)} ${Y(q).toFixed(1)}`).join(' ');
-        const fC = cad.lines[0].pts, bC = cad.lines[1].pts;
-        body = `
-          ${cad.pieces.map(pc => `<path d="${pathOf(pc.pts)}" fill="${tc.primarySoft}" stroke="${tc.primary}" stroke-width="2.3"/>`).join('')}
-          <path d="${lineOf(fC)}" fill="none" stroke="${tc.appleGreen}" stroke-width="1.8" stroke-dasharray="7 4"/>
-          <path d="${lineOf(bC)}" fill="none" stroke="${tc.appleGreen}" stroke-width="1.8" stroke-dasharray="7 4"/>
-          <text x="${X(fC[2]) + 8}" y="${Y(fC[2])}" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="10" font-weight="800">خط اتوی جلو</text>
-          <text x="${X(bC[2]) + 8}" y="${Y(bC[2])}" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="10" font-weight="800">خط اتوی پشت</text>
-          <text x="${X(cad.pieces[0].pts[0]) + 30}" y="${Y({y:maxY}) + 22}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="12" font-weight="800">الگوی جلو شلوار</text>
-          <text x="${X(cad.pieces[1].pts[0]) + 30}" y="${Y({y:maxY}) + 22}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="12" font-weight="800">الگوی پشت شلوار</text>`;
-        marks = `<path d="${lineOf(cad.lines[2].pts)}" fill="none" stroke="${tc.cutRed}" stroke-width="1.6"/>`;
-      }
-
-      renderCadChecks(cad);
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      cad.pieces.forEach(pc => pc.pts.forEach(p => {
-        if (p.x < minX) minX = p.x; if (p.y < minY) minY = p.y;
-        if (p.x > maxX) maxX = p.x; if (p.y > maxY) maxY = p.y;
-      }));
-      const boxW = Math.ceil(maxX - minX);
-      const boxH = Math.ceil(maxY - minY);
-      const pagesX = Math.max(1, Math.ceil(boxW / 19));
-      const pagesY = Math.max(1, Math.ceil(boxH / 27));
-      document.getElementById('patA4Count').textContent = `کادر واقعی: ${toFaDigits(boxW)}×${toFaDigits(boxH)} سانت (${toFaDigits(pagesX * pagesY)} برگ A4)`;
-      document.getElementById('patternSvg').innerHTML = grid + body + marks;
-      renderDraftingGuide();
-    }
-
-    function buildTiledA4Html(cad) {
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      cad.pieces.forEach(pc => pc.pts.forEach(p => {
-        if (p.x < minX) minX = p.x; if (p.y < minY) minY = p.y;
-        if (p.x > maxX) maxX = p.x; if (p.y > maxY) maxY = p.y;
-      }));
-      const pad = 2;
-      const ox = -minX + pad, oy = -minY + pad;
-      const totalW = maxX - minX + pad * 2;
-      const totalH = maxY - minY + pad * 2;
-      const tileW = 19.0, tileH = 27.0; // Printable A4 area in cm (with 1cm margins + header)
-      const cols = Math.max(1, Math.ceil(totalW / tileW));
-      const rows = Math.max(1, Math.ceil(totalH / tileH));
-      const totalPages = cols * rows;
-      const pathsMarkup = cad.pieces.map(pc => {
-        const d = pc.pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.x + ox).toFixed(2)} ${(p.y + oy).toFixed(2)}`).join(' ') + ' Z';
-        return `<path d="${d}" fill="none" stroke="#111" stroke-width="0.14"/>`;
-      }).join('') + (cad.lines || []).map(ln => `<path d="${ln.pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.x + ox).toFixed(2)} ${(p.y + oy).toFixed(2)}`).join(' ')}" fill="none" stroke="#0066CC" stroke-width="0.1" stroke-dasharray="0.8 0.5"/>`).join('');
-
-      // Page 0: Visual Assembly Map (نقشه چیدمان برگه‌های A4 کنار هم)
-      let mapCells = '';
-      for (let r = 0; r < rows; r++) {
-        mapCells += '<tr>';
-        for (let c = 0; c < cols; c++) {
-          const n = r * cols + c + 1;
-          mapCells += `<td><div class="m-num">صفحه ${toFaDigits(n)}</div><div class="m-pos">ردیف ${toFaDigits(r + 1)} • ستون ${toFaDigits(c + 1)}</div></td>`;
-        }
-        mapCells += '</tr>';
-      }
-      const coverMapPage = `
-        <div class="a4-page">
-          <h2 style="text-align:center;color:#0071E3;margin:0 0 8px;">نقشه چیدمان و چسباندن برگه‌های A4</h2>
-          <p style="text-align:center;font-size:12px;color:#555;margin:0 0 18px;">تعداد کل برگه‌ها: <strong>${toFaDigits(totalPages)} برگ A4</strong> (${toFaDigits(rows)} ردیف × ${toFaDigits(cols)} ستون) | متد: ${getMethodLabel()}</p>
-          <table class="map-grid" dir="ltr">${mapCells}</table>
-          <div style="margin-top:20px;padding:12px;border:1px dashed #0066CC;border-radius:10px;font-size:12px;line-height:1.9;color:#333;">
-            <strong>راهنمای چاپ دقیق ۱:۱:</strong><br/>
-            ۱. هنگام چاپ (Print یا Save as PDF)، مقیاس (Scale) را حتماً روی <strong>100% یا Actual Size</strong> بگذارید.<br/>
-            ۲. پس از چاپ، مربع تست <strong>۵×۵ سانت</strong> روی صفحه ۱ را با خط‌کش اندازه بگیرید.<br/>
-            ۳. حاشیه‌های نقطه‌چین را ببرید و نیم‌دایره‌های قرمز لبه و گوشه‌ها و علامت‌های <strong>◇</strong> و شماره صفحات مجاور را دقیقاً روی هم بچسبانید.
-          </div>
-        </div>`;
-
-      let pages = '';
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const pNum = r * cols + c + 1;
-          const vx = c * tileW, vy = r * tileH;
-          const rightPage = c + 1 < cols ? (pNum + 1) : null;
-          const leftPage = c > 0 ? (pNum - 1) : null;
-          const bottomPage = r + 1 < rows ? (pNum + cols) : null;
-          const topPage = r > 0 ? (pNum - cols) : null;
-          const cal = pNum === 1 ? `<rect x="${(vx + 0.8).toFixed(2)}" y="${(vy + 0.8).toFixed(2)}" width="5" height="5" fill="none" stroke="#0071E3" stroke-width="0.12"/><text x="${(vx + 3.3).toFixed(2)}" y="${(vy + 3.6).toFixed(2)}" text-anchor="middle" font-size="0.85" fill="#0071E3" font-family="sans-serif">5x5 cm</text>` : '';
-
-          // Corner & Mid-Edge Alignment Diamonds (◇) + Neighbor Page Numbers
-          const cxMid = (vx + tileW / 2).toFixed(2);
-          const cyMid = (vy + tileH / 2).toFixed(2);
-          const seam=(x,y,code,filled)=>{
-            const shapes=[
-              `<circle cx="${x}" cy="${y}" r="0.62" fill="${filled?'#111':'url(#hatch)'}" stroke="#111" stroke-width="0.1"/>`,
-              `<rect x="${x-0.55}" y="${y-0.55}" width="1.1" height="1.1" fill="${filled?'#0071E3':'none'}" stroke="#0071E3" stroke-width="0.1"/>`,
-              `<polygon points="${x},${y-0.68} ${x+0.62},${y+0.5} ${x-0.62},${y+0.5}" fill="${filled?'#E03131':'none'}" stroke="#E03131" stroke-width="0.1"/>`,
-              `<polygon points="${x},${y-0.68} ${x+0.62},${y} ${x},${y+0.68} ${x-0.62},${y}" fill="${filled?'#2F9E44':'none'}" stroke="#2F9E44" stroke-width="0.1"/>`
-            ];
-            return shapes[code%4]+`<text x="${x}" y="${y+0.22}" text-anchor="middle" font-size="0.55" font-weight="bold" fill="${filled?'#fff':'#111'}" font-family="sans-serif">${code}</text>`;
-          };
-          let edgeMarks='<defs><pattern id="hatch" width="0.18" height="0.18" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="0.18" height="0.18" fill="#fff"/><line x1="0" y1="0" x2="0" y2="0.18" stroke="#111" stroke-width="0.07"/></pattern></defs>';
-          if(rightPage) edgeMarks+=seam(vx+tileW,vy+tileH/2,pNum*10+rightPage,false)+seam(vx+tileW,vy+0.9,pNum*10+rightPage,false)+seam(vx+tileW,vy+tileH-0.9,pNum*10+rightPage,false);
-          if(leftPage) edgeMarks+=seam(vx,vy+tileH/2,leftPage*10+pNum,true)+seam(vx,vy+0.9,leftPage*10+pNum,true)+seam(vx,vy+tileH-0.9,leftPage*10+pNum,true);
-          if(bottomPage) edgeMarks+=seam(vx+tileW/2,vy+tileH,pNum*10+bottomPage,false)+seam(vx+0.9,vy+tileH,pNum*10+bottomPage,false)+seam(vx+tileW-0.9,vy+tileH,pNum*10+bottomPage,false);
-          if(topPage) edgeMarks+=seam(vx+tileW/2,vy,topPage*10+pNum,true)+seam(vx+0.9,vy,topPage*10+pNum,true)+seam(vx+tileW-0.9,vy,topPage*10+pNum,true);
-          edgeMarks+=`
-            ${rightPage ? `<text x="${(vx + tileW - 0.5).toFixed(2)}" y="${(vy + tileH/2 - 0.9).toFixed(2)}" text-anchor="end" font-size="0.55" fill="#0071E3">وصل به صفحه ${toFaDigits(rightPage)} →</text>` : ''}
-            ${leftPage ? `<text x="${(vx + 0.5).toFixed(2)}" y="${(vy + tileH/2 - 0.9).toFixed(2)}" text-anchor="start" font-size="0.55" fill="#0071E3">← وصل به صفحه ${toFaDigits(leftPage)}</text>` : ''}
-            ${bottomPage ? `<text x="${cxMid}" y="${(vy + tileH - 0.95).toFixed(2)}" text-anchor="middle" font-size="0.55" fill="#0071E3">↓ وصل به صفحه ${toFaDigits(bottomPage)}</text>` : ''}
-            ${topPage ? `<text x="${cxMid}" y="${(vy + 1.25).toFixed(2)}" text-anchor="middle" font-size="0.55" fill="#0071E3">↑ وصل به صفحه ${toFaDigits(topPage)}</text>` : ''}
-          `;
-          pages += `
-            <div class="a4-page">
-              <div class="a4-meta"><strong>${(()=>{const fa={BACK_BODICE:'الگوی پشت',FRONT_BODICE:'الگوی جلو',SLEEVE:'الگوی آستین',BACK_SKIRT:'دامن پشت',FRONT_SKIRT:'دامن جلو',FRONT_PANTS:'شلوار جلو',BACK_PANTS:'شلوار پشت'};const names=[...new Set(cad.pieces.filter(pc=>pc.pts.some(pt=>pt.x+ox>=vx&&pt.x+ox<=vx+tileW&&pt.y+oy>=vy&&pt.y+oy<=vy+tileH)).map(pc=>fa[pc.name]||pc.name))];return names.join(' + ')||'الگو';})()}</strong> — صفحه ${toFaDigits(pNum)} از ${toFaDigits(totalPages)} — ردیف ${toFaDigits(r + 1)}، ستون ${toFaDigits(c + 1)} | مقیاس ۱:۱</div>
-              <svg xmlns="http://www.w3.org/2000/svg" width="19cm" height="27cm" viewBox="${vx.toFixed(2)} ${vy.toFixed(2)} ${tileW} ${tileH}">
-                <rect x="${vx.toFixed(2)}" y="${vy.toFixed(2)}" width="${tileW}" height="${tileH}" fill="none" stroke="#888" stroke-width="0.07" stroke-dasharray="0.3 0.25"/>
-                ${cal}${pathsMarkup}${edgeMarks}
-              </svg>
-            </div>`;
-        }
-      }
-      return `<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>چاپ الگوی ۱:۱ صفحه‌بندی A4</title><style>@import url('./assets/vendor/Vazirmatn-font-face.css');@page{size:A4 portrait;margin:1cm;}body{margin:0;font-family:Vazirmatn,Tahoma,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;background:#f2f2f7;}.toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;background:#0071E3;color:#fff;font-size:13px;}.toolbar button{background:#fff;color:#005BB5;border:none;border-radius:10px;padding:8px 16px;font-weight:bold;cursor:pointer;font-family:inherit;}.a4-page{width:21cm;min-height:29.7cm;margin:12px auto;background:#fff;padding:1cm;box-sizing:border-box;page-break-after:always;box-shadow:0 2px 12px rgba(0,0,0,.1);}.a4-meta{font-size:13px;font-weight:800;color:#333;margin-bottom:4mm;text-align:center;}.map-grid{width:100%;border-collapse:collapse;table-layout:fixed;}.map-grid td{border:2px dashed #0071E3;padding:18px 8px;text-align:center;background:#faf7fc;}.m-num{font-size:16px;font-weight:bold;color:#0071E3;}.m-pos{font-size:11px;color:#666;margin-top:4px;}@media print{body{background:#fff;}.a4-page{margin:0;padding:0;box-shadow:none;width:auto;min-height:auto;}.no-print{display:none;}}</style></head><body><div class="toolbar no-print"><span>برای ذخیره PDF یا چاپ دقیق، مقیاس را روی <strong>100% (Actual Size)</strong> بگذارید</span><button type="button" onclick="window.print()">چاپ / ذخیره PDF</button></div>${coverMapPage}${pages}<style>
-/* v175: خوانایی برچسب‌های پیش‌نمایش الگو روی خط‌های پنس */
-#patternSvg text{stroke:none}
-</style>
-<style>/* v194: خط‌های بلند حریم خصوصی و پرسش‌ها بریده نشوند */#privacy-note,.v185faq p{max-width:1100px;margin-inline:auto;overflow-wrap:break-word;white-space:normal}</style>
-</body></html>`;
-    }
-
-    function fmtCm(n) {
-      const r = Math.round(n * 10) / 10;
-      return toFaDigits(Number.isInteger(r) ? String(r) : r.toFixed(1)) + ' سانت';
-    }
-
-    function getDraftingGuideData() {
-      const mLabel = getMethodLabel();
-      if (pat.block === 'bodice') {
-        const cadM = computeCadModel().metrics;
-        const neckW = cadM.neckW;
-        const neckFrontD = cadM.neckFrontD;
-        const armholeD = cadM.backArmholeDepth;
-        const sideSeamCm = Math.max(14, pat.backBodiceLen - armholeD);
-        const frontAboveArm = Math.max(16, pat.frontBodiceLen - sideSeamCm);
-        const diffCm = Math.abs(pat.frontBodiceLen - pat.backBodiceLen);
-        const karorD = armholeD * 0.52;
-        const frameW = (pat.bust + 4) / 4;
-        const waistW = pat.waist / 4 + 3;
-        const hipFrameW = (pat.hip + 4) / 4;
-        return {
-          title: `راهنمای رسم دستی الگوی اولیه بدنه (${mLabel})`,
-          vertical: [
-            { step: '۱', label: 'خط گردن پشت (شروع کادر)', val: '۰ سانت' },
-            { step: '۲', label: 'گودی یقه پشت / جلو', val: `۲ / ${fmtCm(neckFrontD)}` },
-            { step: '۳', label: 'شیب سرشانه (پشت / جلو)', val: '۲ / ۳٫۵ سانت' },
-            { step: '۴', label: 'خط کارور (از بالای کادر پشت)', val: fmtCm(karorD) },
-            { step: '۵', label: 'خط کف حلقه مشترک (پشت)', val: fmtCm(armholeD) },
-            { step: '۶', label: 'کف حلقه تا بالای پشت (بلندتر از جلو)', val: `${fmtCm(armholeD + diffCm)} (+${fmtCm(diffCm)} روی پشت)` },
-            { step: '۷', label: 'قد سینه (از کنار گردن تا نوک سینه)', val: fmtCm(pat.bustDepth) },
-            { step: '۸', label: 'طول خط پهلو (مساوی جلو و پشت)', val: fmtCm(sideSeamCm) },
-            { step: '۹', label: 'قد کامل کمر (پشت / جلو)', val: `${fmtCm(pat.backBodiceLen)} / ${fmtCm(pat.frontBodiceLen)}` },
-            { step: '۱۰', label: 'خط باسن (پایین‌تر از خط کمر)', val: fmtCm(pat.hipDepth) }
-          ],
-          horizontal: [
-            { step: '۱', label: 'عرض یقه (پشت و جلو)', val: fmtCm(neckW) },
-            { step: '۲', label: 'سرشانه پشت / جلو (با پنس باز)', val: `${fmtCm(pat.shoulder)} / ${fmtCm(cadM.frontShoulderDrawnCm)}` },
-            { step: '۳', label: 'نصف کارور پشت / جلو', val: `${fmtCm(pat.backKaror / 2)} / ${fmtCm(pat.frontKaror / 2)}` },
-            { step: '۴', label: 'پهنای کف حلقه (نصف برای هر تکه)', val: `${fmtCm(pat.armholeWidth)} (${fmtCm(pat.armholeWidth / 2)})` },
-            { step: '۵', label: 'کنترل دور حلقه کل (جلو + پشت)', val: fmtCm(pat.armholeCircum) },
-            { step: '۶', label: 'نصف فاصله سینه (از وسط جلو)', val: fmtCm(pat.bustSpan / 2) },
-            { step: '۷', label: 'عرض سینه پشت / جلو', val: `${fmtCm(cadM.backW)} / ${fmtCm(cadM.frontW)}` },
-            { step: '۸', label: 'ساسون گودی کمر (وسط پشت)', val: cadM.cbWaistIndent > 0 ? `${fmtCm(cadM.cbWaistIndent)} به داخل` : '۰ سانت (دولای بسته)' },
-            { step: '۹', label: 'عرض کمر پشت / جلو (با پنس)', val: `${fmtCm(cadM.backWaistW)} / ${fmtCm(cadM.frontWaistW)}` },
-            { step: '۱۰', label: 'عرض باسن پشت / جلو', val: `${fmtCm(cadM.backHipW)} / ${fmtCm(cadM.frontHipW)}` },
-            { step: '۱۱', label: 'جادوخت اطراف الگو', val: fmtCm(pat.seam) }
-          ]
-        };
-      }
-      if (pat.block === 'sleeve') {
-        const capH = pat.armholeCircum / 3.1;
-        const elbowY = pat.sleeveLen / 2 + 3;
-        const bicepW = pat.armCircum + 4;
-        const wristW = pat.wristCircum + 3;
-        const elbowW = (bicepW + wristW) / 2;
-        return {
-          title: 'راهنمای رسم دستی آستین یک‌تکه (قالب تن)',
-          vertical: [
-            { step: '۱', label: 'نقطه بالای تاج آستین', val: '۰ سانت' },
-            { step: '۲', label: 'بلندی تاج (فاصله تا خط بازو)', val: fmtCm(capH) },
-            { step: '۳', label: 'خط آرنج (از بالای تاج)', val: fmtCm(elbowY) },
-            { step: '۴', label: 'خط مچ (قد کامل آستین)', val: fmtCm(pat.sleeveLen) }
-          ],
-          horizontal: [
-            { step: '۱', label: 'عرض کل خط بازو (بازو + ۴)', val: fmtCm(bicepW) },
-            { step: '۲', label: 'نصف خط بازو (هر طرف خط وسط)', val: fmtCm(bicepW / 2) },
-            { step: '۳', label: 'عرض خط آرنج', val: fmtCm(elbowW) },
-            { step: '۴', label: 'عرض کل خط مچ (مچ + ۳)', val: fmtCm(wristW) },
-            { step: '۵', label: 'نصف خط مچ (هر طرف خط وسط)', val: fmtCm(wristW / 2) },
-            { step: '۶', label: 'جادوخت اطراف الگو', val: fmtCm(pat.seam) }
-          ]
-        };
-      }
-      if (pat.block === 'skirt') {
-        const waistW = pat.waist / 4 + 3;
-        const hipW = (pat.hip + 4) / 4;
-        return {
-          title: 'راهنمای رسم دستی دامن پایه',
-          vertical: [
-            { step: '۱', label: 'خط کمر (شروع کادر بالا)', val: '۰ سانت' },
-            { step: '۲', label: 'افتادگی وسط پشت روی کمر', val: '۱ سانت' },
-            { step: '۳', label: 'طول پنس کمر (جلو / پشت)', val: '۱۰ / ۱۲ سانت' },
-            { step: '۴', label: 'خط باسن (قد باسن از کمر)', val: fmtCm(pat.hipDepth) },
-            { step: '۵', label: 'لبه پایین دامن (قد دامن)', val: fmtCm(pat.skirtLen) }
-          ],
-          horizontal: [
-            { step: '۱', label: 'عرض کمر (۱/۴ کمر + ۳ پنس)', val: fmtCm(waistW) },
-            { step: '۲', label: 'پهنای پنس کمر', val: '۳ سانت' },
-            { step: '۳', label: 'عرض خط باسن (۱/۴ باسن + ۱)', val: fmtCm(hipW) },
-            { step: '۴', label: 'عرض لبه پایین دامن (راسته)', val: fmtCm(hipW) },
-            { step: '۵', label: 'جادوخت اطراف الگو', val: fmtCm(pat.seam) }
-          ]
-        };
-      }
-      // Pants
-      const hipLineY = Math.max(15, pat.crotchDepth - 7);
-      const fWaistW = pat.waist / 4 + 2;
-      const bWaistW = pat.waist / 4 + 3;
-      const fHipW = pat.hip / 4 + 1;
-      const bHipW = pat.hip / 4 + 2;
-      const fCrotch = pat.hip / 20;
-      const bCrotch = pat.hip / 10;
-      const fKnee = pat.kneeCircum / 2 - 1;
-      const bKnee = pat.kneeCircum / 2 + 1;
-      const fHem = pat.hemCircum / 2 - 1;
-      const bHem = pat.hemCircum / 2 + 1;
-      return {
-        title: 'راهنمای رسم دستی شلوار (جلو و پشت)',
-        vertical: [
-          { step: '۱', label: 'خط کمر جلو (شروع کادر)', val: '۰ سانت' },
-          { step: '۲', label: 'بالا رفتن وسط کمر پشت', val: '۲٫۵ سانت بالا' },
-          { step: '۳', label: 'خط باسن (از کمر)', val: fmtCm(hipLineY) },
-          { step: '۴', label: 'خط فاق (قد فاق از کمر)', val: fmtCm(pat.crotchDepth) },
-          { step: '۵', label: 'خط زانو (قد کمر تا زانو)', val: fmtCm(pat.waistToKnee) },
-          { step: '۶', label: 'خط دمپا (قد کمر تا دمپا)', val: fmtCm(pat.waistToHem) },
-          { step: '۷', label: 'کنترل قد داخلی (فاق تا زمین)', val: fmtCm(pat.inseamLen) }
-        ],
-        horizontal: [
-          { step: '۱', label: 'عرض کمر (جلو / پشت)', val: `${fmtCm(fWaistW)} / ${fmtCm(bWaistW)}` },
-          { step: '۲', label: 'عرض باسن (جلو / پشت)', val: `${fmtCm(fHipW)} / ${fmtCm(bHipW)}` },
-          { step: '۳', label: 'برون‌رفت فاق (جلو / پشت)', val: `${fmtCm(fCrotch)} / ${fmtCm(bCrotch)}` },
-          { step: '۴', label: 'عرض خط زانو (جلو / پشت)', val: `${fmtCm(fKnee)} / ${fmtCm(bKnee)}` },
-          { step: '۵', label: 'عرض خط دمپا (جلو / پشت)', val: `${fmtCm(fHem)} / ${fmtCm(bHem)}` },
-          { step: '۶', label: 'جادوخت اطراف الگو', val: fmtCm(pat.seam) }
-        ]
-      };
-    }
-
-    let draftAdj = {}; // Manual +/- cm deltas per row key: `${block}_${axis}_${idx}`
-    let isBigBoard = false;
-
-    function applyManualDelta(valStr, delta) {
-      if (!delta) return valStr;
-      // Convert Persian digits to Latin, adjust first numeric value, convert back
-      const faToEn = s => String(s).replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
-      const en = faToEn(valStr);
-      const m = en.match(/-?\d+(\.\d+)?/);
-      if (!m) return valStr;
-      const orig = parseFloat(m[0]);
-      const next = Math.max(0, Math.round((orig + delta) * 10) / 10);
-      const nextStr = Number.isInteger(next) ? String(next) : next.toFixed(1);
-      const updated = en.slice(0, m.index) + nextStr + en.slice(m.index + m[0].length);
-      return toFaDigits(updated);
-    }
-
-    function renderDraftingGuide() {
-      const g = getDraftingGuideData();
-      const vEl = document.getElementById('patVerticalTable');
-      const hEl = document.getElementById('patHorizontalTable');
-      if (!vEl || !hEl) return;
-      const rowHtml = (r, idx, axis, accentClass) => {
-        const key = `${pat.block}_${axis}_${idx}`;
-        const d = draftAdj[key] || 0;
-        const shownVal = applyManualDelta(r.val, d);
-        return `
-        <div class="flex items-center justify-between gap-1.5 py-1.5 px-2 rounded-xl bg-[var(--surface)] border border-ios">
-          <span class="text-ink2 font-semibold text-[11px] leading-snug"><span class="${accentClass} font-extrabold ml-1">${r.step}.</span>${r.label}</span>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" data-dadj="${key}" data-ddelta="-0.5" class="w-5 h-5 rounded-md ios-well text-ink font-black text-xs flex items-center justify-center hover:opacity-75" aria-label="کم کردن">−</button>
-            <span class="${accentClass} font-extrabold text-[11px] min-w-[64px] text-center">${shownVal}</span>
-            <button type="button" data-dadj="${key}" data-ddelta="0.5" class="w-5 h-5 rounded-md ios-well text-ink font-black text-xs flex items-center justify-center hover:opacity-75" aria-label="زیاد کردن">+</button>
-          </div>
-        </div>`;
-      };
-      vEl.innerHTML = g.vertical.map((r, i) => rowHtml(r, i, 'v', 'text-primary')).join('');
-      hEl.innerHTML = g.horizontal.map((r, i) => rowHtml(r, i, 'h', 'text-secondary-dark')).join('');
-      [vEl, hEl].forEach(box => {
-        box.querySelectorAll('[data-dadj]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const k = btn.dataset.dadj;
-            const step = Number(btn.dataset.ddelta);
-            draftAdj[k] = Math.round(((draftAdj[k] || 0) + step) * 10) / 10;
-            renderDraftingGuide();
-          });
-        });
-      });
-    }
-
-    document.getElementById('toggleDraftGuideBtn').addEventListener('click', () => {
-      const body = document.getElementById('draftGuideBody');
-      const chev = document.getElementById('draftGuideChev');
-      const hid = body.classList.toggle('hidden');
-      chev.style.transform = hid ? 'rotate(0deg)' : 'rotate(180deg)';
-    });
-
-    document.getElementById('resetDraftAdjBtn').addEventListener('click', () => {
-      draftAdj = {};
-      renderDraftingGuide();
-      showToast('اعداد راهنمای رسم به مقدار محاسبه‌شده بازگشتند.');
-    });
-
-    document.getElementById('toggleBigBoardBtn').addEventListener('click', () => {
-      isBigBoard = !isBigBoard;
-      const ctrlCol = document.getElementById('patternControlsCol');
-      const boardCol = document.getElementById('patternBoardCol');
-      const txtEl = document.getElementById('bigBoardBtnText');
-      if (isBigBoard) {
-        ctrlCol.classList.add('lg:col-span-12', 'xl:col-span-12'); ctrlCol.classList.remove('lg:col-span-4', 'xl:col-span-4');
-        boardCol.classList.add('lg:col-span-12', 'xl:col-span-12'); boardCol.classList.remove('lg:col-span-8', 'xl:col-span-8', 'lg:sticky');
-        boardCol.style.order = '-1';
-        txtEl.textContent = 'حالت دو ستونه';
-      } else {
-        ctrlCol.classList.add('lg:col-span-4', 'xl:col-span-4'); ctrlCol.classList.remove('lg:col-span-12', 'xl:col-span-12');
-        boardCol.classList.add('lg:col-span-8', 'xl:col-span-8', 'lg:sticky'); boardCol.classList.remove('lg:col-span-12', 'xl:col-span-12');
-        boardCol.style.order = '';
-        txtEl.textContent = 'بزرگ‌نمایی تمام‌عرض';
-      }
-    });
-
-    document.getElementById('copyDraftGuideBtn').addEventListener('click', () => {
-      const g = getDraftingGuideData();
-      const txt = `${g.title}\n\n— اندازه‌های قدی (از بالا به پایین):\n` +
-        g.vertical.map((r, i) => `${r.step}. ${r.label}: ${applyManualDelta(r.val, draftAdj[`${pat.block}_v_${i}`] || 0)}`).join('\n') +
-        `\n\n— اندازه‌های عرضی (افقی):\n` +
-        g.horizontal.map((r, i) => `${r.step}. ${r.label}: ${applyManualDelta(r.val, draftAdj[`${pat.block}_h_${i}`] || 0)}`).join('\n');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast('جدول رسم دستی کپی شد!')).catch(() => fallbackCopy(txt));
-      } else fallbackCopy(txt);
-    });
 
     function renderPatternModule() {
       renderChips('patternBlockChips', PAT_BLOCKS, pat.block, v => {
@@ -2901,33 +2100,18 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
       document.getElementById(id).addEventListener('change', e => { pat[k] = e.target.checked; drawPatternSvg(); });
     });
     document.getElementById('downloadPatternA4Btn').addEventListener('click', () => {
-      const cad = computeCadModel();
-      const a4Html = buildTiledA4Html(cad);
-      const url = URL.createObjectURL(new Blob([a4Html], { type: 'text/html;charset=utf-8' }));
-      const a = document.createElement('a'); a.href = url; a.download = `pattern-${pat.block}-${pat.method}-A4-printable.html`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-      showToast('فایل صفحه‌بندی A4 دانلود شد! باز کن و Ctrl+P (Save as PDF) بزن.');
+      downloadPatternFromServer('a4', `pattern-${pat.block}-${pat.method}-A4-printable.html`, 'text/html;charset=utf-8');
     });
 
     document.getElementById('patSeamAllowance').addEventListener('input', e => { pat.seam = Number(e.target.value); drawPatternSvg(); });
     document.getElementById('patShowSeam').addEventListener('change', e => { pat.showSeam = e.target.checked; drawPatternSvg(); });
     document.getElementById('patShowA4').addEventListener('change', e => { pat.showA4 = e.target.checked; drawPatternSvg(); });
     document.getElementById('downloadPatternSvgBtn').addEventListener('click', () => {
-      const cad = computeCadModel();
-      const svgStr = buildReal1to1Svg(cad);
-      const url = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml' }));
-      const a = document.createElement('a'); a.href = url; a.download = `pattern-${pat.block}-${pat.method}-1to1.svg`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-      showToast('فایل الگو با مقیاس واقعی ۱:۱ و کادر تست ۵×۵ سانت دانلود شد!');
+      downloadPatternFromServer('svg', `pattern-${pat.block}-${pat.method}-1to1.svg`, 'image/svg+xml;charset=utf-8');
     });
 
     document.getElementById('downloadPatternDxfBtn').addEventListener('click', () => {
-      const cad = computeCadModel();
-      const dxfStr = buildIndustrialDxf(cad);
-      const url = URL.createObjectURL(new Blob([dxfStr], { type: 'application/dxf' }));
-      const a = document.createElement('a'); a.href = url; a.download = `pattern-${pat.block}-${pat.method}.dxf`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-      showToast('فایل صنعتی DXF (میلی‌متری) برای جمنی/اتوکد دانلود شد!');
+      downloadPatternFromServer('dxf', `pattern-${pat.block}-${pat.method}.dxf`, 'application/dxf;charset=utf-8');
     });
 
     // ---- Saved Profiles & Guide Modal ----
@@ -5196,5 +4380,43 @@ function init(){initTabs();guardOpenLogin();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+<style id="dz-guide-night-20261231">
+/* راهنمای اندازه‌گیری: حالت شب فقط رنگ دور عکس‌ها؛ عکس و فیگور و جای خط‌ها دست نخورده */
+#guideFa>div{position:relative}
+#guideFa>div>div:first-child{padding-left:66px}
+#gfClose{position:absolute!important;top:14px;left:14px;z-index:6;background:#fff!important;color:#0071E3!important;border:1px solid #0071E3!important;box-shadow:none!important;font-size:20px;line-height:1;cursor:pointer}
+html[data-mode="dark"] #gfClose{background:#111!important;color:#E9C46A!important;border-color:#E9C46A!important}
+html[data-mode="dark"] #guideFa{background:rgba(0,0,0,.82)!important}
+html[data-mode="dark"] #guideFa>div{background:#0B0B0E!important;color:#F5EFE0!important;border:1px solid rgba(233,196,106,.28);box-shadow:none!important}
+html[data-mode="dark"] #guideFa>div>div:first-child{border-bottom-color:rgba(233,196,106,.28)!important}
+html[data-mode="dark"] #guideFa>div>div:first-child span{color:#B8AD93!important}
+html[data-mode="dark"] #guideFa>div>div:first-child span>span{background:#2A2110!important}
+html[data-mode="dark"] #guideFa>div>div:first-child span>span>span{background:#E9C46A!important;color:#000!important}
+html[data-mode="dark"] #gfCount{color:#E9C46A!important}
+html[data-mode="dark"] #gfPrev,html[data-mode="dark"] #gfNext{background:#111!important;color:#E9C46A!important;border:1px solid rgba(233,196,106,.55)!important;box-shadow:none!important}
+html[data-mode="dark"] #gfBox{background:#141418!important}
+html[data-mode="dark"] #gfLine,html[data-mode="dark"] #gfDotL,html[data-mode="dark"] #gfDotR{background:#E9C46A!important}
+html[data-mode="dark"] #gfArc path{stroke:#E9C46A!important}
+html[data-mode="dark"] #gfCat{color:#E9C46A!important}
+html[data-mode="dark"] #gfTitle,html[data-mode="dark"] #gfDesc,html[data-mode="dark"] #gfVal{color:#F5EFE0!important}
+html[data-mode="dark"] #gfWhere,html[data-mode="dark"] #gfMistake,html[data-mode="dark"] #gfUse{color:#CFC6AE!important}
+html[data-mode="dark"] #guideFa p{color:#CFC6AE}
+html[data-mode="dark"] #guideFa #gfDesc{color:#F5EFE0!important}
+html[data-mode="dark"] #gfSteps>div{border-bottom-color:rgba(233,196,106,.22)!important}
+html[data-mode="dark"] #gfSteps>div>span:first-child{color:#E9C46A!important}
+html[data-mode="dark"] #gfSteps>div>span:last-child{color:#EDE6D6!important}
+html[data-mode="dark"] #guideFa [style*="grid-template-columns:1fr 280px"]>div:last-child{border-right-color:rgba(233,196,106,.45)!important}
+html[data-mode="dark"] #gfTip{color:#EDE6D6!important}
+html[data-mode="dark"] #guideFa b{color:#F5EFE0}
+html[data-mode="dark"] #guideFa #gfCount{color:#E9C46A!important}
+html[data-mode="dark"] #guideFa p[style]{color:#B8AD93!important}
+html[data-mode="dark"] #guideFa #gfWhere,html[data-mode="dark"] #guideFa #gfMistake{color:#CFC6AE!important}
+html[data-mode="dark"] #guideFa div:has(>#gfTip){border-color:rgba(233,196,106,.4)!important;background:rgba(233,196,106,.08)!important;box-shadow:none!important}
+html[data-mode="dark"] #guideFa div:has(>#gfTip)>p:first-child{color:#E9C46A!important}
+html[data-mode="dark"] #guideFa #gfTip{color:#EDE6D6!important}
+/* تب انتخابی ورود در شب: متن مشکی روی قرص طلایی، روز دست نخورده */
+html[data-mode="dark"] #authBox #authTabPhone177.dz-tab-on,html[data-mode="dark"] #authBox #authTabEmail177.dz-tab-on{background:#E9C46A!important;color:#000!important;-webkit-text-fill-color:#000!important;border:0!important;box-shadow:none!important}
+html[data-mode="dark"] #loginModal #tabPhone.btn:not(.light),html[data-mode="dark"] #loginModal #tabEmail.btn:not(.light){background:#E9C46A!important;color:#000!important;-webkit-text-fill-color:#000!important}
+</style>
 </body>
 </html>
