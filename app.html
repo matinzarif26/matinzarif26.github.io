@@ -654,10 +654,12 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
  const $=id=>document.getElementById(id);
  async function toPng(src){ if(!src||!src.startsWith('data:image/svg'))return src; return await new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth||300;c.height=im.naturalHeight||400;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'));};im.onerror=()=>res(src);im.src=src;}); }
  async function run(mode){
-  const garment=await toPng(document.getElementById('tryonGarmentPreview').src);
-  const person=await toPng(document.getElementById('tryonUserPreview').src);
-  if(!garment||garment.endsWith('/')){$('tvStatus').textContent=(mode==='person'&&(!person||person.endsWith('/')))?'اول عکس لباس و عکس خودت رو انتخاب کن.':'اول عکس لباس رو انتخاب کن.';return;}
-  if(mode==='person'&&(!person||person.endsWith('/'))){$('tvStatus').textContent='اول عکس خودت رو انتخاب کن.';return;}
+  const act=id=>{const el=document.getElementById(id);if(!el||el.classList.contains('hidden'))return null;const v=el.getAttribute('src')||'';return (/^data:image\//.test(v)||/^https?:\/\//.test(v))?v:null;};
+  const garmentRaw=act('tryonGarmentPreview'), personRaw=act('tryonUserPreview');
+  if(!garmentRaw){$('tvStatus').textContent=(mode==='person'&&!personRaw)?'اول عکس لباس و عکس خودت رو انتخاب کن.':'اول عکس لباس رو انتخاب کن.';return;}
+  if(mode==='person'&&!personRaw){$('tvStatus').textContent='اول عکس خودت رو انتخاب کن.';return;}
+  const garment=await toPng(garmentRaw);
+  const person=await toPng(personRaw);
   $('tvStatus').textContent='هوش مصنوعی داره لباس رو پرو می‌کنه، کمی صبر کن...';
   const flaws=[...document.querySelectorAll('.tvFlaw:checked')].map(x=>x.value);
   try{
@@ -1735,6 +1737,8 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
 
     document.getElementById('clearTryonUserBtn').addEventListener('click', () => {
       tryonUserSrc = null;
+      document.getElementById('tryonUserPreview').removeAttribute('src');
+      document.getElementById('tryonUserInput').value = '';
       document.getElementById('tryonUserPreview').classList.add('hidden');
       document.getElementById('tryonUserPrompt').classList.remove('hidden');
       document.getElementById('clearTryonUserBtn').classList.add('hidden');
@@ -3367,6 +3371,10 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
       document.getElementById('aiPreviewWrap').classList.add('hidden');
       document.getElementById('aiDropZone').classList.remove('hidden');
       tryonGarmentSrc = null;
+      sharedProject.aiResult = null;
+      try { localStorage.removeItem('aiPhotoCache'); } catch (e) {}
+      document.getElementById('tryonGarmentPreview').removeAttribute('src');
+      document.getElementById('tryonGarmentInput').value = '';
       document.getElementById('tryonGarmentPreview').classList.add('hidden');
       document.getElementById('tryonGarmentPrompt').classList.remove('hidden');
       document.getElementById('clearTryonGarmentBtn').classList.add('hidden');
@@ -4915,7 +4923,7 @@ html[data-mode="dark"] body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rg
       '<input id="dzTryonConsent" type="checkbox" class="w-4 h-4 mt-0.5">' +
       '<span>می‌دانم عکس لباس و (در حالت پرو روی خودم) عکس من برای ساخت تصویر به سرور دوزیار و سرویس پردازش تصویر فرستاده می‌شود و با زدن دکمه با ارسالش موافقم.</span></label>' +
       '<p class="text-[11px] leading-relaxed" style="color:var(--muted,#666)">' +
-      'اگر «تار کردن چهره» روشن باشد، ناحیهٔ بالای عکس (جای تقریبی چهره، بدون تشخیص چهرهٔ واقعی) پیش از ارسال در مرورگر خودت تار می‌شود و عکس پیش از ارسال کوچک و بدون اطلاعات پنهان فایل (مثل مکان) بازنویسی می‌شود. فرمت مجاز JPEG/PNG/WebP و حداکثر حجم فایل اصلی ۱۵ مگابایت است.</p>' +
+      'اگر «تار کردن چهره» روشن باشد، ناحیهٔ بالای عکس (جای تقریبی چهره، بدون تشخیص چهرهٔ واقعی) هم پیش از ارسال و هم روی تصویر خروجی و فایل دانلودی در مرورگر خودت تار می‌شود و عکس پیش از ارسال کوچک و بدون اطلاعات پنهان فایل (مثل مکان) بازنویسی می‌شود. فرمت مجاز JPEG/PNG/WebP و حداکثر حجم فایل اصلی ۱۵ مگابایت است.</p>' +
       '<button id="dzTryonCancel" type="button" class="hidden py-2 px-4 rounded-xl ios-well text-xs font-extrabold">لغو درخواست</button>' +
       '<div id="dzTryonCompare" class="hidden grid grid-cols-2 gap-3"></div>';
     box.appendChild(wrap);
@@ -4957,12 +4965,41 @@ html[data-mode="dark"] body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rg
       return c.toDataURL('image/jpeg', 0.88);
     }
 
+    /* Blur approximate head/face area (top-centre) of the OUTPUT image in
+       the browser. No real face detection: region is approximate and the
+       UI text says so. Pixelation pass works even where ctx.filter does
+       not (older Safari). */
+    async function blurOutputFace(src) {
+      var im = await loadImg(src);
+      var w = im.naturalWidth || 640, h = im.naturalHeight || 640;
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var x = c.getContext('2d');
+      x.drawImage(im, 0, 0, w, h);
+      var fw = w * 0.62, fh = h * 0.30, cx = w / 2, cy = fh * 0.46;
+      x.save();
+      x.beginPath(); x.ellipse(cx, cy, fw / 2, fh / 2, 0, 0, Math.PI * 2); x.clip();
+      var tiny = document.createElement('canvas');
+      tiny.width = Math.max(4, Math.round(fw / 28)); tiny.height = Math.max(4, Math.round(fh / 28));
+      tiny.getContext('2d').drawImage(im, cx - fw / 2, cy - fh / 2, fw, fh, 0, 0, tiny.width, tiny.height);
+      x.imageSmoothingEnabled = true;
+      try { x.filter = 'blur(' + Math.max(14, Math.round(w / 36)) + 'px)'; } catch (e) {}
+      x.drawImage(tiny, cx - fw / 2, cy - fh / 2, fw, fh);
+      x.restore();
+      return c.toDataURL('image/jpeg', 0.92);
+    }
+
     async function run(mode) {
       var status = $('tvStatus');
-      var garmentSrc = $('tryonGarmentPreview').src;
-      var personSrc = $('tryonUserPreview').src;
-      var hasGarment = garmentSrc && !garmentSrc.endsWith('/');
-      var hasPerson = personSrc && !personSrc.endsWith('/');
+      function activeSrc(id) {
+        var el = $(id);
+        if (!el || el.classList.contains('hidden')) return null;
+        var src = el.getAttribute('src') || '';
+        return (/^data:image\//.test(src) || /^https?:\/\//.test(src)) ? src : null;
+      }
+      var garmentSrc = activeSrc('tryonGarmentPreview');
+      var personSrc = activeSrc('tryonUserPreview');
+      var hasGarment = !!garmentSrc;
+      var hasPerson = !!personSrc;
       if (!hasGarment) { status.textContent = (mode === 'person' && !hasPerson) ? 'اول عکس لباس و عکس خودت رو انتخاب کن.' : 'اول عکس لباس رو انتخاب کن.'; return; }
       if (mode === 'person' && !hasPerson) { status.textContent = 'اول عکس خودت رو انتخاب کن.'; return; }
       if (!$('dzTryonConsent').checked) {
@@ -4992,8 +5029,9 @@ html[data-mode="dark"] body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rg
         var d = await r.json().catch(function () { return {}; });
         if (!r.ok) throw new Error(d.message || d.error || 'سرویس پرو مجازی پاسخ نداد؛ کمی بعد دوباره امتحان کن.');
         if (!d.image) throw new Error('پاسخ سرویس تصویر نداشت؛ دوباره امتحان کن.');
-        status.textContent = 'مرحله ۳ از ۳: آماده‌سازی نتیجه…';
+        status.textContent = 'مرحله ۳ از ۳: آماده‌سازی نتیجه…' + (blur ? ' و تار کردن ناحیهٔ چهرهٔ خروجی…' : '');
         var outImg = d.image;
+        if (blur) outImg = await blurOutputFace(d.image); /* fail closed: never show/download unblurred output when tick is on */
         $('tvResult').src = outImg;
         $('tvResult').classList.remove('hidden');
         $('tvOutputEmpty').classList.add('hidden');
