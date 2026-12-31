@@ -5393,5 +5393,315 @@ if(typeof prev==='function'){window.openLogin=function(){reset();return prev.app
 document.addEventListener('click',function(e){var el=e.target&&e.target.closest?e.target.closest('#authOpen,#openAuthModalBtn'):null;if(el)reset();},true);
 })();
 </script>
+<style id="dz-gateway-place-20261231">
+.dz-gateway-place{box-sizing:border-box;max-width:620px;margin:22px auto;padding:18px;border-radius:18px;border:1px solid rgba(10,102,230,.35);background:#f4f8ff;color:#0f172a;text-align:center;box-shadow:none!important}
+.dz-gateway-place b{display:block;font-size:17px;margin-bottom:6px}
+.dz-gateway-place p{margin:0 0 14px;color:#475569;font-size:14px;line-height:1.9}
+.dz-gateway-place button{width:100%;padding:13px;border:0;border-radius:14px;background:#0a66e6;color:#fff;font:inherit;font-weight:900;opacity:.55;cursor:not-allowed;box-shadow:none!important}
+html[data-mode="dark"] .dz-gateway-place{border-color:rgba(233,196,106,.4);background:#141418;color:#f6e4ae}
+html[data-mode="dark"] .dz-gateway-place p{color:#d6c9a3}
+html[data-mode="dark"] .dz-gateway-place button{background:#e9c46a;color:#000}
+</style>
+<script id="dz-gateway-place-script-20261231">
+(function(){
+function card(){
+ var d=document.createElement('div');
+ d.className='dz-gateway-place';
+ d.setAttribute('aria-label','درگاه پرداخت به‌زودی وصل می‌شود');
+ d.innerHTML='<b>درگاه پرداخت به‌زودی وصل می‌شود</b><p>جای درگاه پرداخت آماده است؛ هر وقت آماده شد وصلش می‌کنیم. فعلاً هیچ پرداختی انجام نمی‌شود و شماره کارتی گرفته نمی‌شود.</p><button type="button" disabled aria-disabled="true">پرداخت — به‌زودی</button>';
+ return d;
+}
+function addTo(el){if(el&&!el.querySelector('.dz-gateway-place'))el.appendChild(card());}
+var page=(location.pathname.split('/').pop()||'index.html');
+if(page==='panel.html'||page==='subscriptions.html'||page==='checkout.html'){
+ addTo(document.querySelector('main.wrap'));
+}
+if(page==='checkout.html'){
+ var link=document.getElementById('paymentResultLink');
+ if(link){link.removeAttribute('href');link.setAttribute('aria-disabled','true');link.style.cursor='not-allowed';link.addEventListener('click',function(e){e.preventDefault();});}
+}
+var body=document.getElementById('panel178Body');
+if(body){
+ var check=function(){
+  var t=document.getElementById('panel178Title');
+  var title=t?t.textContent:'';
+  if(/پنل شخصی|سبد خرید/.test(title))addTo(body);
+ };
+ check();
+ new MutationObserver(check).observe(body,{childList:true});
+ var titleEl=document.getElementById('panel178Title');
+ if(titleEl)new MutationObserver(check).observe(titleEl,{childList:true,characterData:true,subtree:true});
+}
+})();
+</script>
+<script id="dz-personal-panel-app-20261231">
+(function(){
+'use strict';
+/* پنل شخصی در app: هدر Authorization برای سه بخش، اعمال پروفایل اندازه و تنظیمات کاربر،
+   آرشیو دانلود الگو و نوع کاربری در ثبت‌نام. تصمیم اشتراک/سهمیه از localStorage گرفته نمی‌شود. */
+var origFetch=window.fetch;
+function token(){try{return localStorage.getItem('authToken')||''}catch(e){return ''}}
+function urlPath(input){
+ try{
+  var u=(typeof input==='string')?input:(input&&input.url)||String(input||'');
+  return new URL(u,location.href).pathname;
+ }catch(e){return ''}
+}
+function isPanelApi(path){
+ return /\/(?:api\/estimate-fabric|api\/tryon|api\/pattern)$/.test(path);
+}
+window.fetch=function(input,init){
+ init=init||{};
+ var path=urlPath(input);
+ var tok=token();
+ var reqBody=(init&&typeof init.body==='string')?init.body:null;
+ var parsed=null;
+ if(reqBody){try{parsed=JSON.parse(reqBody)}catch(e){}}
+ if(isPanelApi(path)&&tok){
+  var headers=new Headers((init&&init.headers)||(input&&input.headers)||undefined);
+  if(!headers.has('Authorization'))headers.set('Authorization','Bearer '+tok);
+  if(typeof Request!=='undefined'&&input instanceof Request&&!init.body&&!init.method){
+   try{input=new Request(input,{headers:headers});init={}}catch(e){init=Object.assign({},init,{headers:headers})}
+  }else{
+   init=Object.assign({},init,{headers:headers});
+  }
+ }
+ if(/\/api\/auth\/register$/.test(path)&&parsed&&!parsed.user_type){
+  var sel=document.getElementById('authSignupUserType');
+  if(sel&&sel.value){
+   parsed.user_type=sel.value;
+   init=Object.assign({},init,{body:JSON.stringify(parsed)});
+  }
+ }
+ var result=origFetch.call(this,input,init);
+ if(/\/api\/pattern$/.test(path)&&parsed&&parsed.output&&parsed.output!=='preview'){
+  result.then(function(r){
+   if(!r||!r.ok)return;
+   r.clone().json().then(function(d){
+    if(!d||d.ok===false||!d.content)return;
+    var t=token();if(!t)return;
+    origFetch('/api/panel/archives',{
+     method:'POST',
+     headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},
+     body:JSON.stringify({kind:'pattern',output:parsed.output,title:d.title||'الگوی دانلودشده',pat:parsed.pat||null,measurements:parsed.pat||null})
+    }).catch(function(){});
+   }).catch(function(){});
+  }).catch(function(){});
+ }
+ return result;
+};
+/* نوع کاربری در فرم ثبت‌نام app */
+function injectUserType(){
+ var form=document.getElementById('authStepSignup');
+ if(!form||document.getElementById('authSignupUserType'))return;
+ var style=document.createElement('style');
+ style.textContent='#authBox select{box-sizing:border-box;font-family:inherit;width:100%;padding:12px;border:1px solid #ddd;border-radius:14px;margin:6px 0;background:#fff;color:#12233d}'
+  +'html[data-mode="dark"] #authBox select{background:#111!important;color:#FFF6D6!important;border-color:rgba(233,196,106,.45)!important}';
+ document.head.appendChild(style);
+ var sel=document.createElement('select');
+ sel.id='authSignupUserType';sel.required=true;
+ sel.setAttribute('aria-label','نوع کاربری');
+ sel.innerHTML='<option value="">نوع کاربری *</option>'
+  +'<option value="personal">شخصی (برای خودم)</option>'
+  +'<option value="tailor">خیاط</option>'
+  +'<option value="boutique">مزون / کارگاه</option>'
+  +'<option value="student">هنرجو</option>';
+ var pass=document.getElementById('authSignupPass');
+ var wrap=pass?(pass.closest('.dz-pass-wrap')||pass):null;
+ if(wrap&&wrap.parentNode===form){
+  form.insertBefore(sel,wrap);
+ }else{
+  var msg=document.getElementById('authSignupMsg');
+  form.insertBefore(sel,msg||null);
+ }
+}
+document.addEventListener('submit',function(e){
+ if(!e.target||e.target.id!=='authStepSignup')return;
+ var sel=document.getElementById('authSignupUserType');
+ if(sel&&!sel.value){
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  var m=document.getElementById('authSignupMsg');
+  if(m)m.textContent='نوع کاربری را انتخاب کن.';
+  sel.focus();
+ }
+},true);
+/* متن درگاه پنل شخصی در app: بدون سبد و سفارش */
+function fixGateText(root){
+ var scope=root||document.getElementById('panel178Body')||document.body;
+ if(!scope)return;
+ var walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);
+ var nodes=[];var n;
+ while((n=walker.nextNode())){
+  if(n.nodeValue&&n.nodeValue.indexOf('برای دیدن پنل شخصی')>=0&&(n.nodeValue.indexOf('سفارش')>=0||n.nodeValue.indexOf('خرید')>=0))nodes.push(n);
+ }
+ nodes.forEach(function(node){node.nodeValue='برای دیدن پنل شخصی وارد حسابت شو'});
+}
+function watchGateText(){
+ fixGateText(document.body);
+ var body=document.getElementById('panel178Body');
+ if(body)new MutationObserver(function(){fixGateText(body)}).observe(body,{childList:true,subtree:true});
+}
+async function apiGet(path){
+ var tok=token();if(!tok)return null;
+ var r=await origFetch(path,{headers:{'Authorization':'Bearer '+tok}});
+ if(!r.ok)return null;
+ return r.json().catch(function(){return null});
+}
+function setInput(id,value){
+ if(value==null||value==='')return false;
+ var el=document.getElementById(id);if(!el)return false;
+ el.value=value;
+ el.dispatchEvent(new Event('input',{bubbles:true}));
+ el.dispatchEvent(new Event('change',{bubbles:true}));
+ return true;
+}
+function applySettings(s){
+ if(!s||typeof s!=='object')return;
+ if(s.settings&&typeof s.settings==='object')s=s.settings;
+ if(s.fabric_width_cm!=null){
+  setInput('aiWidthNum',s.fabric_width_cm);
+  setInput('aiWidthRange',s.fabric_width_cm);
+ }
+ if(s.blur_face!=null){
+  var blur=document.getElementById('tryonBlurFace');
+  if(blur){blur.checked=!!s.blur_face;blur.dispatchEvent(new Event('change',{bubbles:true}))}
+ }
+ var theme=(s.theme==='dark'||s.theme==='night')?'dark':((s.theme==='light'||s.theme==='day')?'light':null);
+ if(theme&&document.documentElement.getAttribute('data-mode')!==theme){
+  var btn=document.getElementById('dayNightToggleBtn');
+  if(btn)btn.click();
+  else{
+   document.documentElement.setAttribute('data-mode',theme);
+   try{localStorage.setItem('dozyar_theme_v1',theme)}catch(e){}
+  }
+ }
+}
+function measureVal(m,k){
+ if(!m)return null;
+ if(m[k]!=null)return m[k];
+ if(k==='sleeve'&&m.sleeveLen!=null)return m.sleeveLen;
+ if(k==='sleeve'&&m.sleeve_len!=null)return m.sleeve_len;
+ if(k==='height'&&m.height_cm!=null)return m.height_cm;
+ return null;
+}
+var pendingPattern={};
+function applyPatternPending(){
+ Object.keys(pendingPattern).forEach(function(k){
+  if(setInput('patNum_'+k,pendingPattern[k]))delete pendingPattern[k];
+ });
+}
+function applyProfile(p){
+ if(!p)return;
+ var m=p.measurements||{};
+ var height=measureVal(m,'height'),bust=measureVal(m,'bust'),waist=measureVal(m,'waist'),
+     hip=measureVal(m,'hip'),shoulder=measureVal(m,'shoulder'),sleeve=measureVal(m,'sleeve');
+ /* متراژ */
+ setInput('aiHeightCm',height);setInput('aiBustCm',bust);setInput('aiWaistCm',waist);
+ setInput('aiHipCm',hip);setInput('aiSleeveLenCm',sleeve);
+ /* پرو مجازی */
+ setInput('tvHeight',height);setInput('tvBust',bust);setInput('tvWaist',waist);setInput('tvHip',hip);
+ var flaws=Array.isArray(p.flaws)?p.flaws:[];
+ document.querySelectorAll('.tvFlaw').forEach(function(c){
+  c.checked=flaws.indexOf(c.value)>=0;
+  c.dispatchEvent(new Event('change',{bubbles:true}));
+ });
+ /* الگوساز: فیلدهایی که الان رندر شده‌اند اعمال می‌شوند، بقیه (مثل قد آستین) هنگام رندر */
+ pendingPattern={};
+ if(bust!=null)pendingPattern.bust=bust;
+ if(waist!=null)pendingPattern.waist=waist;
+ if(hip!=null)pendingPattern.hip=hip;
+ if(shoulder!=null)pendingPattern.shoulder=shoulder;
+ if(sleeve!=null)pendingPattern.sleeveLen=sleeve;
+ applyPatternPending();
+ var grid=document.getElementById('patternParamsGrid');
+ if(grid&&Object.keys(pendingPattern).length){
+  var obs=new MutationObserver(function(){
+   applyPatternPending();
+   if(!Object.keys(pendingPattern).length)obs.disconnect();
+  });
+  obs.observe(grid,{childList:true});
+  setTimeout(function(){obs.disconnect()},120000);
+ }
+ [['fixFullBust','سینه برجسته'],['fixFullBelly','شکم‌دار'],['fixSwayBack','گودی کمر']].forEach(function(pair){
+  var c=document.getElementById(pair[0]);
+  if(c){c.checked=flaws.indexOf(pair[1])>=0;c.dispatchEvent(new Event('change',{bubbles:true}))}
+ });
+ if(flaws.indexOf('شانه افتاده')>=0){
+  var chip=document.querySelector('#patShoulderFixChips [data-v="sloping"]');
+  if(chip)chip.click();
+ }
+}
+async function init(){
+ injectUserType();
+ watchGateText();
+ if(!token())return;
+ try{
+  var s=await apiGet('/api/panel/settings');
+  if(s)applySettings(s);
+ }catch(e){}
+ var profileId=null;
+ try{profileId=new URLSearchParams(location.search).get('profile')}catch(e){}
+ if(!profileId)return;
+ try{
+  var d=await apiGet('/api/panel/body-profiles');
+  var list=Array.isArray(d)?d:((d&&(d.profiles||d.body_profiles||d.bodyProfiles||d.items||d.data))||[]);
+  var p=list.filter(function(x){return String(x.id)===String(profileId)})[0];
+  if(p)applyProfile(p);
+ }catch(e){}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
+</script>
+<script id="dz-login-close-fix-20261231">
+(function(){
+function closeLoginFix(){
+ var m=document.getElementById('loginModal');
+ if(m){m.classList.remove('open');m.style.display='';}
+ var box=document.getElementById('authBox');
+ if(box&&box.style.display&&box.style.display!=='none'){box.style.display='none';}
+ if(typeof window.dzResetLogin==='function'){try{window.dzResetLogin()}catch(e){}}
+}
+window.closeLogin=closeLoginFix;
+document.addEventListener('click',function(e){
+ var t=e.target;
+ if(!t||!t.closest)return;
+ if(t.id==='loginModal'){closeLoginFix();return;}
+ if(t.closest('#loginModal .close,#authClose177,#closeAuthModalBtn')){closeLoginFix();}
+},true);
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Escape')return;
+ var m=document.getElementById('loginModal');
+ var box=document.getElementById('authBox');
+ if((m&&m.classList.contains('open'))||(box&&box.style.display&&box.style.display!=='none'))closeLoginFix();
+},true);
+})();
+</script>
+<script id="dz-signup-mandatory-20261231">
+(function(){
+function addFields(){
+ var form=document.getElementById('authStepSignup'); if(!form||document.getElementById('authSignupCity'))return;
+ var pass=document.getElementById('authSignupPass');
+ [['authSignupCity','شهری که زندگی می‌کنی *'],['authSignupAddress','آدرس کامل *'],['authSignupPostal','کد پستی ۱۰ رقمی *'],['authSignupBirth','تاریخ تولد * مثل 1370/05/12']].forEach(function(f){
+  var i=document.createElement('input');i.id=f[0];i.type='text';i.required=true;i.placeholder=f[1];i.setAttribute('aria-label',f[1]);
+  if(pass)form.insertBefore(i,pass);else form.appendChild(i);
+ });
+}
+var orig=window.fetch;
+window.fetch=function(input,init){
+ try{
+  var url=typeof input==='string'?input:(input&&input.url)||'';
+  if(/\/api\/auth\/register$/.test(url.split('?')[0])&&init&&init.body){
+   var b=JSON.parse(init.body);var g=function(id){var e=document.getElementById(id);return e?e.value.trim():''};
+   b.city=g('authSignupCity');b.address=g('authSignupAddress');b.postal_code=g('authSignupPostal').replace(/[^0-9۰-۹]/g,'');b.birth_date=g('authSignupBirth');
+   init=Object.assign({},init,{body:JSON.stringify(b)});
+  }
+ }catch(e){}
+ return orig.call(this,input,init);
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addFields);else addFields();
+setInterval(addFields,1000);
+})();
+</script>
 </body>
 </html>

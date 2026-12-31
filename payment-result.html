@@ -98,6 +98,13 @@ html[data-mode="dark"] #dayNightToggleBtn{background:#111;color:#F0CD74;border-c
 <input id="signupAddress" type="text" placeholder="آدرس کامل *">
 <input id="signupPostal" type="text" inputmode="numeric" placeholder="کد پستی ۱۰ رقمی *">
 <input id="signupBirth" type="text" placeholder="تاریخ تولد * مثل 1370/05/12">
+<select id="signupUserType" class="field" required aria-label="نوع کاربری">
+<option value="">نوع کاربری *</option>
+<option value="personal">شخصی (برای خودم)</option>
+<option value="tailor">خیاط</option>
+<option value="boutique">مزون / کارگاه</option>
+<option value="student">هنرجو</option>
+</select>
 </div>
 <input id="loginPass" type="password" placeholder="رمز عبور" style="display:none">
 <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked style="width:auto">مرا به خاطر بسپار</label><p id="authMsg" style="color:#c0392b;font-weight:700"></p>
@@ -122,9 +129,9 @@ try{
  if(authStep==='login'){const d=await api('/api/auth/login',{contact:authContact,password:document.getElementById('loginPass').value});
   if(d.token)localStorage.setItem('authToken',d.token);var dzTarget=dzReturnTarget('app.html');try{sessionStorage.removeItem('dozyar_return_to')}catch(e){}location.href=dzTarget;return}
  const v=id=>document.getElementById(id).value.trim();
- const ship={name:v('signupName'),phone:authContact,city:v('signupCity'),address:v('signupAddress'),postal:v('signupPostal').replace(/[^0-9]/g,''),birth:v('signupBirth')};
- if(!ship.name||!ship.city||!ship.address||ship.postal.length!==10||!ship.birth||!document.getElementById('loginPass').value)throw new Error('همهٔ جاخالی‌ها رو کامل پر کن؛ کد پستی هم ۱۰ رقم باشه.');
- const d=await api('/api/auth/register',{contact:authContact,name:ship.name,phone:ship.phone,city:ship.city,address:ship.address,postal:ship.postal,birth:ship.birth,password:document.getElementById('loginPass').value});
+ const ship={name:v('signupName'),phone:authContact,city:v('signupCity'),address:v('signupAddress'),postal:v('signupPostal').replace(/[^0-9]/g,''),birth:v('signupBirth'),user_type:(document.getElementById('signupUserType')||{}).value||''};
+ if(!ship.name||!ship.city||!ship.address||ship.postal.length!==10||!ship.birth||!ship.user_type||!document.getElementById('loginPass').value)throw new Error('همهٔ جاخالی‌ها رو کامل پر کن؛ کد پستی هم ۱۰ رقم باشه.');
+ const d=await api('/api/auth/register',{contact:authContact,name:ship.name,phone:ship.phone,city:ship.city,address:ship.address,postal:ship.postal,birth:ship.birth,user_type:ship.user_type,password:document.getElementById('loginPass').value});
  localStorage.setItem('tailoring_shipping_v1',JSON.stringify(ship));
  if(d.token)localStorage.setItem('authToken',d.token);var dzTarget2=dzReturnTarget('app.html');try{sessionStorage.removeItem('dozyar_return_to')}catch(e){}location.href=dzTarget2;
 }catch(err){msg.textContent=err.message}}
@@ -396,6 +403,71 @@ window.dzResetLogin=reset;
 var prev=window.openLogin;
 if(typeof prev==='function'){window.openLogin=function(){reset();return prev.apply(this,arguments);};}
 document.addEventListener('click',function(e){var el=e.target&&e.target.closest?e.target.closest('#authOpen,#openAuthModalBtn'):null;if(el)reset();},true);
+})();
+</script>
+<style id="dz-gateway-place-20261231">
+.dz-gateway-place{box-sizing:border-box;max-width:620px;margin:22px auto;padding:18px;border-radius:18px;border:1px solid rgba(10,102,230,.35);background:#f4f8ff;color:#0f172a;text-align:center;box-shadow:none!important}
+.dz-gateway-place b{display:block;font-size:17px;margin-bottom:6px}
+.dz-gateway-place p{margin:0 0 14px;color:#475569;font-size:14px;line-height:1.9}
+.dz-gateway-place button{width:100%;padding:13px;border:0;border-radius:14px;background:#0a66e6;color:#fff;font:inherit;font-weight:900;opacity:.55;cursor:not-allowed;box-shadow:none!important}
+html[data-mode="dark"] .dz-gateway-place{border-color:rgba(233,196,106,.4);background:#141418;color:#f6e4ae}
+html[data-mode="dark"] .dz-gateway-place p{color:#d6c9a3}
+html[data-mode="dark"] .dz-gateway-place button{background:#e9c46a;color:#000}
+</style>
+<script id="dz-gateway-place-script-20261231">
+(function(){
+function card(){
+ var d=document.createElement('div');
+ d.className='dz-gateway-place';
+ d.setAttribute('aria-label','درگاه پرداخت به‌زودی وصل می‌شود');
+ d.innerHTML='<b>درگاه پرداخت به‌زودی وصل می‌شود</b><p>جای درگاه پرداخت آماده است؛ هر وقت آماده شد وصلش می‌کنیم. فعلاً هیچ پرداختی انجام نمی‌شود و شماره کارتی گرفته نمی‌شود.</p><button type="button" disabled aria-disabled="true">پرداخت — به‌زودی</button>';
+ return d;
+}
+function addTo(el){if(el&&!el.querySelector('.dz-gateway-place'))el.appendChild(card());}
+var page=(location.pathname.split('/').pop()||'index.html');
+if(page==='panel.html'||page==='subscriptions.html'||page==='checkout.html'){
+ addTo(document.querySelector('main.wrap'));
+}
+if(page==='checkout.html'){
+ var link=document.getElementById('paymentResultLink');
+ if(link){link.removeAttribute('href');link.setAttribute('aria-disabled','true');link.style.cursor='not-allowed';link.addEventListener('click',function(e){e.preventDefault();});}
+}
+var body=document.getElementById('panel178Body');
+if(body){
+ var check=function(){
+  var t=document.getElementById('panel178Title');
+  var title=t?t.textContent:'';
+  if(/پنل شخصی|سبد خرید/.test(title))addTo(body);
+ };
+ check();
+ new MutationObserver(check).observe(body,{childList:true});
+ var titleEl=document.getElementById('panel178Title');
+ if(titleEl)new MutationObserver(check).observe(titleEl,{childList:true,characterData:true,subtree:true});
+}
+})();
+</script>
+<script id="dz-login-close-fix-20261231">
+(function(){
+function closeLoginFix(){
+ var m=document.getElementById('loginModal');
+ if(m){m.classList.remove('open');m.style.display='';}
+ var box=document.getElementById('authBox');
+ if(box&&box.style.display&&box.style.display!=='none'){box.style.display='none';}
+ if(typeof window.dzResetLogin==='function'){try{window.dzResetLogin()}catch(e){}}
+}
+window.closeLogin=closeLoginFix;
+document.addEventListener('click',function(e){
+ var t=e.target;
+ if(!t||!t.closest)return;
+ if(t.id==='loginModal'){closeLoginFix();return;}
+ if(t.closest('#loginModal .close,#authClose177,#closeAuthModalBtn')){closeLoginFix();}
+},true);
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Escape')return;
+ var m=document.getElementById('loginModal');
+ var box=document.getElementById('authBox');
+ if((m&&m.classList.contains('open'))||(box&&box.style.display&&box.style.display!=='none'))closeLoginFix();
+},true);
 })();
 </script>
 </body></html>
