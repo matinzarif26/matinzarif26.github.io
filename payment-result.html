@@ -362,4 +362,40 @@ body #toggleFitFixesBtn *,body #toggleFitFixesBtn *:hover,body #toggleFitFixesBt
 html[data-mode="dark"] body #toggleFitFixesBtn,html[data-mode="dark"] body #toggleFitFixesBtn:hover,html[data-mode="dark"] body #toggleFitFixesBtn:active,html[data-mode="dark"] body #toggleFitFixesBtn:focus,html[data-mode="dark"] body #toggleFitFixesBtn:focus-visible{border:0!important;outline:none!important;background:transparent!important;box-shadow:0 6px 16px -6px rgba(233,196,106,.45),0 2px 6px -2px rgba(233,196,106,.30)!important}
 html[data-mode="dark"] body #toggleFitFixesBtn *,html[data-mode="dark"] body #toggleFitFixesBtn *:hover,html[data-mode="dark"] body #toggleFitFixesBtn *:active,html[data-mode="dark"] body #toggleFitFixesBtn *:focus{border:0!important;outline:none!important;background:transparent!important;box-shadow:none!important}
 </style>
+<script id="dz-login-validate-20261231">
+(function(){var orig=window.openLogin;window.openLogin=function(returnTo){var target=returnTo||'app.html';try{sessionStorage.setItem('dozyar_return_to',target)}catch(e){}
+function show(){var m=document.getElementById('loginModal');if(m){m.classList.add('open');m.style.display='flex';if(typeof switchTab==='function')try{switchTab(true)}catch(e){}var f=document.getElementById('loginId');if(f)setTimeout(function(){f.focus()},50)}else if(orig)orig(returnTo)}
+var tok=null;try{tok=localStorage.getItem('authToken')}catch(e){}
+if(!tok){try{localStorage.removeItem('tailoring_active_user_v1')}catch(e){}show();return}
+fetch('/api/auth/me',{headers:{'Authorization':'Bearer '+tok}}).then(function(r){if(r.ok){location.href=target}else{try{localStorage.removeItem('authToken');localStorage.removeItem('tailoring_active_user_v1')}catch(e){}show()}}).catch(function(){show()});
+};})();
+</script>
+<script id="dz-login-reset-20261231">
+(function(){
+function clearBox(box){if(!box)return;box.querySelectorAll('input').forEach(function(i){if(i.type==='checkbox'){i.checked=true}else{i.value='';if(/pass/i.test(i.id||''))i.type='password'}});box.querySelectorAll('[role="alert"]').forEach(function(m){m.textContent=''});}
+function reset(){
+ try{authStep='check';authContact='';}catch(e){}
+ var t=document.getElementById('authTitle');if(t)t.textContent='ورود / ثبت‌نام';
+ var h=document.getElementById('authHint');if(h)h.textContent='برای ادامه وارد حساب خود شوید';
+ var b=document.getElementById('authBtn');if(b)b.textContent='← ادامه دهید';
+ var sf=document.getElementById('signupFields');if(sf)sf.style.display='none';
+ var lp=document.getElementById('loginPass');if(lp){lp.style.display='none';lp.value='';lp.type='password';}
+ clearBox(document.getElementById('loginModal'));
+ var m=document.getElementById('authMsg');if(m)m.textContent='';
+ if(typeof switchTab==='function'){try{switchTab(true)}catch(e){}}
+ var box=document.getElementById('authBox');
+ if(box){clearBox(box);
+  ['authStep1','authStepLogin','authStepSignup'].forEach(function(id){var f=document.getElementById(id);if(f)f.style.display=id==='authStep1'?'block':'none';});
+  var t2=document.getElementById('authTitle177');if(t2)t2.textContent='ورود / ثبت‌نام';
+  var s2=document.getElementById('authSub177');if(s2)s2.style.display='block';
+  ['authLoginContact','authSignupContact'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent='';});
+  var tab=document.getElementById('authTabPhone177');if(tab)tab.click();
+ }
+}
+window.dzResetLogin=reset;
+var prev=window.openLogin;
+if(typeof prev==='function'){window.openLogin=function(){reset();return prev.apply(this,arguments);};}
+document.addEventListener('click',function(e){var el=e.target&&e.target.closest?e.target.closest('#authOpen,#openAuthModalBtn'):null;if(el)reset();},true);
+})();
+</script>
 </body></html>
