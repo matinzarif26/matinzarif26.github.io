@@ -350,4 +350,46 @@ html[data-mode="dark"] #guideFa #gfUse{color:#EDE6D6!important}
 html[data-mode="dark"] #guideFa a{color:#E9C46A!important}
 html[data-mode="dark"] #guideFa :focus-visible{outline-color:#E9C46A!important}
 </style>
+<style id="dz-pattern-slider-shadow-20261231">
+/* همه اسلایدرها دقیقاً مثل اسلایدر متراژ: خط باریک ۴ پیکسلی، بدون مستطیل بلند؛ روز آبی، شب طلایی */
+html body input[type=range]{-webkit-appearance:none!important;appearance:none!important;background:transparent!important;border:0!important;box-shadow:none!important;height:20px;padding:0!important;cursor:pointer;accent-color:#0071e3}
+html body input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:999px;border:0;background:linear-gradient(to left,#0071e3 var(--dz-fill,50%),#D9DEE7 var(--dz-fill,50%))!important;box-shadow:none!important}
+html body input[type=range]::-webkit-slider-thumb{-webkit-appearance:none!important;appearance:none!important;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#0071e3!important;border:0!important;box-shadow:none!important}
+html body input[type=range]::-moz-range-track{height:4px;border-radius:999px;border:0;background:#D9DEE7!important;box-shadow:none!important}
+html body input[type=range]::-moz-range-progress{height:4px;border-radius:999px;background:#0071e3!important}
+html body input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#0071e3!important;border:0!important;box-shadow:none!important}
+html[data-mode="dark"] body input[type=range]{accent-color:#D9A849!important}
+html[data-mode="dark"] body input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to left,#E9C46A var(--dz-fill,50%),#3A3A3C var(--dz-fill,50%))!important}
+html[data-mode="dark"] body input[type=range]::-webkit-slider-thumb{background:#E9C46A!important;border:0!important}
+html[data-mode="dark"] body input[type=range]::-moz-range-track{background:#3A3A3C!important}
+html[data-mode="dark"] body input[type=range]::-moz-range-progress{background:#E9C46A!important}
+html[data-mode="dark"] body input[type=range]::-moz-range-thumb{background:#E9C46A!important;border:0!important}
+/* سایه‌های آبی در شب طلایی شوند؛ روز دست نخورد */
+html[data-mode="dark"] body .ui-depth-pill,html[data-mode="dark"] body .ui-depth-pill:hover,html[data-mode="dark"] body .ui-depth-pill:active{box-shadow:0 6px 16px -4px rgba(233,196,106,.40),0 2px 6px -2px rgba(233,196,106,.28)!important}
+html[data-mode="dark"] body .ui-depth-icon-box,html[data-mode="dark"] body .ui-depth-icon-box:hover{box-shadow:0 8px 18px -5px rgba(233,196,106,.38),0 3px 8px -2px rgba(233,196,106,.26)!important;border-color:rgba(233,196,106,.35)!important}
+html[data-mode="dark"] body .ui-depth-primary-icon,html[data-mode="dark"] body .ui-depth-primary-icon:hover{box-shadow:0 8px 16px -4px rgba(233,196,106,.45),0 3px 6px -2px rgba(233,196,106,.30)!important}
+html[data-mode="dark"] body .ui-depth-badge{box-shadow:0 4px 10px -2px rgba(233,196,106,.35)!important}
+html[data-mode="dark"] body .ui-depth-chip-active{box-shadow:0 6px 14px -3px rgba(233,196,106,.40),0 2px 5px -1px rgba(233,196,106,.28)!important}
+html[data-mode="dark"] body .ui-depth-on-blue,html[data-mode="dark"] body .ui-depth-on-blue:hover{box-shadow:0 8px 18px -4px rgba(233,196,106,.40),0 3px 8px -2px rgba(233,196,106,.28)!important;border-color:rgba(233,196,106,.35)!important}
+/* رفع ایرادات اندامی: باکس مربعی و سایه آبی در شب برود، سایه طلایی ملایم بیاید */
+html[data-mode="dark"] body #toggleFitFixesBtn{border:0!important;outline:none!important;box-shadow:0 6px 16px -6px rgba(233,196,106,.45),0 2px 6px -2px rgba(233,196,106,.30)!important}
+html[data-mode="dark"] body #toggleFitFixesBtn:focus,html[data-mode="dark"] body #toggleFitFixesBtn:focus-visible{outline:2px solid rgba(233,196,106,.65)!important;outline-offset:2px}
+/* دکمه بازگشت به مرحله ۱ و آیکون خط‌کش راهنمای رسم دستی: سایه شب طلایی */
+html[data-mode="dark"] body #stepBackToMeterageFromPattern{box-shadow:0 6px 16px -4px rgba(233,196,106,.45),0 2px 6px -2px rgba(233,196,106,.30)!important}
+html[data-mode="dark"] body #toggleDraftGuideBtn .ui-depth-icon-box,html[data-mode="dark"] body #toggleDraftGuideBtn .ios-well{box-shadow:0 8px 18px -5px rgba(233,196,106,.38),0 3px 8px -2px rgba(233,196,106,.26)!important;border-color:rgba(233,196,106,.35)!important}
+</style>
+<script id="dz-slider-fill-all-20261231">
+(function(){
+function pct(el){var min=parseFloat(el.min),max=parseFloat(el.max),v=parseFloat(el.value);if(isNaN(min))min=0;if(isNaN(max)||max<=min)max=min+100;if(isNaN(v))v=min;v=Math.max(min,Math.min(max,v));return ((v-min)/(max-min)*100);}
+function paint(el){if(el&&el.type==='range')el.style.setProperty('--dz-fill',pct(el).toFixed(2)+'%');}
+function paintAll(){document.querySelectorAll('input[type="range"]').forEach(paint);}
+function soon(){requestAnimationFrame(paintAll);}
+document.addEventListener('input',soon,true);
+document.addEventListener('change',soon,true);
+document.addEventListener('click',soon,true);
+function init(){paintAll();setTimeout(paintAll,80);setTimeout(paintAll,400);setInterval(paintAll,900);
+ new MutationObserver(function(muts){var hit=false;muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&((n.matches&&n.matches('input[type="range"]'))||(n.querySelector&&n.querySelector('input[type="range"]'))))hit=true;});});if(hit)soon();}).observe(document.body,{childList:true,subtree:true});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 </body></html>
