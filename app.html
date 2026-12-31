@@ -1827,7 +1827,8 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
         { k: 'backBodiceLen', label: 'قد بالاتنه پشت', min: 34, max: 50, step: 0.1 },
         { k: 'waist', label: 'دور کمر', min: 56, max: 120, step: 0.1 },
         { k: 'hipDepth', label: 'قد باسن', min: 16, max: 26, step: 0.1 },
-        { k: 'hip', label: 'دور باسن', min: 82, max: 144, step: 0.1 }
+        { k: 'hip', label: 'دور باسن', min: 82, max: 144, step: 0.1 },
+        { k: 'garmentLen', label: 'قد لباس (تبدیل به لباس)', min: 55, max: 150, step: 0.1 }
       ],
       sleeve: [
         { k: 'armholeCircum', label: 'دور حلقه آستین', min: 36, max: 58, step: 0.1 },
@@ -1921,7 +1922,7 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
       // Sleeve
       armCircum: 31, wristCircum: 19, armholeCircum: 44, sleeveLen: 60, elbowLen: 33,
       // Skirt
-      hip: 102, hipDepth: 20, skirtLen: 72,
+      hip: 102, hipDepth: 20, skirtLen: 72, garmentLen: 95,
       // Pants
       crotchDepth: 27, inseamLen: 77, waistToKnee: 57, waistToHem: 104, kneeCircum: 44, hemCircum: 42,
       // Shared
@@ -2007,12 +2008,12 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
         const isShoulderDartOpen = (pat.manip.bodice || 'base') === 'base';
         const frontShoulderDrawnCm = isShoulderDartOpen ? (pat.shoulder + bustDartCm) : pat.shoulder;
         const bShEnd = { x: neckW + pat.shoulder * 0.96, y: 2.0 };
-        const bArmEnd = { x: backW, y: backAboveArmCm };
-        const bArmLen = cubicLengthCm(bShEnd, { x: pat.backKaror / 2, y: backAboveArmCm * 0.52 }, { x: backW - 3.4, y: backAboveArmCm }, bArmEnd);
+        const bArmEnd = { x: backW, y: backAboveArmCm + convDrop };
+        const bArmLen = cubicLengthCm(bShEnd, { x: pat.backKaror / 2, y: backAboveArmCm * 0.52 }, { x: backW - 3.4, y: backAboveArmCm + convDrop }, bArmEnd);
 
         const fShEnd = { x: neckW + frontShoulderDrawnCm * 0.95, y: 3.2 };
-        const fArmEnd = { x: frontW, y: frontAboveArmCm };
-        const fArmLen = cubicLengthCm(fShEnd, { x: pat.frontKaror / 2, y: frontAboveArmCm * 0.54 }, { x: frontW - 3.6, y: frontAboveArmCm }, fArmEnd);
+        const fArmEnd = { x: frontW, y: frontAboveArmCm + convDrop };
+        const fArmLen = cubicLengthCm(fShEnd, { x: pat.frontKaror / 2, y: frontAboveArmCm * 0.54 }, { x: frontW - 3.6, y: frontAboveArmCm + convDrop }, fArmEnd);
 
         const totalArmholeCm = bArmLen + fArmLen;
         const armDiff = totalArmholeCm - pat.armholeCircum;
@@ -2021,6 +2022,10 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
         const backHipW = (pat.hip + ez.hipEase) / 4 - 1 + convHip;
         const frontHipW = (pat.hip + ez.hipEase) / 4 + 1 + (pat.fixFullBelly ? 1.0 : 0) + convHip;
         const hipBottomY = backTotalH + pat.hipDepth;
+        const garmentBottomY = conv ? Math.max(hipBottomY, Math.min(150, pat.garmentLen || hipBottomY)) : hipBottomY;
+        const garmentFlare = conv && garmentBottomY > hipBottomY ? 2.5 : 0;
+        const backBottomW = backHipW + garmentFlare;
+        const frontBottomW = frontHipW + garmentFlare;
 
         // Polylines in cm for DXF/1:1 export (extended to hip line; Back taller above shared armhole)
         const backPoly = [
@@ -2028,7 +2033,8 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
           ...sampleCubic(bShEnd, { x: pat.backKaror / 2, y: backAboveArmCm * 0.52 }, { x: backW - 3.4, y: backAboveArmCm }, bArmEnd, 14),
           { x: backWaistW, y: backTotalH },
           ...sampleCubic({ x: backWaistW, y: backTotalH }, { x: backHipW, y: backTotalH + pat.hipDepth * 0.35 }, { x: backHipW, y: hipBottomY - 3 }, { x: backHipW, y: hipBottomY }, 10),
-          { x: 0, y: hipBottomY },
+          ...(garmentBottomY > hipBottomY ? [{ x: backBottomW, y: garmentBottomY }] : []),
+          { x: 0, y: garmentBottomY },
           ...(cbWaistIndent > 0 ? [{ x: cbWaistIndent, y: backTotalH }, { x: 0, y: backAboveArmCm }] : []),
           { x: 0, y: 2 }
         ];
@@ -2044,7 +2050,8 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
           ),
           { x: ox + frontWaistW, y: backTotalH },
           ...sampleCubic({ x: ox + frontWaistW, y: backTotalH }, { x: ox + frontHipW, y: backTotalH + pat.hipDepth * 0.35 }, { x: ox + frontHipW, y: hipBottomY - 3 }, { x: ox + frontHipW, y: hipBottomY }, 10),
-          { x: ox - convOpen, y: hipBottomY }, { x: ox - convOpen, y: yOff + neckFrontD }
+          ...(garmentBottomY > hipBottomY ? [{ x: ox + frontBottomW, y: garmentBottomY }] : []),
+          { x: ox - convOpen, y: garmentBottomY }, { x: ox - convOpen, y: yOff + neckFrontD }
         ];
 
         return {
@@ -2054,38 +2061,57 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
             { label: 'محیط حلقه رسم‌شده', val: fmtCm(totalArmholeCm), ok: Math.abs(armDiff) <= 3.5, note: `هدف: ${fmtCm(pat.armholeCircum)}` },
             { label: 'پنس سینه (کنفورماسیون)', val: fmtCm(bustDartCm), ok: true, note: `پنس کمر: ${fmtCm(waistDartFront)}` }
           ],
-          metrics: { conv, convBust, convWaist, convHip, convDrop, convOpen, backArmholeDepth, sideSeamCm, frontAboveArmCm, backAboveArmCm, backTotalH, frontTotalH, diffCm, neckW, neckFrontD, backW, frontW, backHipW, frontHipW, bustDartCm, waistDartBack, waistDartFront, backWaistW, frontWaistW, totalArmholeCm, shoulderSlopeAdj, isShoulderDartOpen, frontShoulderDrawnCm, cbWaistIndent }
+          metrics: { conv, convBust, convWaist, convHip, convDrop, convOpen, hipBottomY, garmentBottomY, garmentFlare, backBottomW, frontBottomW, backArmholeDepth, sideSeamCm, frontAboveArmCm, backAboveArmCm, backTotalH, frontTotalH, diffCm, neckW, neckFrontD, backW, frontW, backHipW, frontHipW, bustDartCm, waistDartBack, waistDartFront, backWaistW, frontWaistW, totalArmholeCm, shoulderSlopeAdj, isShoulderDartOpen, frontShoulderDrawnCm, cbWaistIndent }
         };
       }
 
       if (pat.block === 'sleeve') {
-        // Frame method from the user's voice notes (measurements: arm, shoulder, shoulder-to-elbow, shoulder-to-wrist, wrist)
+        // Frame + diamond guide construction from the user's voice notes.
         const frameW = pat.armCircum / 2 + 4;
         const frameH = Math.max(20, pat.sleeveLen - pat.shoulder);
         const cx = frameW / 2;
         const capTop = { x: cx, y: -pat.shoulder };
         const rPt = { x: frameW, y: frameW / 2 };
         const lPt = { x: 0, y: 2 };
-        const drop = 1.75; // underarm drop carried from bodice conversion
+        const drop = (pat.manip.bodice || 'base') === 'garment' ? 1.75 : 0;
+        const diamondBottom = { x: cx, y: drop };
         const off = (a, b, t, d) => { const mx = a.x + (b.x - a.x) * t, my = a.y + (b.y - a.y) * t; const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1; return { x: mx + (-dy / L) * d, y: my + (dx / L) * d }; };
+        const guidePts = [
+          off(capTop, lPt, 1 / 3, -1), off(capTop, rPt, 1 / 3, 1),
+          off(lPt, diamondBottom, 1 / 3, -1), off(rPt, diamondBottom, 1 / 3, 1)
+        ];
+        const capPts = [lPt, guidePts[0], capTop, guidePts[1], rPt];
+        const capCurve = [];
+        for (let i = 0; i < capPts.length - 1; i++) {
+          const p0 = capPts[Math.max(0, i - 1)], p1 = capPts[i], p2 = capPts[i + 1], p3 = capPts[Math.min(capPts.length - 1, i + 2)];
+          for (let j = 0; j < 10; j++) {
+            const t = j / 10, t2 = t * t, t3 = t2 * t;
+            capCurve.push({
+              x: 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * t + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3),
+              y: 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * t + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3)
+            });
+          }
+        }
+        capCurve.push(rPt);
         const elbowY = Math.max(8, (pat.elbowLen || pat.sleeveLen * 0.55) - pat.shoulder);
         const wristL = { x: 2, y: frameH }, wristR = { x: frameW - 2, y: frameH };
-        const poly = [
-          ...sampleCubic(lPt, off(lPt, capTop, 0.33, -1), { x: cx - 4.5, y: capTop.y }, capTop, 12),
-          ...sampleCubic(capTop, { x: cx + 4.5, y: capTop.y }, off(capTop, rPt, 0.8, 1.2), rPt, 12),
-          { x: frameW, y: elbowY }, wristR, wristL, { x: 0, y: elbowY }, lPt
-        ];
-        const capCurveCm = poly.slice(0, 25).reduce((acc, q, i, arr) => i ? acc + Math.hypot(q.x - arr[i-1].x, q.y - arr[i-1].y) : acc, 0);
+        const poly = [...capCurve, { x: frameW, y: elbowY }, wristR, wristL, { x: 0, y: elbowY }, lPt];
+        const capCurveCm = capCurve.reduce((acc, q, i, arr) => i ? acc + Math.hypot(q.x - arr[i-1].x, q.y - arr[i-1].y) : acc, 0);
         const capEase = capCurveCm - pat.armholeCircum;
         return {
           pieces: [{ name: 'SLEEVE', pts: poly }],
-          lines: [{ name: 'SLEEVE_CENTER', pts: [capTop, { x: cx, y: frameH }] }, { name: 'SLEEVE_ELBOW', pts: [{ x: 0, y: elbowY }, { x: frameW, y: elbowY }] }],
+          lines: [
+            { name: 'SLEEVE_CENTER', pts: [capTop, { x: cx, y: frameH }] },
+            { name: 'SLEEVE_ELBOW', pts: [{ x: 0, y: elbowY }, { x: frameW, y: elbowY }] },
+            { name: 'SLEEVE_DIAMOND', pts: [capTop, rPt, diamondBottom, lPt, capTop] },
+            { name: 'SLEEVE_WRIST', pts: [wristL, wristR] }
+          ],
           checks: [
             { label: 'عرض کادر آستین', val: fmtCm(frameW), ok: true, note: `${mLabel}` },
             { label: 'محیط تاج آستین', val: fmtCm(capCurveCm), ok: true, note: `قد آستین: ${fmtCm(pat.sleeveLen)}` },
             { label: 'میزان خوردِ آستین', val: (capEase >= 0 ? '+' : '') + fmtCm(capEase), ok: capEase >= -1 && capEase <= 6, note: `هدف حلقه: ${fmtCm(pat.armholeCircum)}` }
           ],
-          metrics: { capH: pat.shoulder, bicepW: frameW * 2, wristW: frameW - 4, capCurveCm, capEase, frameW, frameH, elbowY }
+          metrics: { capH: pat.shoulder, bicepW: frameW * 2, wristW: frameW - 4, capCurveCm, capEase, frameW, frameH, elbowY, drop, guidePts }
         };
       }
 
@@ -2161,8 +2187,10 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
       P[28] = { x: P[16].x - 1, y: P[16].y };
       P[29] = { x: P[21].x, y: P[2].y - 2 };
       P[36] = { x: P[18].x + pat.hip / 10 - 1, y: P[18].y + 0.5 };
+      P[35] = { x: P[36].x - 0.5, y: P[36].y - 0.5 };
+      P[34] = { x: P[21].x, y: P[5].y };
       const backRaw = [P[33], P[31], P[23], P[22],
-        ...sampleCubic(P[22], { x: P[36].x - 2, y: P[22].y + 4 }, { x: P[36].x, y: P[36].y - 4 }, P[36], 8),
+        ...sampleCubic(P[22], { x: P[35].x - 2, y: P[22].y + 4 }, { x: P[35].x, y: P[35].y - 4 }, P[35], 8), P[36],
         ...sampleCubic(P[36], { x: P[27].x + 3, y: P[36].y + 8 }, { x: P[27].x + 0.5, y: P[27].y - 10 }, P[27], 8),
         P[26], P[25], P[28],
         ...sampleCubic(P[28], { x: P[25].x - 0.5, y: (P[28].y + P[24].y) / 2 }, { x: P[24].x, y: P[24].y + 5 }, P[24], 8),
@@ -2171,6 +2199,11 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
       const sh = q => ({ x: q.x + shiftX, y: q.y });
       const backPantsPoly = backRaw.map(sh);
       const dartMid = { x: (P[31].x + P[32].x) / 2, y: (P[31].y + P[32].y) / 2 };
+      const dartDx = P[32].x - P[31].x, dartDy = P[32].y - P[31].y, dartL = Math.hypot(dartDx, dartDy) || 1;
+      const dartUx = dartDx / dartL, dartUy = dartDy / dartL;
+      const dartLegA = { x: dartMid.x - dartUx, y: dartMid.y - dartUy };
+      const dartLegB = { x: dartMid.x + dartUx, y: dartMid.y + dartUy };
+      const dartApex = { x: dartMid.x - dartUy * 10, y: dartMid.y + dartUx * 10 };
       const calcInseam = Math.max(50, pat.waistToHem - pat.crotchDepth);
       const inseamDiff = Math.abs(calcInseam - pat.inseamLen);
       return {
@@ -2178,7 +2211,7 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
         lines: [
           { name: 'CREASE_FRONT', pts: [P[11], P[10], P[13], P[12]] },
           { name: 'CREASE_BACK', pts: [sh(P[29]), sh(P[21]), sh({ x: P[21].x, y: P[5].y }), sh({ x: P[21].x, y: P[4].y })] },
-          { name: 'BACK_DART', pts: [sh({ x: dartMid.x - 1, y: dartMid.y }), sh({ x: dartMid.x, y: dartMid.y + 11 }), sh({ x: dartMid.x + 1, y: dartMid.y })] }
+          { name: 'BACK_DART', pts: [sh(dartLegA), sh(dartApex), sh(dartLegB)] }
         ],
         checks: [
           { label: 'جداسازی جلو و پشت شلوار', val: 'انجام شد', ok: true, note: `${mLabel}` },
@@ -2264,7 +2297,7 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
 
       if (pat.block === 'bodice') {
         document.getElementById('patternBoardTitle').textContent = `الگوی بدنه تا خط باسن (${mLabel} | پشت بلندتر از کف حلقه به بالا)`;
-        const totalCmH = m.backTotalH + pat.hipDepth;
+        const totalCmH = m.garmentBottomY || (m.backTotalH + pat.hipDepth);
         const S = Math.min(6.3, 434 / Math.max(52, totalCmH));
 
         const bw = m.backW * S;
@@ -2273,9 +2306,13 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
         const fWaistW = m.frontWaistW * S;
         const bHipW = m.backHipW * S;
         const fHipW = m.frontHipW * S;
+        const bBottomW = (m.backBottomW || m.backHipW) * S;
+        const fBottomW = (m.frontBottomW || m.frontHipW) * S;
+        const convOpenPx = (m.convOpen || 0) * S;
 
         // Shared Hipline, Shared Waistline, Shared Armhole Line => Identical Side Seams!
-        const hipY = 468;
+        const bottomY = 468;
+        const hipY = bottomY - (totalCmH - (m.backTotalH + pat.hipDepth)) * S;
         const waistY = hipY - pat.hipDepth * S;
         const armY = waistY - m.sideSeamCm * S;
         const topFrontY = Math.max(42, armY - m.frontAboveArmCm * S);
@@ -2305,11 +2342,11 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
         const cbIndentPx = (m.cbWaistIndent || 0) * S;
         // Complete Back & Front Bodice Paths Extended Smoothly to Hipline (with 2cm Center-Back waist dart in Grlavin / Sway-Back)
         const pBack = cbIndentPx > 0
-          ? `M ${bx} ${topBackY + 10} Q ${bx + neckW * 0.65} ${topBackY + 10} ${bx + neckW} ${topBackY} L ${backShEndX} ${topBackY + shSlopeBack} C ${bx + backKarorW} ${backKarorY}, ${bx + bw - 3.4 * S} ${armY}, ${bx + bw} ${armY} L ${bx + bWaistW} ${waistY} Q ${bx + bHipW} ${waistY + (hipY - waistY) * 0.35} ${bx + bHipW} ${hipY} L ${bx} ${hipY} Q ${bx + cbIndentPx} ${waistY + (hipY - waistY) * 0.35} ${bx + cbIndentPx} ${waistY} L ${bx} ${armY} Z`
-          : `M ${bx} ${topBackY + 10} Q ${bx + neckW * 0.65} ${topBackY + 10} ${bx + neckW} ${topBackY} L ${backShEndX} ${topBackY + shSlopeBack} C ${bx + backKarorW} ${backKarorY}, ${bx + bw - 3.4 * S} ${armY}, ${bx + bw} ${armY} L ${bx + bWaistW} ${waistY} Q ${bx + bHipW} ${waistY + (hipY - waistY) * 0.35} ${bx + bHipW} ${hipY} L ${bx} ${hipY} Z`;
+          ? `M ${bx} ${topBackY + 10} Q ${bx + neckW * 0.65} ${topBackY + 10} ${bx + neckW} ${topBackY} L ${backShEndX} ${topBackY + shSlopeBack} C ${bx + backKarorW} ${backKarorY}, ${bx + bw - 3.4 * S} ${armY}, ${bx + bw} ${armY} L ${bx + bWaistW} ${waistY} Q ${bx + bHipW} ${waistY + (hipY - waistY) * 0.35} ${bx + bHipW} ${hipY} L ${bx + bBottomW} ${bottomY} L ${bx} ${bottomY} Q ${bx + cbIndentPx} ${waistY + (hipY - waistY) * 0.35} ${bx + cbIndentPx} ${waistY} L ${bx} ${armY} Z`
+          : `M ${bx} ${topBackY + 10} Q ${bx + neckW * 0.65} ${topBackY + 10} ${bx + neckW} ${topBackY} L ${backShEndX} ${topBackY + shSlopeBack} C ${bx + backKarorW} ${backKarorY}, ${bx + bw - 3.4 * S} ${armY}, ${bx + bw} ${armY} L ${bx + bWaistW} ${waistY} Q ${bx + bHipW} ${waistY + (hipY - waistY) * 0.35} ${bx + bHipW} ${hipY} L ${bx + bBottomW} ${bottomY} L ${bx} ${bottomY} Z`;
         const pFront = m.isShoulderDartOpen
-          ? `M ${fx} ${topFrontY + neckFrontD} Q ${fx + neckW * 0.72} ${topFrontY + neckFrontD} ${fx + neckW} ${topFrontY} L ${shDartStartX} ${shDartY1} L ${bpX} ${bpY} L ${shDartStartX + dartWpx} ${shDartY2} L ${frontShEndX} ${topFrontY + shSlopeFront} C ${fx + frontKarorW + dartWpx * 0.35} ${frontKarorY}, ${fx + fw - 3.6 * S} ${armY}, ${fx + fw} ${armY} L ${fx + fWaistW} ${waistY} Q ${fx + fHipW} ${waistY + (hipY - waistY) * 0.35} ${fx + fHipW} ${hipY} L ${fx} ${hipY} Z`
-          : `M ${fx} ${topFrontY + neckFrontD} Q ${fx + neckW * 0.72} ${topFrontY + neckFrontD} ${fx + neckW} ${topFrontY} L ${frontShEndX} ${topFrontY + shSlopeFront} C ${fx + frontKarorW} ${frontKarorY}, ${fx + fw - 3.6 * S} ${armY}, ${fx + fw} ${armY} L ${fx + fWaistW} ${waistY} Q ${fx + fHipW} ${waistY + (hipY - waistY) * 0.35} ${fx + fHipW} ${hipY} L ${fx} ${hipY} Z`;
+          ? `M ${fx - convOpenPx} ${topFrontY + neckFrontD} Q ${fx + neckW * 0.72} ${topFrontY + neckFrontD} ${fx + neckW} ${topFrontY} L ${shDartStartX} ${shDartY1} L ${bpX} ${bpY} L ${shDartStartX + dartWpx} ${shDartY2} L ${frontShEndX} ${topFrontY + shSlopeFront} C ${fx + frontKarorW + dartWpx * 0.35} ${frontKarorY}, ${fx + fw - 3.6 * S} ${armY}, ${fx + fw} ${armY} L ${fx + fWaistW} ${waistY} Q ${fx + fHipW} ${waistY + (hipY - waistY) * 0.35} ${fx + fHipW} ${hipY} L ${fx + fBottomW} ${bottomY} L ${fx - convOpenPx} ${bottomY} L ${fx - convOpenPx} ${topFrontY + neckFrontD} Z`
+          : `M ${fx - convOpenPx} ${topFrontY + neckFrontD} Q ${fx + neckW * 0.72} ${topFrontY + neckFrontD} ${fx + neckW} ${topFrontY} L ${frontShEndX} ${topFrontY + shSlopeFront} C ${fx + frontKarorW} ${frontKarorY}, ${fx + fw - 3.6 * S} ${armY}, ${fx + fw} ${armY} L ${fx + fWaistW} ${waistY} Q ${fx + fHipW} ${waistY + (hipY - waistY) * 0.35} ${fx + fHipW} ${hipY} L ${fx + fBottomW} ${bottomY} L ${fx - convOpenPx} ${bottomY} L ${fx - convOpenPx} ${topFrontY + neckFrontD} Z`;
 
         body = `
           ${pat.showSeam && pat.seam > 0 ? `<path d="${pBack}" fill="none" stroke="${tc.cutRed}" stroke-width="${pat.seam * 2.8}" stroke-dasharray="7 4" opacity="0.72"/><path d="${pFront}" fill="none" stroke="${tc.cutRed}" stroke-width="${pat.seam * 2.8}" stroke-dasharray="7 4" opacity="0.72"/>` : ''}
@@ -2343,8 +2380,8 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
           <text x="${fx + fHipW / 2}" y="${hipY - 6}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="9" font-weight="800">باسن ${toFaDigits(m.frontHipW.toFixed(1))} سانت</text>
           <text x="${bx + neckW / 2}" y="${topBackY - 6}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="8.8" font-weight="800">پشت بلندتر (+${toFaDigits(m.diffCm.toFixed(1))} سانت)</text>
           <text x="${fx + neckW + 26}" y="${topFrontY - 6}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="8.8" font-weight="800">${m.isShoulderDartOpen ? `سرشانه جلو با پنس باز: ${toFaDigits(m.frontShoulderDrawnCm.toFixed(1))} سانت` : `سرشانه جلو (پنس بسته): ${toFaDigits(pat.shoulder)} سانت`}</text>
-          <text x="${bx + bHipW / 2}" y="${hipY + 19}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="11.5" font-weight="800">الگوی پشت تا باسن (${mLabel})</text>
-          <text x="${fx + fHipW / 2}" y="${hipY + 19}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="11.5" font-weight="800">الگوی جلو تا باسن (${mLabel})</text>`;
+          <text x="${bx + bBottomW / 2}" y="${bottomY + 19}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="11.5" font-weight="800">${m.conv ? 'الگوی پشت لباس' : 'الگوی پشت تا باسن'} (${mLabel})</text>
+          <text x="${fx + fBottomW / 2}" y="${bottomY + 19}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="11.5" font-weight="800">${m.conv ? 'الگوی جلو لباس' : 'الگوی جلو تا باسن'} (${mLabel})</text>`;
 
         // Double-ended diamond waist darts (extending down toward hip!) + fold marks + notches + bust dart / manipulation
         const bDartX = bx + bWaistW * 0.46;
@@ -2380,19 +2417,19 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
         }
       } else if (pat.block === 'sleeve') {
         document.getElementById('patternBoardTitle').textContent = `الگوی پایه آستین (${mLabel} | قالب تن)`;
-        const S = 6.4;
-        const hw = Math.min(225, (m.bicepW * S) / 2);
-        const wristHw = Math.min(hw - 14, (m.wristW * S) / 2);
-        const capHpx = Math.max(58, Math.min(148, m.capH * S));
-        const cy = 44 + capHpx;
-        const by = Math.min(454, 44 + pat.sleeveLen * S);
-        const pSl = `M ${320 - hw} ${cy} C ${320 - hw * 0.52} ${cy}, ${320 - hw * 0.42} 44, 320 44 C ${320 + hw * 0.42} 44, ${320 + hw * 0.52} ${cy}, ${320 + hw} ${cy} L ${320 + wristHw} ${by} L ${320 - wristHw} ${by} Z`;
+        const allPts = cad.pieces[0].pts;
+        const minX = Math.min(...allPts.map(q => q.x)), maxX = Math.max(...allPts.map(q => q.x));
+        const minY = Math.min(...allPts.map(q => q.y)), maxY = Math.max(...allPts.map(q => q.y));
+        const S = Math.min(430 / Math.max(1, maxX - minX), 386 / Math.max(1, maxY - minY));
+        const X = q => 320 + (q.x - (minX + maxX) / 2) * S, Y = q => 44 + (q.y - minY) * S;
+        const pathOf = pts => pts.map((q, i) => `${i === 0 ? 'M' : 'L'} ${X(q).toFixed(1)} ${Y(q).toFixed(1)}`).join(' ') + ' Z';
+        const lineOf = pts => pts.map((q, i) => `${i === 0 ? 'M' : 'L'} ${X(q).toFixed(1)} ${Y(q).toFixed(1)}`).join(' ');
+        const by = Y({ y: maxY });
+        const pSl = pathOf(allPts);
         body = `
           ${pat.showSeam && pat.seam > 0 ? `<path d="${pSl}" fill="none" stroke="${tc.cutRed}" stroke-width="${pat.seam * 3}" stroke-dasharray="7 4" opacity="0.72"/>` : ''}
           <path d="${pSl}" fill="${tc.primarySoft}" stroke="${tc.primary}" stroke-width="2.5"/>
-          <line x1="${320 - hw}" y1="${cy}" x2="${320 + hw}" y2="${cy}" stroke="${tc.appleGreen}" stroke-width="1.6" stroke-dasharray="4 3"/>
-          <line x1="320" y1="54" x2="320" y2="${by}" stroke="${tc.grid}" stroke-width="1.4" stroke-dasharray="5 3"/>
-          <text x="320" y="${cy - 6}" text-anchor="middle" fill="${tc.appleGreen}" font-family="Vazirmatn" font-size="10.5" font-weight="800">بازو ${toFaDigits(m.bicepW.toFixed(1))} | تاج ${toFaDigits(m.capH.toFixed(1))} سانت</text>
+          ${(cad.lines || []).map(ln => `<path d="${lineOf(ln.pts)}" fill="none" stroke="${ln.name === 'SLEEVE_DIAMOND' ? tc.cutRed : tc.appleGreen}" stroke-width="1.5" stroke-dasharray="5 3"/>`).join('')}
           <text x="320" y="${by - 8}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="10.5" font-weight="800">عرض مچ ${toFaDigits(m.wristW.toFixed(1))} سانت</text>
           <text x="320" y="${by + 24}" text-anchor="middle" fill="${tc.text}" font-family="Vazirmatn" font-size="12" font-weight="800">آستین یک‌تکه (${mLabel} • قد ${toFaDigits(pat.sleeveLen)} سانت)</text>`;
         marks = `
@@ -2588,7 +2625,8 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
             { step: '۷', label: 'قد سینه (از کنار گردن تا نوک سینه)', val: fmtCm(pat.bustDepth) },
             { step: '۸', label: 'طول خط پهلو (مساوی جلو و پشت)', val: fmtCm(sideSeamCm) },
             { step: '۹', label: 'قد کامل کمر (پشت / جلو)', val: `${fmtCm(pat.backBodiceLen)} / ${fmtCm(pat.frontBodiceLen)}` },
-            { step: '۱۰', label: 'خط باسن (پایین‌تر از خط کمر)', val: fmtCm(pat.hipDepth) }
+            { step: '۱۰', label: 'خط باسن (پایین‌تر از خط کمر)', val: fmtCm(pat.hipDepth) },
+            ...(cadM.conv ? [{ step: '۱۱', label: 'قد لباس (تبدیل به لباس)', val: fmtCm(cadM.garmentBottomY) }] : [])
           ],
           horizontal: [
             { step: '۱', label: 'عرض یقه (پشت و جلو)', val: fmtCm(neckW) },
@@ -2606,11 +2644,12 @@ html[data-mode="dark"] .pattern-grid-bg{background-image:linear-gradient(to righ
         };
       }
       if (pat.block === 'sleeve') {
-        const capH = pat.armholeCircum / 3.1;
-        const elbowY = pat.sleeveLen / 2 + 3;
-        const bicepW = pat.armCircum + 4;
-        const wristW = pat.wristCircum + 3;
-        const elbowW = (bicepW + wristW) / 2;
+        const cadM = computeCadModel().metrics;
+        const capH = cadM.capH;
+        const elbowY = pat.elbowLen;
+        const bicepW = cadM.bicepW;
+        const wristW = cadM.wristW;
+        const elbowW = cadM.frameW;
         return {
           title: 'راهنمای رسم دستی آستین یک‌تکه (قالب تن)',
           vertical: [
