@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-mode="light">
-<head>
+<head><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/vendor/fonts/webfonts/PelakFA-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/vendor/fonts/webfonts/PelakFA-Bold.woff2">
 <script id="dz-device-theme-20270101">(function(){var K='dozyar_theme_v1';function manual(){try{var m=localStorage.getItem(K);return(m==='dark'||m==='light')?m:null}catch(e){return null}}var mq=null;try{mq=window.matchMedia('(prefers-color-scheme: dark)')}catch(e){}function device(){return(mq&&mq.matches)?'dark':'light'}function apply(m){document.documentElement.setAttribute('data-mode',m)}apply(manual()||device());if(mq){var on=function(){if(!manual())apply(device())};if(mq.addEventListener)mq.addEventListener('change',on);else if(mq.addListener)mq.addListener(on)}window.addEventListener('storage',function(e){if(e.key===K)apply(manual()||device())})})();</script><meta name="color-scheme" content="light dark"><style id="dz-color-scheme-20270101">:root{color-scheme:light}html[data-mode="dark"]{color-scheme:dark}</style>
   <meta charset="UTF-8" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/vendor/fonts/webfonts/Vazirmatn-Regular.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/vendor/fonts/webfonts/Vazirmatn-ExtraBold.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/vendor/fonts/webfonts/Vazirmatn-Black.woff2">
+  
+  
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="app-version" content="v204" />
   <title>دوزیار | ساده، سریع و دقیق</title>
@@ -259,7 +259,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
     <section aria-label="نوار مراحل پروژه" class="mb-6 space-y-3">
       <div id="workflowStepper" class="ios-card p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-2">
         <button type="button" data-step-nav="meterage" class="step-nav-btn flex-1 min-w-[140px] flex items-center gap-2.5 px-3 py-2 rounded-xl transition text-right bg-primary-soft text-primary-dark">
-          <span id="stepBadgeMeterage" class="w-6 h-6 rounded-full primary-btn text-xs font-black flex items-center justify-center shrink-0">۱</span>
+          <span id="stepBadgeMeterage" class="w-6 h-6 rounded-full primary-btn text-xs font-extrabold flex items-center justify-center shrink-0">۱</span>
           <div class="min-w-0">
             <div class="text-xs font-extrabold truncate">متراژ پارچه</div>
             <div id="stepSubMeterage" class="text-[10px] opacity-80 truncate">عکس، سایز و تخمین هوشمند</div>
@@ -267,7 +267,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
         </button>
         <i data-lucide="chevron-left" class="w-4 h-4 text-muted hidden sm:block shrink-0"></i>
         <button type="button" data-step-nav="tryon" class="step-nav-btn flex-1 min-w-[140px] flex items-center gap-2.5 px-3 py-2 rounded-xl transition text-right ios-well text-ink2 hover:opacity-85">
-          <span id="stepBadgeTryon" class="w-6 h-6 rounded-full bg-[var(--surface)] border border-ios text-xs font-black flex items-center justify-center shrink-0">۲</span>
+          <span id="stepBadgeTryon" class="w-6 h-6 rounded-full bg-[var(--surface)] border border-ios text-xs font-extrabold flex items-center justify-center shrink-0">۲</span>
           <div class="min-w-0">
             <div class="text-xs font-extrabold truncate">پرو مجازی</div>
             <div id="stepSubTryon" class="text-[10px] text-muted truncate">با عکس و سایز مشترک</div>
@@ -275,7 +275,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
         </button>
         <i data-lucide="chevron-left" class="w-4 h-4 text-muted hidden sm:block shrink-0"></i>
         <button type="button" data-step-nav="pattern" class="step-nav-btn flex-1 min-w-[140px] flex items-center gap-2.5 px-3 py-2 rounded-xl transition text-right ios-well text-ink2 hover:opacity-85">
-          <span id="stepBadgePattern" class="w-6 h-6 rounded-full bg-[var(--surface)] border border-ios text-xs font-black flex items-center justify-center shrink-0">۳</span>
+          <span id="stepBadgePattern" class="w-6 h-6 rounded-full bg-[var(--surface)] border border-ios text-xs font-extrabold flex items-center justify-center shrink-0">۳</span>
           <div class="min-w-0">
             <div class="text-xs font-extrabold truncate">الگوساز</div>
             <div id="stepSubPattern" class="text-[10px] text-muted truncate">رسم ۱:۱ با داده‌های پروژه</div>
@@ -309,7 +309,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
     <div id="panelMeterage">
       <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 class="text-xl sm:text-2xl font-black text-ink">مرحله ۱: تخمین متراژ پارچه</h1>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-ink">مرحله ۱: تخمین متراژ پارچه</h1>
           <p class="text-xs sm:text-sm text-muted mt-1">اطلاعات لباس، سایز و پارچه را یک‌بار اینجا وارد کن؛ همین داده‌ها خودکار به «پرو مجازی» و «الگوساز» منتقل می‌شوند.</p>
         </div>
       </div>
@@ -322,7 +322,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
           <section class="ios-card p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-sm font-extrabold text-ink flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-primary-soft text-primary-dark text-xs font-black flex items-center justify-center">۱</span>
+                <span class="w-6 h-6 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold flex items-center justify-center">۱</span>
                 عکس لباس (برای تحلیل هوشمند و پرو مجازی)
               </h2>
               <span class="text-[11px] text-muted">JPEG / PNG / WebP • فشرده‌سازی خودکار تا ۱۲۸۰px</span>
@@ -362,7 +362,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
           <section class="ios-card p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-sm font-extrabold text-ink flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-primary-soft text-primary-dark text-xs font-black flex items-center justify-center">۲</span>
+                <span class="w-6 h-6 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold flex items-center justify-center">۲</span>
                 سایز و اندازه‌های بدن (مشترک با الگوساز و پرو مجازی)
               </h2>
               <button id="openMeasureGuideBtn1" type="button" class="text-xs font-bold text-primary hover:underline flex items-center gap-1">
@@ -419,7 +419,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
           <!-- Step 3: Single Shared Fabric Width, Pattern, Repeat & Shrinkage -->
           <section class="ios-card p-5 space-y-4">
             <h2 class="text-sm font-extrabold text-ink flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-primary-soft text-primary-dark text-xs font-black flex items-center justify-center">۳</span>
+              <span class="w-6 h-6 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold flex items-center justify-center">۳</span>
               عرض، نوع و طرح پارچه
             </h2>
 
@@ -451,7 +451,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
               </div>
             </div>
 
-            <button id="aiEstimateBtn" type="button" class="w-full py-3.5 px-5 rounded-2xl primary-btn text-sm font-black flex items-center justify-center gap-2 transition disabled:opacity-60 disabled:cursor-not-allowed">
+            <button id="aiEstimateBtn" type="button" class="w-full py-3.5 px-5 rounded-2xl primary-btn text-sm font-extrabold flex items-center justify-center gap-2 transition disabled:opacity-60 disabled:cursor-not-allowed">
               <i id="aiEstimateIcon" data-lucide="sparkles" class="w-4 h-4"></i>
               <span id="aiEstimateBtnText">تخمین متراژ پارچه</span>
             </button>
@@ -491,7 +491,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
             <div id="aiResSuccess" class="hidden space-y-4">
               <div>
                 <div class="text-xs text-white/80 font-bold mb-1">بازهٔ تخمینی متراژ پیشنهادی خرید (هوش مصنوعی):</div>
-                <div id="aiResRange" class="text-3xl sm:text-4xl font-black text-white tracking-tight">—</div>
+                <div id="aiResRange" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">—</div>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div class="rounded-2xl bg-white/12 p-3">
@@ -535,7 +535,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
                 <i data-lucide="book-open" class="w-3.5 h-3.5 text-primary"></i>
                 برآورد مرجع سریع (بدون عکس)
               </span>
-              <span id="quickRefRangeBadge" class="text-xs font-black text-primary">۲٫۲۵ تا ۲٫۷۵ متر</span>
+              <span id="quickRefRangeBadge" class="text-xs font-extrabold text-primary">۲٫۲۵ تا ۲٫۷۵ متر</span>
             </div>
             <div id="quickRefGarmentChips" class="flex flex-wrap gap-1.5"></div>
             <p id="quickRefSummary" class="text-[11px] text-muted leading-relaxed"></p>
@@ -561,7 +561,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
     <div id="panelTryon" class="hidden space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 class="text-xl sm:text-2xl font-black text-ink">مرحله ۲: پرو مجازی لباس</h1>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-ink">مرحله ۲: پرو مجازی لباس</h1>
           <p class="text-xs sm:text-sm text-muted mt-1">اگه تو مرحلهٔ قبل عکس لباس و سایز انتخاب کرده باشی، خودکار اینجا میان؛ وگرنه همین‌جا انتخابشون کن.</p>
         </div>
         <button id="tryonDemoBtn" type="button" class="px-3.5 py-2 rounded-xl bg-primary-soft text-primary-dark text-xs font-bold flex items-center gap-1.5">
@@ -631,7 +631,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
             </button>
           </div>
 <div id="tryonV2" class="ios-card p-5 space-y-4">
- <h2 class="text-base font-black">پرو مجازی با هوش مصنوعی</h2>
+ <h2 class="text-base font-extrabold">پرو مجازی با هوش مصنوعی</h2>
  <p class="text-xs text-muted">حالت اول: عکس خودت + عکس لباس. حالت دوم: بدون عکس خودت، با اندازه و ایراد اندامی مانکن ساخته می‌شود و لباس تنش می‌رود.</p>
  <div class="grid grid-cols-2 gap-3 text-xs font-bold">
   <label>قد (سانت)<input id="tvHeight" type="number" value="165" class="w-full p-2 border rounded-xl mt-1" inputmode="decimal"></label>
@@ -741,7 +741,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
     <div id="panelPattern" class="hidden space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 class="text-xl sm:text-2xl font-black text-ink">مرحله ۳: الگوساز هوشمند (مخصوص خیاط‌ها)</h1>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-ink">مرحله ۳: الگوساز هوشمند (مخصوص خیاط‌ها)</h1>
           <p class="text-xs sm:text-sm text-muted mt-1">سایز، اندازه‌های بدن و نتیجه تخمین متراژ از مراحل قبل اینجا منتقل شده و هر تغییری دوطرفه همگام می‌شود.</p>
         </div>
         <button id="openMeasureGuideBtn3" type="button" class="px-3.5 py-2 rounded-xl bg-primary-soft text-primary-dark text-xs font-bold flex items-center gap-1.5">
@@ -760,7 +760,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
           <div class="min-w-0 space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span id="patBannerGarment" class="text-sm font-extrabold text-ink">مانتو (مرجع سریع)</span>
-              <span id="patBannerMeterage" class="px-2.5 py-0.5 rounded-full bg-primary-soft text-primary-dark text-xs font-black">۲٫۲۵ تا ۲٫۷۵ متر</span>
+              <span id="patBannerMeterage" class="px-2.5 py-0.5 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold">۲٫۲۵ تا ۲٫۷۵ متر</span>
               <span id="patBannerWidth" class="px-2 py-0.5 rounded-full ios-well text-[11px] font-bold text-muted">عرض ۱۵۰ سانت</span>
             </div>
             <div id="patBannerFeatures" class="flex flex-wrap gap-1.5 text-[11px]"></div>
@@ -1067,7 +1067,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
       <div id="authUserView" class="hidden space-y-4">
         <div class="ios-well p-3.5 flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div id="accountAvatar" class="w-10 h-10 rounded-full primary-btn flex items-center justify-center font-black text-sm shrink-0">م</div>
+            <div id="accountAvatar" class="w-10 h-10 rounded-full primary-btn flex items-center justify-center font-extrabold text-sm shrink-0">م</div>
             <div class="min-w-0">
               <div id="accountDisplayName" class="text-sm font-extrabold text-ink truncate">کاربر</div>
               <div id="accountDisplayContact" class="text-[11px] text-muted truncate" dir="ltr"></div>
@@ -2233,9 +2233,9 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
         <div class="ios-well p-2.5 border ${c.ok ? 'border-emerald-500/30' : 'border-amber-500/40'}">
           <div class="flex items-center justify-between gap-1 text-[10px] font-bold text-muted">
             <span class="truncate">${c.label}</span>
-            <span class="${c.ok ? 'text-emerald-600' : 'text-amber-600'} font-black">${c.ok ? '✓' : '!'}</span>
+            <span class="${c.ok ? 'text-emerald-600' : 'text-amber-600'} font-extrabold">${c.ok ? '✓' : '!'}</span>
           </div>
-          <div class="text-xs font-black text-ink mt-0.5">${c.val}</div>
+          <div class="text-xs font-extrabold text-ink mt-0.5">${c.val}</div>
           <div class="text-[10px] text-muted mt-0.5">${c.note}</div>
         </div>
       `).join('');
@@ -2755,11 +2755,11 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
         const shownVal = applyManualDelta(r.val, d);
         return `
         <div class="flex items-center justify-between gap-1.5 py-1.5 px-2 rounded-xl bg-[var(--surface)] border border-ios">
-          <span class="text-ink2 font-semibold text-[11px] leading-snug"><span class="${accentClass} font-extrabold ml-1">${r.step}.</span>${r.label}</span>
+          <span class="text-ink2 font-bold text-[11px] leading-snug"><span class="${accentClass} font-extrabold ml-1">${r.step}.</span>${r.label}</span>
           <div class="flex items-center gap-1 shrink-0">
-            <button type="button" data-dadj="${key}" data-ddelta="-0.5" class="w-5 h-5 rounded-md ios-well text-ink font-black text-xs flex items-center justify-center hover:opacity-75" aria-label="کم کردن">−</button>
+            <button type="button" data-dadj="${key}" data-ddelta="-0.5" class="w-5 h-5 rounded-md ios-well text-ink font-extrabold text-xs flex items-center justify-center hover:opacity-75" aria-label="کم کردن">−</button>
             <span class="${accentClass} font-extrabold text-[11px] min-w-[64px] text-center">${shownVal}</span>
-            <button type="button" data-dadj="${key}" data-ddelta="0.5" class="w-5 h-5 rounded-md ios-well text-ink font-black text-xs flex items-center justify-center hover:opacity-75" aria-label="زیاد کردن">+</button>
+            <button type="button" data-dadj="${key}" data-ddelta="0.5" class="w-5 h-5 rounded-md ios-well text-ink font-extrabold text-xs flex items-center justify-center hover:opacity-75" aria-label="زیاد کردن">+</button>
           </div>
         </div>`;
       };
@@ -3723,14 +3723,14 @@ const wn2=document.getElementById('aiWidthNum');if(wn2&&wr){wn2.addEventListener
 <!-- v177: ورود و عضویت — پاپ‌آپ تک‌فیلدی روی همین صفحه -->
 <div id="authBox" dir="rtl" style="position:fixed;inset:0;background:#fff;display:none;align-items:center;justify-content:center;z-index:9999;padding:16px;overflow-y:auto">
  <div role="dialog" aria-modal="true" aria-labelledby="authTitle177" style="position:relative;background:linear-gradient(180deg,#F4F8FF,#E8F1FF);border:2px solid transparent;background-clip:padding-box,border-box;background-image:linear-gradient(180deg,#F4F8FF,#E8F1FF),linear-gradient(135deg,#0A66E6,transparent 40%,transparent 60%,#0A66E6);border-radius:28px;padding:32px;width:min(430px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;font-family:Vazirmatn,sans-serif;box-sizing:border-box;color:#12233d">
-  <style>#authBox input{box-sizing:border-box;font-family:inherit;width:100%;padding:12px;border:1px solid #ddd;border-radius:14px;margin:6px 0;background:#fff;color:#12233d}#authBox .a177btn{width:100%;padding:13px;border:0;border-radius:14px;background:#0071e3;color:#fff;font-weight:900;font-family:inherit;cursor:pointer;margin-top:8px}#authBox .a177link{width:100%;padding:10px;border:0;background:none;color:#666;font-family:inherit;cursor:pointer}</style>
+  <style>#authBox input{box-sizing:border-box;font-family:inherit;width:100%;padding:12px;border:1px solid #ddd;border-radius:14px;margin:6px 0;background:#fff;color:#12233d}#authBox .a177btn{width:100%;padding:13px;border:0;border-radius:14px;background:#0071e3;color:#fff;font-weight:800;font-family:inherit;cursor:pointer;margin-top:8px}#authBox .a177link{width:100%;padding:10px;border:0;background:none;color:#666;font-family:inherit;cursor:pointer}</style>
   <button type="button" id="authClose177" aria-label="بستن" title="بستن" style="position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;border:1px solid #cfe6ff;background:#fff;color:#12233d;font-size:18px;line-height:1;cursor:pointer">×</button>
-  <div style="direction:ltr;letter-spacing:.65em;font-weight:800;color:inherit;text-align:center;margin:18px 0 10px;line-height:1.6;position:relative;z-index:2">DOZYAR</div><h3 id="authTitle177" style="margin:0 0 6px;font-weight:900">ورود / ثبت‌نام</h3>
+  <div style="direction:ltr;letter-spacing:.65em;font-weight:800;color:inherit;text-align:center;margin:18px 0 10px;line-height:1.6;position:relative;z-index:2">DOZYAR</div><h3 id="authTitle177" style="margin:0 0 6px;font-weight:800">ورود / ثبت‌نام</h3>
   <p id="authSub177" style="color:#666;font-size:13px;margin:0 0 8px">برای ادامه وارد حساب خود شوید</p>
 
   <form id="authStep1" novalidate>
     <div style="display:flex;gap:6px;margin:10px 0"><button type="button" id="authTabPhone177" style="flex:1;padding:11px;border:0;border-radius:999px;background:#0071e3;color:#fff;font-family:inherit;font-weight:800;cursor:pointer">با شماره موبایل</button><button type="button" id="authTabEmail177" style="flex:1;padding:11px;border:1px solid #cfe6ff;border-radius:999px;background:#fff;color:#12233d;font-family:inherit;font-weight:800;cursor:pointer">با آدرس ایمیل</button></div>
-    <span id="dzPhonePrefix177" dir="ltr" style="display:inline-flex;align-items:center;gap:7px;font-weight:900;color:#0A66E6;margin:2px 0 6px"><svg width="26" height="18" viewBox="0 0 26 18" aria-label="ایران" role="img" style="border-radius:3px;overflow:hidden"><rect width="26" height="6" fill="#239f40"/><rect y="6" width="26" height="6" fill="#fff"/><rect y="12" width="26" height="6" fill="#da0000"/></svg>+98</span><input id="authContact177" type="tel" inputmode="tel" autocomplete="username" placeholder="شماره تماس (نام کاربری)" aria-label="شماره تماس">
+    <span id="dzPhonePrefix177" dir="ltr" style="display:inline-flex;align-items:center;gap:7px;font-weight:800;color:#0A66E6;margin:2px 0 6px"><svg width="26" height="18" viewBox="0 0 26 18" aria-label="ایران" role="img" style="border-radius:3px;overflow:hidden"><rect width="26" height="6" fill="#239f40"/><rect y="6" width="26" height="6" fill="#fff"/><rect y="12" width="26" height="6" fill="#da0000"/></svg>+98</span><input id="authContact177" type="tel" inputmode="tel" autocomplete="username" placeholder="شماره تماس (نام کاربری)" aria-label="شماره تماس">
     <p id="authMsg" role="alert" style="font-size:13px;color:#d70015;min-height:20px;margin:4px 0"></p>
     <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" checked style="width:auto!important">مرا به خاطر بسپار</label><button class="a177btn" type="submit">← ادامه دهید</button>
   </form>
@@ -4081,7 +4081,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
   #panel178 .p178tab{padding:9px 14px;border:1px solid #cfe6ff;border-radius:999px;background:#fff;font-family:inherit;font-weight:800;cursor:pointer;color:#12233d}
   #panel178 .p178tab.on{background:#0071e3;color:#fff;border-color:#0071e3}
   #panel178 .p178card{border:1px solid #e5eef8;border-radius:16px;padding:14px;margin:10px 0;background:#fbfdff}
-  #panel178 .p178btn{padding:9px 14px;border:0;border-radius:12px;background:#0071e3;color:#fff;font-weight:900;font-family:inherit;cursor:pointer}
+  #panel178 .p178btn{padding:9px 14px;border:0;border-radius:12px;background:#0071e3;color:#fff;font-weight:800;font-family:inherit;cursor:pointer}
   #panel178 .p178btn2{padding:7px 11px;border:1px solid #cfe6ff;border-radius:10px;background:#fff;font-family:inherit;font-weight:800;cursor:pointer;color:#12233d}
   #panel178 table{width:100%;border-collapse:collapse;font-size:13px}
   #panel178 th,#panel178 td{padding:8px 6px;border-bottom:1px solid #eef3f9;text-align:right;vertical-align:top}
@@ -4090,7 +4090,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
   .p178navbtn{height:36px;padding:0 12px;border-radius:999px;border:0;background:#eaf3ff;color:#0b4f9e;font-size:12px;font-weight:800;font-family:Vazirmatn,sans-serif;cursor:pointer}
   </style>
   <button type="button" id="panel178Close" aria-label="بستن" title="بستن" style="position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;border:1px solid #cfe6ff;background:#fff;color:#12233d;font-size:18px;cursor:pointer">×</button>
-  <h3 id="panel178Title" style="margin:0 0 12px;font-weight:900">پنل شخصی</h3>
+  <h3 id="panel178Title" style="margin:0 0 12px;font-weight:800">پنل شخصی</h3>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
     <button type="button" class="p178tab" data-p178="user" style="display:none">👤 پنل شخصی</button>
     <button type="button" class="p178tab" data-p178="cart" aria-label="سبد خرید" title="سبد خرید"><svg class="dz-cart-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> <span id="cart178Badge"></span></button>
@@ -4155,7 +4155,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
     var c=cart();var total=c.reduce(function(a,i){return a+i.price*i.qty},0);
     var shop='<div class="p178card"><b>خرید (به‌زودی)</b><p style="color:#666;font-size:13px">فروش و درگاه پرداخت هنوز فعال نیست و قیمت‌های زیر نهایی نیستند؛ فعلاً سفارشی ثبت نمی‌شود و وجهی گرفته نمی‌شود.</p>'+PRODUCTS.map(function(pr){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eef3f9"><span>'+esc(pr.name)+'<br><small style="color:#666">'+money(pr.price)+'</small></span><button class="p178btn2" data-add="'+pr.id+'" type="button">افزودن به سبد</button></div>'}).join('')+'</div>';
     var body=c.length?c.map(function(i){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #eef3f9"><span>'+esc(i.name)+'<br><small style="color:#666">'+money(i.price)+'</small></span><span style="display:flex;gap:6px;align-items:center"><button class="p178btn2" data-dec="'+i.id+'" type="button">−</button><b>'+Number(i.qty).toLocaleString('fa-IR')+'</b><button class="p178btn2" data-inc="'+i.id+'" type="button">+</button><button class="p178btn2" data-del="'+i.id+'" type="button">حذف</button></span></div>'}).join('')+
-      '<div style="display:flex;justify-content:space-between;font-weight:900;padding:12px 0"><span>جمع کل</span><span>'+money(total)+'</span></div>'+
+      '<div style="display:flex;justify-content:space-between;font-weight:800;padding:12px 0"><span>جمع کل</span><span>'+money(total)+'</span></div>'+
       (function(){var u=me()||{};var p=read('tailoring_shipping_v1',{});function f(id,label,val,type,ph){return '<label style="display:block;font-weight:800;font-size:13px;margin-top:8px">'+label+' *<input class="p178inp" id="'+id+'" type="'+(type||'text')+'" placeholder="'+(ph||label)+'" value="'+esc(val||'')+'" required></label>'}
       return '<div class="p178card"><b>اطلاعات گیرنده</b><p style="color:#666;font-size:13px">همهٔ این‌ها برای ثبت سفارش لازمه.</p>'+
       f('shipName','اسم و فامیل',p.name||u.name)+f('shipPhone','شماره موبایل',p.phone||u.phone,'tel','مثل 09123456789')+
@@ -4169,7 +4169,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
   function ev182(){return read('tailoring_events_v182',[])}
   function fmt182(iso){if(!iso)return '—';try{return new Date(iso).toLocaleString('fa-IR')}catch(e){return iso}}
   function top182(list){var m={};list.forEach(function(x){m[x]=(m[x]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
-  function rows182(pairs,empty){if(!pairs.length)return '<p style="color:#666">'+empty+'</p>';return '<div style="overflow-x:auto"><table>'+pairs.map(function(x){return '<tr><td>'+esc(x[0])+'</td><td style="font-weight:900">'+Number(x[1]).toLocaleString('fa-IR')+'</td></tr>'}).join('')+'</table></div>'}
+  function rows182(pairs,empty){if(!pairs.length)return '<p style="color:#666">'+empty+'</p>';return '<div style="overflow-x:auto"><table>'+pairs.map(function(x){return '<tr><td>'+esc(x[0])+'</td><td style="font-weight:800">'+Number(x[1]).toLocaleString('fa-IR')+'</td></tr>'}).join('')+'</table></div>'}
   function renderAdmin(){
     if(!isAdmin()){var has=!!read(ADMIN,null);return '<div class="p178card"><b>ورود پنل مدیر</b><p style="color:#666">'+(has?'فقط با شمارهٔ مدیر و رمزی که خودش گذاشته وارد شو.':'اولین بار: شمارهٔ خودت و رمز مدیریت را بگذار؛ بعد از این فقط با همان شماره و رمز وارد می‌شوی.')+'</p><label>شماره موبایل مدیر<input id="admPhone" dir="ltr" inputmode="tel" placeholder="09xxxxxxxxx" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 10px;padding:11px;border:1px solid #dbe7f5;border-radius:12px;font-family:inherit"></label><label>رمز مدیریت<input id="admPass" type="password" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 10px;padding:11px;border:1px solid #dbe7f5;border-radius:12px;font-family:inherit"></label><div id="admErr" style="color:#c00;font-size:13px;margin-bottom:8px"></div><button class="p178btn" id="p178AdminLogin" type="button" style="width:100%">'+(has?'ورود به مدیریت':'ثبت شماره و رمز مدیریت')+'</button><p style="font-size:11px;color:#888">تا وصل‌شدن دیتابیس سرور، ورود مدیریت فقط روی همین مرورگر بررسی می‌شود؛ بعد از آن بررسی روی سرور انجام می‌شود.</p></div>'}
     var us=users(),os=orders();
@@ -4187,16 +4187,16 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
       return '<div style="flex:1;text-align:center"><div style="height:100px;display:flex;align-items:flex-end;justify-content:center"><div style="width:70%;height:'+h+'px;background:#0071e3;border-radius:8px 8px 0 0"></div></div><b>'+counts[i].toLocaleString('fa-IR')+'</b><div style="font-size:11px;color:#666">'+label+'</div></div>'}).join('');
       return '<div class="p178card"><b>📊 نمودار رفت‌وآمد ۷ روز اخیر</b> <button class="p178btn2" id="p178Excel" type="button">دانلود اکسل ورود و خروج</button><p style="color:#666;font-size:13px">بازدید کل: '+visits.length.toLocaleString('fa-IR')+' | بازدید امروز: '+todayVisits.toLocaleString('fa-IR')+' | خریدها: '+os.length.toLocaleString('fa-IR')+'</p><div style="display:flex;gap:6px;align-items:flex-end">'+bars+'</div></div>'})()+
       '<div class="p178card" style="background:#12233d;color:#fff"><b>📹 دوربین‌های آمار سایت</b><div style="font-size:12px;opacity:.85;margin-top:4px">بازدید، ثبت‌نام، سفارش و درآمد — آمار واقعی کل سایت از سرور</div></div>'+
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0">'+stats.map(function(x){return '<div class="p178card" style="margin:0;text-align:center"><div style="font-size:20px;font-weight:900">'+x[1]+'</div><div style="color:#666;font-size:12px">'+x[0]+'</div></div>'}).join('')+'</div>'+
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0">'+stats.map(function(x){return '<div class="p178card" style="margin:0;text-align:center"><div style="font-size:20px;font-weight:800">'+x[1]+'</div><div style="color:#666;font-size:12px">'+x[0]+'</div></div>'}).join('')+'</div>'+
       (function(){var ev=ev182();var ups=ev.filter(function(e){return e.type==='upload'});var logins=ev.filter(function(e){return e.type==='login'});var acts=ev.filter(function(e){return e.type==='action'||e.type==='panel'});var items=[];os.forEach(function(o){(o.items||[]).forEach(function(i){for(var q=0;q<(i.qty||1);q++)items.push(i.name)})});
-      return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0">'+[['بازدیدکنندهٔ یکتا (این مرورگر)',st.uniqueVisitors||1],['آپلود عکس/فایل',ups.length],['ورودها',logins.length],['اکشن‌های ثبت‌شده',acts.length],['خرید (تعداد قلم)',items.length],['آخرین بازدید',fmt182(st.last)]].map(function(x){return '<div class="p178card" style="margin:0;text-align:center"><div style="font-size:16px;font-weight:900">'+esc(typeof x[1]==='number'?x[1].toLocaleString('fa-IR'):x[1])+'</div><div style="color:#666;font-size:12px">'+x[0]+'</div></div>'}).join('')+'</div>'+
+      return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0">'+[['بازدیدکنندهٔ یکتا (این مرورگر)',st.uniqueVisitors||1],['آپلود عکس/فایل',ups.length],['ورودها',logins.length],['اکشن‌های ثبت‌شده',acts.length],['خرید (تعداد قلم)',items.length],['آخرین بازدید',fmt182(st.last)]].map(function(x){return '<div class="p178card" style="margin:0;text-align:center"><div style="font-size:16px;font-weight:800">'+esc(typeof x[1]==='number'?x[1].toLocaleString('fa-IR'):x[1])+'</div><div style="color:#666;font-size:12px">'+x[0]+'</div></div>'}).join('')+'</div>'+
       '<div class="p178card"><b>🏆 پراستفاده‌ترین بخش‌ها و اکشن‌ها</b>'+rows182(top182(acts.map(function(e){return e.label})).slice(0,10),'هنوز اکشنی ثبت نشده.')+'</div>'+
       '<div class="p178card"><b>📤 آپلودها</b>'+rows182(top182(ups.map(function(e){return e.label})),'هنوز آپلودی ثبت نشده.')+'</div>'+
       '<div class="p178card"><b>🛍 پرخریدترین‌ها</b>'+rows182(top182(items),'هنوز خریدی ثبت نشده.')+'</div>'+
-      '<div class="p178card"><b>🕘 تاریخ ورود کاربران</b>'+(us.length?'<div style="overflow-x:auto"><table><tr><th>نام</th><th>موبایل/ایمیل</th><th>عضویت</th><th>آخرین ورود</th><th>تعداد ورود</th><th>اکسل</th></tr>'+us.map(function(u){return '<tr><td>'+esc(u.name||'')+'</td><td dir="ltr" style="text-align:right">'+esc(u.phone||u.email||u.contact||'')+'</td><td>'+fmt182(u.createdAt)+'</td><td>'+fmt182(u.lastLogin)+'</td><td>'+Number(u.loginCount||0).toLocaleString('fa-IR')+'</td><td><a href="#" id="p178LoginHtml" style="color:#0071e3;font-weight:900">دانلود</a></td></tr>'}).join('')+'</table></div>':'<p style="color:#666">هنوز کسی ثبت‌نام نکرده.</p>')+'</div>'+
+      '<div class="p178card"><b>🕘 تاریخ ورود کاربران</b>'+(us.length?'<div style="overflow-x:auto"><table><tr><th>نام</th><th>موبایل/ایمیل</th><th>عضویت</th><th>آخرین ورود</th><th>تعداد ورود</th><th>اکسل</th></tr>'+us.map(function(u){return '<tr><td>'+esc(u.name||'')+'</td><td dir="ltr" style="text-align:right">'+esc(u.phone||u.email||u.contact||'')+'</td><td>'+fmt182(u.createdAt)+'</td><td>'+fmt182(u.lastLogin)+'</td><td>'+Number(u.loginCount||0).toLocaleString('fa-IR')+'</td><td><a href="#" id="p178LoginHtml" style="color:#0071e3;font-weight:800">دانلود</a></td></tr>'}).join('')+'</table></div>':'<p style="color:#666">هنوز کسی ثبت‌نام نکرده.</p>')+'</div>'+
       '<div class="p178card"><b>📋 آخرین اکشن‌ها</b>'+(ev.length?'<div style="overflow-x:auto"><table><tr><th>زمان</th><th>نوع</th><th>جزئیات</th><th>کاربر</th></tr>'+ev.slice(-30).reverse().map(function(e){return '<tr><td>'+fmt182(e.at)+'</td><td>'+esc(e.type)+'</td><td>'+esc(e.label)+'</td><td dir="ltr" style="text-align:right">'+esc(e.contact||'مهمان')+'</td></tr>'}).join('')+'</table></div>':'<p style="color:#666">هنوز اکشنی ثبت نشده.</p>')+'</div>'})()+
-       '<div class="p178card"><b>🧾 آخرین خریدها</b> <a href="#" id="p178OrdersHtml" style="color:#0071e3;font-weight:900">دانلود اکسل</a>'+orderRows(latest,true)+'</div>'+
-       '<div class="p178card"><b>📄 رسیدهای خرید</b> <a href="#" id="p178ReceiptsHtml" style="color:#0071e3;font-weight:900">دانلود اکسل</a>'+(receipts.length?'<div style="overflow-x:auto"><table><tr><th>شماره رسید</th><th>مشتری</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت</th></tr>'+receipts.map(function(o){return '<tr><td>'+esc(o.id)+'</td><td>'+esc(o.name||'')+'<br><small dir="ltr">'+esc(o.contact||'')+'</small></td><td>'+esc(o.date||'')+'</td><td>'+money(o.total)+'</td><td>'+esc(o.status)+'</td></tr>'}).join('')+'</table></div>':'<p style="color:#666">هنوز رسید خرید پرداخت‌شده‌ای نیست.</p>')+'</div>'+
+       '<div class="p178card"><b>🧾 آخرین خریدها</b> <a href="#" id="p178OrdersHtml" style="color:#0071e3;font-weight:800">دانلود اکسل</a>'+orderRows(latest,true)+'</div>'+
+       '<div class="p178card"><b>📄 رسیدهای خرید</b> <a href="#" id="p178ReceiptsHtml" style="color:#0071e3;font-weight:800">دانلود اکسل</a>'+(receipts.length?'<div style="overflow-x:auto"><table><tr><th>شماره رسید</th><th>مشتری</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت</th></tr>'+receipts.map(function(o){return '<tr><td>'+esc(o.id)+'</td><td>'+esc(o.name||'')+'<br><small dir="ltr">'+esc(o.contact||'')+'</small></td><td>'+esc(o.date||'')+'</td><td>'+money(o.total)+'</td><td>'+esc(o.status)+'</td></tr>'}).join('')+'</table></div>':'<p style="color:#666">هنوز رسید خرید پرداخت‌شده‌ای نیست.</p>')+'</div>'+
       '<div class="p178card"><b>👥 ثبت‌نامی‌ها</b>'+(us.length?'<div style="overflow-x:auto"><table><tr><th>نام</th><th>موبایل</th><th>ایمیل</th></tr>'+us.map(function(u){return '<tr><td>'+esc(u.name||'')+'</td><td dir="ltr" style="text-align:right">'+esc(u.phone||'')+'</td><td dir="ltr" style="text-align:right">'+esc(u.email||'')+'</td></tr>'}).join('')+'</table></div>':'<p style="color:#666">هنوز کسی ثبت‌نام نکرده.</p>')+'</div>'+
       '<div class="p178card"><b>📦 همهٔ خریدها و سفارش‌ها</b>'+orderRows(os,true)+'</div>'}
   function render(){tabs();$('panel178Body').innerHTML=view==='admin'?renderAdmin():(view==='cart'?renderCart():renderUser());badge();bind()}
@@ -4307,7 +4307,7 @@ document.querySelectorAll('button').forEach(b=>{if(!b.getAttribute('aria-label')
 .v185faq{max-width:1100px;margin:24px auto;padding:16px}.v185faq details{padding:10px 0;border-bottom:1px solid var(--border)}
 </style>
 <section class="v185faq" aria-label="معرفی و پرسش‌های متداول">
-<h2 style="font-weight:900;font-size:20px">دوزیار</h2>
+<h2 style="font-weight:800;font-size:20px">دوزیار</h2>
 <p>متراژ پارچه، پرو مجازی و الگوساز در یک پروژهٔ مشترک؛ اندازه‌ها یک‌بار وارد و بین هر سه بخش همگام می‌شوند.</p>
 <details><summary>عکس‌های من کجا می‌روند؟</summary><p>فقط برای پردازش همان درخواست ارسال می‌شوند و برای کار دیگری استفاده نمی‌شوند.</p></details>
 <details><summary>خرید و ورود الان واقعی است؟</summary><p>ورود و سبد خرید روی سایت کار می‌کنند؛ درگاه پرداخت واقعی هنوز وصل نیست و سفارش فعلاً «در انتظار پرداخت» ثبت می‌شود.</p></details>
@@ -5441,7 +5441,7 @@ document.addEventListener('click',function(e){var el=e.target&&e.target.closest?
 .dz-gateway-place{box-sizing:border-box;max-width:620px;margin:22px auto;padding:18px;border-radius:18px;border:1px solid rgba(10,102,230,.35);background:#f4f8ff;color:#0f172a;text-align:center;box-shadow:none!important}
 .dz-gateway-place b{display:block;font-size:17px;margin-bottom:6px}
 .dz-gateway-place p{margin:0 0 14px;color:#475569;font-size:14px;line-height:1.9}
-.dz-gateway-place button{width:100%;padding:13px;border:0;border-radius:14px;background:#0a66e6;color:#fff;font:inherit;font-weight:900;opacity:.55;cursor:not-allowed;box-shadow:none!important}
+.dz-gateway-place button{width:100%;padding:13px;border:0;border-radius:14px;background:#0a66e6;color:#fff;font:inherit;font-weight:800;opacity:.55;cursor:not-allowed;box-shadow:none!important}
 html[data-mode="dark"] .dz-gateway-place{border-color:rgba(233,196,106,.4);background:#141418;color:#f6e4ae}
 html[data-mode="dark"] .dz-gateway-place p{color:#d6c9a3}
 html[data-mode="dark"] .dz-gateway-place button{background:#e9c46a;color:#000}
@@ -5748,7 +5748,7 @@ setInterval(addFields,1000);
 })();
 </script>
 <style id="dz-explanations-20261231">
-html,body{overflow-x:hidden;max-width:100%}.dz-exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.dz-exp-card{background:#fff;border:1px solid #dbe7f5;border-radius:24px;padding:24px;box-shadow:none}.dz-exp-card a{min-height:44px}.dz-sample{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}.dz-sample-box{background:#eef3f9;border:1px solid #dbe7f5;border-radius:24px;padding:22px;text-align:center;box-shadow:none}.dz-arrow{font-size:30px;font-weight:900;color:#0071E3}.dz-wait{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.dz-wait input{font:inherit;border:1px solid #cfe6ff;border-radius:999px;padding:12px 20px;min-width:min(320px,90%)}.dz-placeholder{border:1px dashed #9fc7f5;border-radius:24px;padding:28px;text-align:center;background:#fff;box-shadow:none}
+html,body{overflow-x:hidden;max-width:100%}.dz-exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.dz-exp-card{background:#fff;border:1px solid #dbe7f5;border-radius:24px;padding:24px;box-shadow:none}.dz-exp-card a{min-height:44px}.dz-sample{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}.dz-sample-box{background:#eef3f9;border:1px solid #dbe7f5;border-radius:24px;padding:22px;text-align:center;box-shadow:none}.dz-arrow{font-size:30px;font-weight:800;color:#0071E3}.dz-wait{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.dz-wait input{font:inherit;border:1px solid #cfe6ff;border-radius:999px;padding:12px 20px;min-width:min(320px,90%)}.dz-placeholder{border:1px dashed #9fc7f5;border-radius:24px;padding:28px;text-align:center;background:#fff;box-shadow:none}
 html[data-mode="dark"] .dz-exp-card,html[data-mode="dark"] .dz-placeholder{background:#0A0A0A;color:#F5EFE0;border-color:rgba(233,196,106,.35)}html[data-mode="dark"] .dz-sample-box{background:#111;color:#F5EFE0;border-color:rgba(233,196,106,.35)}html[data-mode="dark"] .dz-arrow{color:#E9C46A}
 @media(max-width:860px){.dz-exp-grid{grid-template-columns:1fr}.dz-sample{grid-template-columns:1fr}.dz-arrow{transform:rotate(-90deg);text-align:center}.hero{padding-top:24px}h1{font-size:32px}.btn{min-height:44px}}
 </style><style id="dz-exit-icon-20261231">header .dz-exit-icon-only{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:999px!important;box-shadow:0 8px 18px -4px rgba(37,99,235,.45),0 3px 8px -2px rgba(37,99,235,.35)!important}header .dz-exit-icon-only svg{display:block;flex:0 0 auto}header .dz-exit-icon-only:focus-visible{outline:2px solid #0A66E6;outline-offset:2px}html[data-mode="dark"] body header .dz-exit-icon-only{box-shadow:0 8px 18px -4px rgba(233,196,106,.45),0 3px 8px -2px rgba(233,196,106,.32)!important}html[data-mode="dark"] body header .dz-exit-icon-only:focus-visible{outline-color:#E9C46A}</style><script id="dz-exit-icon-script-20261231">(function(){var ICON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';function fix(e){e.classList.add("dz-exit-icon-only");e.classList.add("dz-blue-shadow");e.setAttribute("aria-label","خروج از پنل");e.setAttribute("title","خروج از پنل");if((e.textContent||"").indexOf("خروج از پنل")>-1||!e.querySelector("svg"))e.innerHTML=ICON}function scan(){document.querySelectorAll("header a,header button").forEach(function(e){var t=(e.getAttribute("aria-label")||"")+" "+(e.textContent||"");if(t.indexOf("خروج از پنل")>-1)fix(e)})}scan();document.addEventListener("DOMContentLoaded",scan);if(window.MutationObserver&&document.body){var busy=false;new MutationObserver(function(){if(busy)return;busy=true;requestAnimationFrame(function(){busy=false;scan()})}).observe(document.body,{childList:true,subtree:true,characterData:true})}})();</script>
@@ -6009,7 +6009,7 @@ html:not([data-mode="dark"]) .dz-decor{background:#0A84FF!important;opacity:.13!
 html:not([data-mode="dark"]) body{background:#F5F5F7!important}
 html:not([data-mode="dark"]) input[type=checkbox],html:not([data-mode="dark"]) input[type=radio]{accent-color:#0071E3!important}
 /* شب مشکی‌وطلایی: نوشته روی دکمه طلایی خوانا و پرکنتراست */
-html[data-mode="dark"] .dz-mp-btn,html[data-mode="dark"] .dz-mp-final .dz-mp-btn,html[data-mode="dark"] .btn.gold{color:#1A1200!important;-webkit-text-fill-color:#1A1200!important;font-weight:900}
+html[data-mode="dark"] .dz-mp-btn,html[data-mode="dark"] .dz-mp-final .dz-mp-btn,html[data-mode="dark"] .btn.gold{color:#1A1200!important;-webkit-text-fill-color:#1A1200!important;font-weight:800}
 html[data-mode="dark"] .dz-decor{background:#E9C46A!important}
 /* پنل شخصی فقط بعد از ورود معتبر؛ پیش از ورود در هدر و نوار پایین دیده نشود */
 html:not(.dz-auth-valid) header .dz-header-personal,html:not(.dz-auth-valid) #personalPanelBtn,html:not(.dz-auth-valid) #dzBottomNav .dz-bn-personal,html:not(.dz-auth-valid) a[href="panel.html"],html:not(.dz-auth-valid) a[href="./panel.html"],html:not(.dz-auth-valid) a[href$="/panel.html"]{display:none!important}
@@ -6075,7 +6075,7 @@ html[data-mode="dark"] #cartBtn,html[data-mode="dark"] #cart178Open,html[data-mo
 /* شمارنده سبد: کوچک و خوانا کنار آیکن هدر و نوار پایین؛ فرم شب و روز یکی، فقط رنگ متفاوت */
 header #cartBtn,header #cart178Open,header #cartPanelBtn,header button[aria-label="سبد خرید"],header a[aria-label="سبد خرید"],#dzBottomNav #dzBnCart{position:relative!important;overflow:visible!important}
 header .actions,header .nav{overflow:visible!important}
-.dz-cart-badge{position:absolute!important;top:-6px!important;inset-inline-end:-6px!important;z-index:5!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:18px!important;height:18px!important;padding:0 5px!important;border-radius:999px!important;background:#2563EB!important;color:#fff!important;border:2px solid #fff!important;font-size:11px!important;font-weight:900!important;line-height:1!important;pointer-events:none!important;box-shadow:none!important}
+.dz-cart-badge{position:absolute!important;top:-6px!important;inset-inline-end:-6px!important;z-index:5!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:18px!important;height:18px!important;padding:0 5px!important;border-radius:999px!important;background:#2563EB!important;color:#fff!important;border:2px solid #fff!important;font-size:11px!important;font-weight:800!important;line-height:1!important;pointer-events:none!important;box-shadow:none!important}
 .dz-cart-badge[hidden]{display:none!important}
 html[data-mode="dark"] .dz-cart-badge{background:#E9C46A!important;color:#1A1200!important;border-color:#0B0B0E!important}
 #dzBottomNav #dzBnCart .dz-cart-badge{top:1px!important;inset-inline-end:calc(50% - 22px)!important}
@@ -6132,5 +6132,88 @@ html[data-mode="dark"] .dz-cart-badge{background:#E9C46A!important;color:#1A1200
   }).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
-</body>
+
+<style id="dz-pelak-gemini-20270101">
+/* dz-pelak-gemini-20270101 */
+@font-face{font-family:PelakFA;src:url("assets/vendor/fonts/webfonts/PelakFA-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:PelakFA;src:url("assets/vendor/fonts/webfonts/PelakFA-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:PelakFA;src:url("assets/vendor/fonts/webfonts/PelakFA-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:PelakFA;src:url("assets/vendor/fonts/webfonts/PelakFA-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+html,body,input,select,button,textarea{font-family:PelakFA,Tahoma,"Segoe UI","Noto Sans Arabic",Arial,sans-serif!important;font-synthesis:none!important;font-variant-numeric:tabular-nums!important}
+html[data-mode="dark"] body{-webkit-font-smoothing:antialiased!important}
+/* hero + headings */
+.hero h1,.dz-mp-hero h1,.page-hero h1,h1{font-size:26px!important;line-height:1.35!important;font-weight:800!important}
+.lead,.dz-mp-sub,.hero p,.page-hero p{font-size:14px!important;line-height:1.8!important;font-weight:400!important}
+.dz-mp-label,.dz-tool-label{font-size:11px!important;line-height:1.3!important;font-weight:500!important}
+h2,.dz-mp h2{font-size:20px!important;line-height:1.4!important;font-weight:700!important}
+h3,.dz-mp h3,.card h3,.pp-card h3{font-size:15px!important;line-height:1.5!important;font-weight:700!important}
+.dz-mp-card p,.dz-tool-card p,.card p,.pp-card p,.dz-mp-faq p,.dz-mp-points li,.dz-mp-step p{font-size:13.5px!important;line-height:1.8!important;font-weight:400!important}
+.dz-mp-faq summary,.dz-mp-faq button,.faq-q{font-size:14px!important;line-height:1.6!important;font-weight:500!important}
+.dz-mp-faq details[open] summary,.dz-mp-faq .open summary,.dz-mp-faq [aria-expanded="true"]{font-weight:700!important}
+.dz-mp-num,.dz-mp-stat b,.dz-mp-big,.pp-quota-num{font-size:28px!important;line-height:1.15!important;font-weight:800!important;font-variant-numeric:tabular-nums!important}
+.dz-mp-plans h3,.dz-mp-plan-name,.plan-name{font-size:17px!important;font-weight:700!important}
+.dz-mp-price,.price{font-size:22px!important;font-weight:800!important;font-variant-numeric:tabular-nums!important}
+.dz-mp-final h2,.dz-mp-final .dz-mp-big{font-size:22px!important;line-height:1.35!important;font-weight:800!important}
+/* panels + tabs */
+.p178tab,.ios-seg-btn,[role="tab"]{font-size:12px!important;line-height:1.2!important;font-weight:500!important}
+.p178tab.active,.ios-seg-btn.active,[role="tab"][aria-selected="true"],[role="tab"].active{font-weight:700!important}
+.pp-sec>h2,.pp-card>h2,.panel-title{font-size:16px!important;font-weight:700!important}
+label,.field label,.pp-fieldset label,.dz-tool-label{font-size:12.5px!important;line-height:1.5!important;font-weight:500!important}
+input,select,textarea{font-size:16px!important;font-weight:400!important;font-variant-numeric:tabular-nums!important}
+output,.slider-val,[id$="Val"],[id$="Num"]{font-size:13px!important;font-weight:700!important;font-variant-numeric:tabular-nums!important}
+#aiResRange,#quickRefRangeBadge,.meterage-result{font-size:22px!important;line-height:1.2!important;font-weight:800!important;font-variant-numeric:tabular-nums!important}
+.muted,.note,.dz-mp-muted,.dz-mp-note,.dz-tool-note,.pp-empty{font-size:12px!important;line-height:1.7!important;font-weight:400!important}
+/* header + bottom nav */
+.logo,.brand{font-size:15px!important;font-weight:800!important}
+.nav a,.menu a,header nav a{font-size:13.5px!important;font-weight:500!important}
+.dz-bn a,.dz-bottom-nav a,[class*="bottom-nav"] a{font-size:11px!important;font-weight:500!important}
+.dz-bn a.active,.dz-bottom-nav a.active,[class*="bottom-nav"] a.active{font-weight:700!important}
+/* buttons chips badges */
+.btn,.primary-btn,.dz-mp-btn,button[type="submit"]{font-size:14px!important;line-height:1.2!important;font-weight:700!important}
+.btn.light,.dz-mp-ghost,.dz-mp-chip,.chip,.ios-pill{font-size:12.5px!important;font-weight:500!important}
+.pill,.badge,.dz-mp-pop,[class*="badge"]{font-size:11px!important;font-weight:500!important}
+.dz-cart-badge,.dz-bn-badge,#cart178Badge{font-size:10.5px!important;line-height:1!important;font-weight:700!important;font-variant-numeric:tabular-nums!important}
+/* login */
+.modal-box h2,.modal-box h3,#authTitle177,#authModalTitle{font-size:18px!important;font-weight:700!important}
+.modal-box p,.modal-box .muted,#authSub177{font-size:13px!important;font-weight:400!important}
+/* guide */
+#gfCount{font-size:12px!important;font-weight:700!important;font-variant-numeric:tabular-nums!important}
+#gfTitle{font-size:16px!important;font-weight:700!important}
+#gfDesc,#gfSteps,#gfTip,#gfMistake,#gfUse,#gfWhere{font-size:13px!important;line-height:1.75!important;font-weight:400!important}
+/* footer */
+.foot h3,.foot h4,footer h3,footer h4{font-size:13px!important;font-weight:700!important}
+.foot a,.foot p,footer a,footer p{font-size:12px!important;line-height:1.7!important;font-weight:400!important}
+@media (min-width:641px){
+.hero h1,.dz-mp-hero h1,.page-hero h1,h1{font-size:40px!important}
+.lead,.dz-mp-sub,.hero p,.page-hero p{font-size:16px!important}
+.dz-mp-label,.dz-tool-label{font-size:12px!important}
+h2,.dz-mp h2{font-size:28px!important}
+h3,.dz-mp h3,.card h3,.pp-card h3{font-size:17px!important}
+.dz-mp-card p,.dz-tool-card p,.card p,.pp-card p,.dz-mp-faq p,.dz-mp-points li,.dz-mp-step p{font-size:14px!important}
+.dz-mp-faq summary,.dz-mp-faq button,.faq-q{font-size:15px!important}
+.dz-mp-num,.dz-mp-stat b,.dz-mp-big,.pp-quota-num{font-size:36px!important}
+.dz-mp-plans h3,.dz-mp-plan-name,.plan-name{font-size:19px!important}
+.dz-mp-price,.price{font-size:26px!important}
+.dz-mp-final h2,.dz-mp-final .dz-mp-big{font-size:30px!important}
+.p178tab,.ios-seg-btn,[role="tab"]{font-size:14px!important}
+.pp-sec>h2,.pp-card>h2,.panel-title{font-size:18px!important}
+label,.field label,.pp-fieldset label{font-size:13px!important}
+input,select,textarea{font-size:14px!important}
+output,.slider-val,[id$="Val"],[id$="Num"]{font-size:14px!important}
+#aiResRange,#quickRefRangeBadge,.meterage-result{font-size:28px!important}
+.muted,.note,.dz-mp-muted,.dz-mp-note,.dz-tool-note,.pp-empty{font-size:12.5px!important}
+.logo,.brand{font-size:17px!important}
+.btn,.primary-btn,.dz-mp-btn,button[type="submit"]{font-size:14.5px!important}
+.btn.light,.dz-mp-ghost,.dz-mp-chip,.chip,.ios-pill{font-size:13px!important}
+.pill,.badge,.dz-mp-pop,[class*="badge"]{font-size:11.5px!important}
+.dz-cart-badge,.dz-bn-badge,#cart178Badge{font-size:11px!important}
+.modal-box h2,.modal-box h3,#authTitle177,#authModalTitle{font-size:20px!important}
+.modal-box p,.modal-box .muted,#authSub177{font-size:13.5px!important}
+#gfCount{font-size:13px!important}
+#gfTitle{font-size:18px!important}
+#gfDesc,#gfSteps,#gfTip,#gfMistake,#gfUse,#gfWhere{font-size:14px!important}
+.foot h3,.foot h4,footer h3,footer h4{font-size:13.5px!important}
+.foot a,.foot p,footer a,footer p{font-size:13px!important}
+}
+</style></body>
 </html>
