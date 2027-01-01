@@ -556,4 +556,116 @@ header .logo{flex:0 1 auto;min-width:0;white-space:nowrap}
   var dzT=null; new MutationObserver(function(){if(dzT)return; dzT=setTimeout(function(){dzT=null;run();},300);}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+<style id="dz-minimal-mobile-20270101">
+/* مینیمالیسم + موبایل: فرم شب و روز یکی، فقط رنگ متفاوت */
+:root{--dz-brand:#2563EB;--dz-brand-soft:rgba(37,99,235,.10);--dz-line:#E2E8F0;--dz-line2:#CBD5E1;--dz-surface:#fff;--dz-bg:#F8FAFC;--dz-muted:#64748B;--dz-r-card:16px;--dz-r-ctl:10px;--dz-r-pill:999px}
+html[data-mode="dark"]{--dz-brand:#E9C46A;--dz-brand-soft:rgba(233,196,106,.12);--dz-line:rgba(233,196,106,.16);--dz-line2:#2E2E34;--dz-surface:#141418;--dz-bg:#0B0B0E;--dz-muted:#9CA3AF}
+html{overflow-x:hidden}body{overflow-x:hidden;max-width:100vw}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video{max-width:100%}
+::selection{background:var(--dz-brand-soft)}
+*{scrollbar-color:var(--dz-brand) transparent}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--dz-brand)}
+/* استروک ظریف و گردی یکدست */
+.ios-card,.dz-mp-card,.modal-box,.hero-card,.p178card,.card{border-width:1px!important;border-style:solid;border-color:var(--dz-line)!important;border-radius:var(--dz-r-card)!important}
+.btn,button,input,select,textarea,.field{border-radius:var(--dz-r-ctl)}
+.pill,.dz-mp-chip,.ios-pill{border-radius:var(--dz-r-pill)!important}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{border:1px solid var(--dz-line2)!important;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(--dz-brand)!important;box-shadow:0 0 0 2px var(--dz-brand-soft)!important}
+hr{border:0;border-top:1px solid var(--dz-line)!important}
+[class*="upload"],[class*="drop"]{border-width:1px!important}
+svg{stroke-width:1.75}
+#patternSvg svg,#patternSvg,#gfBox svg{stroke-width:initial}
+header .dz-icon-btn{width:36px!important;height:36px!important;min-width:36px}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+/* سایه فقط ۶ عنصر مجاز */
+*{box-shadow:none!important}
+#dzLogoIcon,#dayNightToggleBtn,.dz-exit-icon-only,header .dz-header-personal,#cartBtn,#cart178Open,[data-p178="admin"],#adminPanelBtn{box-shadow:0 4px 12px rgba(37,99,235,.22)!important}
+html[data-mode="dark"] #dzLogoIcon,html[data-mode="dark"] #dayNightToggleBtn,html[data-mode="dark"] .dz-exit-icon-only,html[data-mode="dark"] header .dz-header-personal,html[data-mode="dark"] #cartBtn,html[data-mode="dark"] #cart178Open,html[data-mode="dark"] [data-p178="admin"],html[data-mode="dark"] #adminPanelBtn{box-shadow:0 4px 14px rgba(233,196,106,.20)!important}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--dz-brand-soft)!important}
+/* نشت رنگ شب: آبی نماند */
+html[data-mode="dark"] a,html[data-mode="dark"] .text-primary,html[data-mode="dark"] .text-primary-dark{color:#E9C46A!important}
+html[data-mode="dark"] .bg-primary-soft{background:rgba(233,196,106,.12)!important}
+html[data-mode="dark"] .ios-seg-btn.active,html[data-mode="dark"] .p178tab.on{background:#E9C46A!important;color:#111!important}
+html[data-mode="dark"] #guideFa svg [stroke]{stroke:#F5C542!important}
+html[data-mode="dark"] .spinner,[class*=spinner]{border-top-color:var(--dz-brand)!important}
+html[data-mode="dark"] #dzPhonePrefix,html[data-mode="dark"] #dzPhonePrefix177{color:#E9C46A!important}
+/* نشت رنگ روز: طلایی اشتباه نماند */
+html:not([data-mode="dark"]) .dz-mp-chip,html:not([data-mode="dark"]) .pill{color:#2563EB!important;background:#EFF6FF!important;border-color:#DBEAFE!important}
+html:not([data-mode="dark"]) #dayNightToggleBtn:hover{color:#2563EB!important}
+/* کارت‌های هم‌قد و قاب عکس ثابت */
+.dz-mp-cards,.dz-tools-grid{align-items:stretch!important}
+.dz-mp-card{display:flex;flex-direction:column}
+.dz-mp-card .dz-mp-btn,.dz-mp-card .btn{margin-top:auto}
+#panelTryon .grid-cols-2>.ios-card,#tryonResultWrap,#tryonCompareWrap{aspect-ratio:auto}
+#tryonUserPreview,#tryonGarmentPreview{aspect-ratio:3/4;object-fit:contain;width:100%}
+/* تایپوگرافی یکدست */
+body{font-size:14px;line-height:1.75}
+h1{line-height:1.4}h2{line-height:1.45}
+.muted,.dz-mp-muted{color:var(--dz-muted)}
+/* نوار پایین موبایل */
+#dzBottomNav{display:none}
+@media(max-width:760px){
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
+ .wrap,main{padding-left:16px!important;padding-right:16px!important}
+ button,a.btn,.btn{min-height:44px}
+ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important;min-height:44px}
+ header .menu{display:none!important}
+ header .nav,header .actions{flex-wrap:nowrap!important;gap:8px!important}
+ header .dz-icon-btn,header #dayNightToggleBtn{width:36px!important;height:36px!important;min-width:36px}
+ /* سه تب چسبان زیر هدر، هم‌عرض */
+ .ios-header>div{flex-wrap:wrap!important;height:auto!important;padding:8px 12px!important;row-gap:8px}
+ .ios-seg-wrap{order:3;flex:1 1 100%;display:flex!important;gap:8px!important}
+ .ios-seg-btn{flex:1 1 0!important;min-height:44px!important;justify-content:center}
+ .ios-seg-btn span{display:inline!important;font-size:12px}
+ /* ورودی‌های فشرده دو ستونه و آپلود دو ستونه */
+ #panelMeterage .grid,#panelPattern .grid{gap:10px!important}
+ #panelTryon .grid-cols-2{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+ #runTryonBtn{width:100%!important;min-height:48px}
+ .tvFlaw{min-height:44px;display:inline-flex;align-items:center}
+ /* پیش‌نمایش الگو: فقط ظرف بیرونی امن */
+ #patternSvg{max-width:100%!important;height:auto!important;overflow:hidden}
+ /* پاپ‌آپ ورود: کشوی پایینی */
+ .modal{align-items:flex-end!important;padding:0!important}
+ .modal-box{width:100%!important;max-width:100%!important;max-height:92dvh!important;overflow-y:auto;border-radius:16px 16px 0 0!important;padding-bottom:calc(20px + env(safe-area-inset-bottom))!important;position:relative}
+ .modal-box .close{position:absolute!important;top:10px!important;left:10px!important;width:44px!important;height:44px!important}
+ #authBox{align-items:flex-end!important;padding:0!important}
+ #authBox>div{width:100%!important;max-width:100%!important;max-height:92dvh!important;border-radius:16px 16px 0 0!important;padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}
+ /* راهنما تمام‌صفحه، قبلی/بعدی پایین زیر شست */
+ #guideFa{padding:0!important}
+ #guideFa>div{max-width:100%!important;min-height:100dvh;border-radius:0!important;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ #gfPrev,#gfNext{position:fixed!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;width:52px!important;height:52px!important;z-index:10002!important}
+ #gfPrev{right:16px!important;left:auto!important}
+ #gfNext{left:16px!important;right:auto!important}
+ /* تک‌ستونه */
+ .dz-mp-cards,.dz-mp-split,.dz-mp-compare,.dz-tools-grid{grid-template-columns:1fr!important}
+ /* نوار پایین */
+ #dzBottomNav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9998;background:var(--dz-surface);border-top:1px solid var(--dz-line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:8px}
+ #dzBottomNav a,#dzBottomNav button{flex:1 1 0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:inherit;text-decoration:none;background:none;border:0;position:relative}
+ #dzBottomNav svg{width:20px;height:20px}
+ #dzBottomNav .dz-bn-badge{position:absolute;top:2px;inset-inline-start:calc(50% - 18px);background:var(--dz-brand);color:#fff;border-radius:999px;min-width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+ html[data-mode="dark"] #dzBottomNav .dz-bn-badge{color:#111}
+ #dzBottomNav .dz-bn-personal{display:none!important}
+ html.dz-auth-valid #dzBottomNav .dz-bn-personal{display:flex!important}
+}
+</style>
+<script id="dz-minimal-mobile-js-20270101">
+(function(){
+ if(document.getElementById('dzBottomNav'))return;
+ var ico=function(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'};
+ var nav=document.createElement('nav');nav.id='dzBottomNav';nav.setAttribute('aria-label','ناوبری پایین');
+ nav.innerHTML='<a href="index.html">'+ico('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>')+'<span>خانه</span></a>'
+ +'<a href="index.html#free-tools">'+ico('<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>')+'<span>ابزارها</span></a>'
+ +'<button type="button" id="dzBnCart" aria-label="سبد خرید">'+ico('<circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.4a1 1 0 0 0 1 .6h8.9a1 1 0 0 0 1-.8L20 7H6"/>')+'<span>سبد</span><span class="dz-bn-badge" id="dzBnBadge" hidden></span></button>'
+ +'<a href="panel.html" class="dz-bn-personal">'+ico('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/>')+'<span>پنل شخصی</span></a>';
+ document.body.appendChild(nav);
+ function badge(){var n=0;try{var c=JSON.parse(localStorage.getItem('tailoring_cart_v1')||'[]');if(Array.isArray(c))n=c.reduce(function(a,i){return a+(Number(i.qty)||1)},0)}catch(e){}
+  var b=document.getElementById('dzBnBadge');if(b){b.hidden=!n;b.textContent=n?n.toLocaleString('fa-IR'):''}}
+ badge();setInterval(badge,2000);
+ document.getElementById('dzBnCart').addEventListener('click',function(){
+  var t=document.getElementById('cartBtn')||document.getElementById('cart178Open');
+  if(t){t.click()}else{location.href='checkout.html'}});
+})();
+</script>
+
 </body></html>
