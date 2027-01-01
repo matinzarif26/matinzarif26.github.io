@@ -860,10 +860,12 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
 
           <!-- Compact Profiles Notebook -->
           <div class="ios-well p-2.5 space-y-2">
+            <label for="profileNameInput3" class="block text-[11px] font-bold text-ink2">اسم مشتری</label>
             <div class="flex items-center gap-1.5">
-              <input id="profileNameInput3" type="text" placeholder="ذخیره در دفترچه مشتریان (نام...)" class="flex-1 text-xs px-2.5 py-1.5 rounded-xl border border-ios bg-[var(--surface)] text-ink focus:outline-none" />
-              <button id="saveProfileBtn3" type="button" class="px-3 py-1.5 rounded-xl primary-btn text-xs font-bold shrink-0">ذخیره</button>
+              <input id="profileNameInput3" type="text" placeholder="اسم مشتری را بنویس" class="flex-1 text-xs px-2.5 py-1.5 rounded-xl border border-ios bg-[var(--surface)] text-ink focus:outline-none" />
+              <button id="saveProfileBtn3" type="button" class="px-3 py-1.5 rounded-xl primary-btn text-xs font-bold shrink-0">ثبت مشتری</button>
             </div>
+            <p id="profileSaveStatus3" class="text-[11px] text-muted" role="status">همین اندازه‌های دقیق با همین اسم در پنل شخصی به‌عنوان مشتری جداگانه ثبت می‌شود.</p>
             <div id="profilesList3" class="flex flex-wrap gap-1.5"></div>
           </div>
 
@@ -3031,53 +3033,164 @@ function sliderCardHtml(f) {
     let profiles = [];
     try { const raw = localStorage.getItem(STORE_KEY); if (raw) profiles = JSON.parse(raw) || []; } catch (e) {}
 
-    function saveProf(inputId) {
-      const inp = document.getElementById(inputId);
-      const name = (inp.value || '').trim();
-      if (!name) { showToast('اول یک نام بنویس (مثلاً: خودم)'); return; }
-      const item = {
-        id: 'p_' + Date.now(), name, size: state.size, lengthCm: state.lengthCm,
-        patSnapshot: { ...pat }
-      };
-      profiles = [item, ...profiles.filter(x => x.name !== name)];
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(profiles)); } catch (e) {}
-      inp.value = '';
+    const PAT_MEASURE_KEYS = ['neck','shoulder','frontKaror','backKaror','bust','bustDepth','bustSpan','armholeWidth','armholeCircum','frontBodiceLen','backBodiceLen','waist','hipDepth','hip','garmentLen','armCircum','sleeveLen','elbowLen','wristCircum','skirtLen','crotchDepth','waistToKnee','kneeCircum','waistToHem','inseamLen','hemCircum'];
+    function escProf(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function normProfName(s) { return String(s || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
+    function persistProfiles() { try { localStorage.setItem(STORE_KEY, JSON.stringify(profiles)); } catch (e) {} }
+    function profToken() { try { return localStorage.getItem('authToken') || ''; } catch (e) { return ''; } }
+    function profStatus(t) { const el = document.getElementById('profileSaveStatus3'); if (el) el.textContent = t; }
+    function currentMeasurements() {
+      const m = {};
+      PAT_MEASURE_KEYS.forEach(k => { const v = Number(pat[k]); if (Number.isFinite(v)) m[k] = v; });
+      if (m.sleeveLen != null) m.sleeve = m.sleeveLen;
+      try { if (typeof sharedProject !== 'undefined' && sharedProject && Number.isFinite(Number(sharedProject.heightCm)) && sharedProject.heightCm) m.height = Number(sharedProject.heightCm); } catch (e) {}
+      return m;
+    }
+    function currentFlaws() {
+      const f = [];
+      if (pat.fixFullBust) f.push('سینه برجسته');
+      if (pat.fixFullBelly) f.push('شکم‌دار');
+      if (pat.fixSwayBack) f.push('گودی کمر');
+      if (pat.shoulderFix === 'sloping') f.push('شانه افتاده');
+      return f;
+    }
+    async function syncProfileToPanel(item) {
+      const tok = profToken();
+      if (!tok) { item.pendingSync = true; persistProfiles(); return false; }
+      try {
+        const gr = await fetch('/api/panel/body-profiles', { headers: { 'Authorization': 'Bearer ' + tok } });
+        if (!gr.ok) throw new Error('panel unavailable');
+        const gd = await gr.json().catch(() => ({}));
+        const list = Array.isArray(gd) ? gd : (gd.profiles || gd.body_profiles || []);
+        const existing = list.find(x => (item.serverId && String(x.id) === String(item.serverId)) || normProfName(x.customer_name || x.title) === normProfName(item.name));
+        const payload = { title: item.name, customer_name: item.name, measurements: item.measurements || {}, flaws: item.flaws || [] };
+        if (existing) {
+          payload.id = existing.id;
+          if (existing.customer_phone) payload.customer_phone = existing.customer_phone;
+          if (existing.customer_note) payload.customer_note = existing.customer_note;
+        }
+        const r = await fetch('/api/panel/body-profiles', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify(payload) });
+        const dd = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(dd.message || 'save failed');
+        item.serverId = (dd.profile && dd.profile.id) || dd.id || (existing && existing.id) || item.serverId;
+        item.pendingSync = false;
+        persistProfiles();
+        return true;
+      } catch (e) {
+        item.pendingSync = true;
+        persistProfiles();
+        return false;
+      }
+    }
+    async function mergeServerProfiles() {
+      const tok = profToken();
+      if (!tok) return;
+      try {
+        const r = await fetch('/api/panel/body-profiles', { headers: { 'Authorization': 'Bearer ' + tok } });
+        if (!r.ok) return;
+        const gd = await r.json().catch(() => ({}));
+        const list = Array.isArray(gd) ? gd : (gd.profiles || gd.body_profiles || []);
+        list.forEach(sp => {
+          const name = sp.customer_name || sp.title || '';
+          if (!name) return;
+          const local = profiles.find(x => (x.serverId && String(x.serverId) === String(sp.id)) || normProfName(x.name) === normProfName(name));
+          const meas = sp.measurements || {};
+          if (local) {
+            if (!local.pendingSync) { local.measurements = meas; local.flaws = sp.flaws || []; local.patSnapshot = { ...(local.patSnapshot || {}), ...meas }; }
+            local.serverId = sp.id;
+          } else {
+            profiles.push({ id: 'srv_' + sp.id, serverId: sp.id, name, size: state.size, lengthCm: state.lengthCm, measurements: meas, flaws: sp.flaws || [], patSnapshot: { ...meas }, pendingSync: false });
+          }
+        });
+        persistProfiles();
+        renderProfiles();
+      } catch (e) {}
+    }
+    async function syncPendingProfiles() {
+      if (!profToken()) return;
+      for (const item of profiles.filter(x => x.pendingSync)) await syncProfileToPanel(item);
+      await mergeServerProfiles();
       renderProfiles();
-      showToast(`«${name}» ذخیره شد!`);
+    }
+
+    async function saveProf(inputId) {
+      const inp = document.getElementById(inputId);
+      const name = (inp.value || '').trim().replace(/\s+/g, ' ');
+      if (!name) { showToast('اول اسم مشتری را بنویس'); profStatus('اسم مشتری خالی است؛ اول اسم را بنویس بعد ثبت کن.'); inp.focus(); return; }
+      const prev = profiles.find(x => normProfName(x.name) === normProfName(name));
+      const item = {
+        id: prev ? prev.id : 'p_' + Date.now(), serverId: prev ? prev.serverId : null,
+        name, size: state.size, lengthCm: state.lengthCm,
+        measurements: currentMeasurements(), flaws: currentFlaws(),
+        patSnapshot: { ...pat }, pendingSync: true
+      };
+      profiles = [item, ...profiles.filter(x => normProfName(x.name) !== normProfName(name))];
+      persistProfiles();
+      renderProfiles();
+      const synced = await syncProfileToPanel(item);
+      renderProfiles();
+      if (synced) {
+        profStatus(`«${name}» با همین اندازه‌های دقیق در پنل شخصی ثبت شد.`);
+        showToast(prev ? `مشتری «${name}» به‌روزرسانی شد` : `مشتری «${name}» در پنل شخصی ثبت شد`);
+        inp.value = '';
+      } else if (!profToken()) {
+        profStatus(`«${name}» موقت روی همین مرورگر ذخیره شد؛ بعد از ورود به حساب، به پنل شخصی منتقل می‌شود.`);
+        showToast('موقت ذخیره شد؛ بعد از ورود به پنل شخصی منتقل می‌شود');
+      } else {
+        profStatus(`«${name}» موقت روی همین مرورگر ذخیره شد؛ پنل شخصی هنوز فعال نیست و بعد از فعال‌شدن خودکار منتقل می‌شود.`);
+        showToast('موقت ذخیره شد؛ بعد از فعال‌شدن پنل شخصی منتقل می‌شود');
+      }
     }
 
     function renderProfiles() {
       ['profilesList3'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
-        if (!profiles.length) { el.innerHTML = '<span class="text-[11px] text-muted">هنوز اندازه‌ای ذخیره نشده است.</span>'; return; }
+        if (!profiles.length) { el.innerHTML = '<span class="text-[11px] text-muted">هنوز مشتری‌ای ثبت نشده است.</span>'; return; }
         el.innerHTML = profiles.map(p => `
           <div class="inline-flex items-center gap-1 bg-[var(--surface)] border border-ios rounded-xl pr-2.5 pl-1 py-1 text-xs">
-            <button type="button" data-lp="${p.id}" class="font-bold text-ink">${p.name} <span class="text-[10px] text-muted">(${toFaDigits(p.size)})</span></button>
-            <button type="button" data-dp="${p.id}" class="w-5 h-5 text-muted hover:text-rose-500 font-bold" aria-label="حذف">×</button>
+            <button type="button" data-lp="${escProf(p.id)}" class="font-bold text-ink">${escProf(p.name)}${p.pendingSync ? ' <span class="text-[10px] text-muted">(موقت)</span>' : ''}</button>
+            <button type="button" data-dp="${escProf(p.id)}" class="w-5 h-5 text-muted hover:text-rose-500 font-bold" aria-label="حذف">×</button>
           </div>`).join('');
         el.querySelectorAll('[data-lp]').forEach(b => b.addEventListener('click', () => {
           const f = profiles.find(x => x.id === b.dataset.lp); if (!f) return;
-          state.size = f.size; state.lengthCm = f.lengthCm;
+          if (f.size) state.size = f.size;
+          if (f.lengthCm) state.lengthCm = f.lengthCm;
+          const meas = f.measurements || {};
+          PAT_MEASURE_KEYS.forEach(k => { if (meas[k] != null && Number.isFinite(Number(meas[k]))) pat[k] = Number(meas[k]); });
+          if (meas.sleeve != null && meas.sleeveLen == null) pat.sleeveLen = Number(meas.sleeve);
           if (f.patSnapshot) {
-            pat = { ...pat, ...f.patSnapshot, block: pat.block };
-          } else {
-            if (f.bust) pat.bust = f.bust;
-            if (f.waist) pat.waist = f.waist;
-            if (f.hip) pat.hip = f.hip;
-            if (f.shoulder) pat.shoulder = f.shoulder;
+            const keepBlock = pat.block;
+            pat = { ...pat, ...f.patSnapshot, block: keepBlock };
+            PAT_MEASURE_KEYS.forEach(k => { if (meas[k] != null && Number.isFinite(Number(meas[k]))) pat[k] = Number(meas[k]); });
           }
+          const nameInp = document.getElementById('profileNameInput3');
+          if (nameInp) nameInp.value = f.name;
           syncUI(); renderPatternModule(); showToast(`اندازه‌های «${f.name}» بارگذاری شد`);
         }));
-        el.querySelectorAll('[data-dp]').forEach(b => b.addEventListener('click', () => {
+        el.querySelectorAll('[data-dp]').forEach(b => b.addEventListener('click', async () => {
+          const f = profiles.find(x => x.id === b.dataset.dp);
           profiles = profiles.filter(x => x.id !== b.dataset.dp);
-          try { localStorage.setItem(STORE_KEY, JSON.stringify(profiles)); } catch (e) {}
+          persistProfiles();
           renderProfiles();
+          if (f && f.serverId && profToken()) {
+            try { await fetch('/api/panel/body-profiles/delete', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + profToken() }, body: JSON.stringify({ id: f.serverId }) }); } catch (e) {}
+          }
         }));
       });
     }
 
     document.getElementById('saveProfileBtn3').addEventListener('click', () => saveProf('profileNameInput3'));
+    document.getElementById('profileNameInput3').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveProf('profileNameInput3'); } });
+    renderProfiles();
+    syncPendingProfiles();
+    try {
+      const localName = new URLSearchParams(location.search).get('localProfile');
+      if (localName) {
+        const f = profiles.find(x => normProfName(x.name) === normProfName(localName));
+        if (f) setTimeout(() => { const b = document.querySelector('[data-lp="' + CSS.escape(f.id) + '"]'); if (b) b.click(); }, 600);
+      }
+    } catch (e) {}
 
     const modal = document.getElementById('measureGuideModal');
     const openM = () => { if(window.gfOpen)window.gfOpen(); };
@@ -5651,19 +5764,21 @@ function applyProfile(p){
  });
  /* الگوساز: فیلدهایی که الان رندر شده‌اند اعمال می‌شوند، بقیه (مثل قد آستین) هنگام رندر */
  pendingPattern={};
- if(bust!=null)pendingPattern.bust=bust;
- if(waist!=null)pendingPattern.waist=waist;
- if(hip!=null)pendingPattern.hip=hip;
- if(shoulder!=null)pendingPattern.shoulder=shoulder;
- if(sleeve!=null)pendingPattern.sleeveLen=sleeve;
+ ['neck','shoulder','frontKaror','backKaror','bust','bustDepth','bustSpan','armholeWidth','armholeCircum','frontBodiceLen','backBodiceLen','waist','hipDepth','hip','garmentLen','armCircum','sleeveLen','elbowLen','wristCircum','skirtLen','crotchDepth','waistToKnee','kneeCircum','waistToHem','inseamLen','hemCircum'].forEach(function(k){
+  if(m[k]!=null&&isFinite(Number(m[k])))pendingPattern[k]=Number(m[k]);
+ });
+ if(sleeve!=null&&pendingPattern.sleeveLen==null)pendingPattern.sleeveLen=sleeve;
+ var custName=p.customer_name||p.title||'';
+ var nameInp=document.getElementById('profileNameInput3');
+ if(nameInp&&custName)nameInp.value=custName;
  applyPatternPending();
- var grid=document.getElementById('patternParamsGrid');
+ var grid=document.getElementById('patternControlsCol')||document.getElementById('patternParamsGrid');
  if(grid&&Object.keys(pendingPattern).length){
   var obs=new MutationObserver(function(){
    applyPatternPending();
    if(!Object.keys(pendingPattern).length)obs.disconnect();
   });
-  obs.observe(grid,{childList:true});
+  obs.observe(grid,{childList:true,subtree:true});
   setTimeout(function(){obs.disconnect()},120000);
  }
  [['fixFullBust','سینه برجسته'],['fixFullBelly','شکم‌دار'],['fixSwayBack','گودی کمر']].forEach(function(pair){

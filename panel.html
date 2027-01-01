@@ -247,7 +247,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
 <label><input type="checkbox" value="بازوی پر"> بازوی پر</label>
 </div></fieldset>
 <fieldset class="pp-fieldset"><legend>دفترچهٔ مشتری</legend>
-<p class="muted" id="ppCustomerPlanNote">دفترچهٔ مشتری (نام، تماس و یادداشت مشتری) برای پلن‌های بالاتر از رایگان است.</p>
+<p class="muted" id="ppCustomerPlanNote">اسم مشتری و اندازه‌های دقیقش از الگوساز همین‌جا ثبت می‌شود؛ تماس و یادداشت مشتری برای پلن‌های بالاتر از رایگان است.</p>
 <div class="pp-formgrid">
 <label>نام مشتری<input id="ppCustomerName" type="text"></label>
 <label>تماس مشتری<input id="ppCustomerPhone" type="tel" inputmode="tel"></label>
@@ -812,9 +812,10 @@ function renderOverview(d){
  $('ppSupportId').textContent=u.id||u.phone||u.email||u.name||'—';
  /* دفترچهٔ مشتری: پلن رایگان غیرفعال */
  var free=!u.plan||u.plan==='free';
- ['ppCustomerName','ppCustomerPhone','ppCustomerNote'].forEach(function(id){$(id).disabled=free});
+ ['ppCustomerPhone','ppCustomerNote'].forEach(function(id){$(id).disabled=free});
+ $('ppCustomerName').disabled=false;
  $('ppCustomerPlanNote').textContent=free
-  ?'دفترچهٔ مشتری (نام، تماس و یادداشت مشتری) برای پلن‌های بالاتر از رایگان است؛ ارتقای اشتراک به‌زودی فعال می‌شود.'
+  ?'اسم مشتری و اندازه‌های دقیقش از الگوساز همین‌جا ثبت می‌شود؛ تماس و یادداشت مشتری برای پلن‌های بالاتر از رایگان است.'
   :'دفترچهٔ مشتری (نام، تماس و یادداشت مشتری) در پلن تو فعال است.';
  /* تنظیمات */
  if(s.fabric_width_cm!=null)$('ppFabricWidth').value=s.fabric_width_cm;
@@ -840,7 +841,8 @@ async function busy(form,fn){
  try{await fn()}finally{if(btn)btn.disabled=false}
 }
 /* ---------- پروفایل‌های اندازه ---------- */
-var MEASURE_LABELS={height:'قد',bust:'دور سینه',waist:'دور کمر',hip:'دور باسن',shoulder:'عرض سرشانه',sleeve:'قد آستین'};
+var MEASURE_LABELS={height:'قد',neck:'دور گردن',shoulder:'عرض سرشانه',frontKaror:'کارور جلو',backKaror:'کارور پشت',bust:'دور سینه',bustDepth:'قد سینه',bustSpan:'فاصله سینه',armholeWidth:'کف حلقه',armholeCircum:'دور حلقه',frontBodiceLen:'قد بالاتنه جلو',backBodiceLen:'قد بالاتنه پشت',waist:'دور کمر',hipDepth:'قد باسن',hip:'دور باسن',garmentLen:'قد لباس',armCircum:'دور بازو',sleeveLen:'قد آستین',elbowLen:'سرشانه تا آرنج',wristCircum:'دور مچ',skirtLen:'قد دامن',crotchDepth:'قد فاق',waistToKnee:'قد کمر تا زانو',kneeCircum:'دور زانو',waistToHem:'قد کمر تا دمپا',inseamLen:'قد فاق تا زمین',hemCircum:'دور دمپا'};
+var lastBodyList=[];var editingMeasurements=null;
 function measureVal(m,k){
  if(!m)return '';
  if(m[k]!=null)return m[k];
@@ -848,45 +850,72 @@ function measureVal(m,k){
  if(k==='sleeve'&&m.sleeve_len!=null)return m.sleeve_len;
  return '';
 }
+function localCustomerProfiles(){
+ try{
+  var raw=localStorage.getItem('tailoring_saved_profiles_v2');
+  var arr=raw?JSON.parse(raw):[];
+  if(!Array.isArray(arr))return [];
+  return arr.filter(function(x){return x&&x.name}).map(function(x){
+   return {id:x.serverId||('local:'+x.name),localId:x.id,title:x.name,customer_name:x.name,
+    measurements:x.measurements||(x.patSnapshot||{}),flaws:x.flaws||[],
+    pendingSync:x.pendingSync!==false&&!x.serverId,serverId:x.serverId||null};
+  });
+ }catch(e){return []}
+}
 function renderBodyProfiles(list){
+ lastBodyList=list||[];
  var box=$('ppBodyList');
- if(!list.length){box.innerHTML='<p class="muted">هنوز پروفایل اندازه‌ای نساخته‌ای.</p>';return}
- box.innerHTML=list.map(function(p){
+ if(!lastBodyList.length){box.innerHTML='<p class="muted">هنوز مشتری یا پروفایل اندازه‌ای نساخته‌ای. در الگوساز اسم مشتری را بنویس و ثبت کن تا همین‌جا بیاید.</p>';return}
+ box.innerHTML=lastBodyList.map(function(p){
   var m=p.measurements||{};
-  var parts=Object.keys(MEASURE_LABELS).filter(function(k){return measureVal(m,k)!==''})
+  var parts=Object.keys(MEASURE_LABELS).filter(function(k){return measureVal(m,k)!==''&&measureVal(m,k)!=null})
    .map(function(k){return MEASURE_LABELS[k]+': '+faNum(measureVal(m,k))+' سانت'});
   var flaws=Array.isArray(p.flaws)?p.flaws:[];
-  var cust=[p.customer_name,p.customer_phone,p.customer_note].filter(Boolean).join(' — ');
+  var cust=[p.customer_phone,p.customer_note].filter(Boolean).join(' — ');
+  var name=p.customer_name||p.title||'مشتری';
   var id=encodeURIComponent(p.id);
-  return '<article class="pp-item"><h4>'+esc(p.title||'پروفایل اندازه')+'</h4>'
+  var patternHref=p.pendingSync
+   ?'app.html?tab=pattern&localProfile='+encodeURIComponent(name)
+   :'app.html?tab=pattern&profile='+id;
+  return '<article class="pp-item"><h4>'+esc(name)+(p.pendingSync?' <span class="muted">(موقت روی همین مرورگر؛ بعد از فعال‌شدن پنل منتقل می‌شود)</span>':'')+'</h4>'
    +(parts.length?'<p>'+esc(parts.join('، '))+'</p>':'')
    +(flaws.length?'<p class="muted">تیک‌های اندامی: '+esc(flaws.join('، '))+'</p>':'')
    +(cust?'<p class="muted">مشتری: '+esc(cust)+'</p>':'')
    +'<p class="pp-actions">'
-   +'<a class="btn" href="app.html?tab=meterage&profile='+id+'">استفاده در متراژ</a>'
+   +'<a class="btn" href="'+patternHref+'">استفاده در الگوساز</a>'
+   +(p.pendingSync?'':'<a class="btn" href="app.html?tab=meterage&profile='+id+'">استفاده در متراژ</a>'
    +'<a class="btn" href="app.html?tab=tryon&profile='+id+'">استفاده در پرو مجازی</a>'
-   +'<a class="btn" href="app.html?tab=pattern&profile='+id+'">استفاده در الگوساز</a>'
-   +'<button type="button" class="btn light" data-pp-edit="'+esc(p.id)+'">ویرایش</button>'
-   +'<button type="button" class="btn pp-danger-light" data-pp-del="'+esc(p.id)+'">حذف</button>'
+   +'<button type="button" class="btn light" data-pp-edit="'+esc(p.id)+'">ویرایش</button>')
+   +'<button type="button" class="btn pp-danger-light" data-pp-del="'+esc(p.id)+'"'+(p.pendingSync?' data-pp-local="1"':'')+'>حذف</button>'
    +'</p></article>';
  }).join('');
  box.querySelectorAll('[data-pp-edit]').forEach(function(b){
   b.addEventListener('click',function(){
-   var p=list.filter(function(x){return String(x.id)===b.getAttribute('data-pp-edit')})[0];
+   var p=lastBodyList.filter(function(x){return String(x.id)===b.getAttribute('data-pp-edit')})[0];
    if(p)fillBodyForm(p);
   });
  });
  box.querySelectorAll('[data-pp-del]').forEach(function(b){
   b.addEventListener('click',async function(){
-   if(!confirm('این پروفایل اندازه حذف شود؟'))return;
+   if(!confirm('این مشتری و اندازه‌هایش حذف شود؟'))return;
+   if(b.getAttribute('data-pp-local')){
+    try{
+     var arr=JSON.parse(localStorage.getItem('tailoring_saved_profiles_v2')||'[]');
+     var name=String(b.getAttribute('data-pp-del')).replace(/^local:/,'');
+     arr=arr.filter(function(x){return x.name!==name});
+     localStorage.setItem('tailoring_saved_profiles_v2',JSON.stringify(arr));
+    }catch(e){}
+    msg('مشتری موقت حذف شد.');loadBodyProfiles();return;
+   }
    try{await api('/api/panel/body-profiles/delete','POST',{id:idVal(b.getAttribute('data-pp-del'))});
-    msg('پروفایل اندازه حذف شد.');loadBodyProfiles();
+    msg('مشتری حذف شد.');loadBodyProfiles();
    }catch(e){msg(e.message)}
   });
  });
 }
 function fillBodyForm(p){
  var m=p.measurements||{};
+ editingMeasurements=Object.assign({},m);
  $('ppBodyId').value=p.id||'';$('ppBodyTitle').value=p.title||'';
  $('ppMHeight').value=measureVal(m,'height');$('ppMBust').value=measureVal(m,'bust');
  $('ppMWaist').value=measureVal(m,'waist');$('ppMHip').value=measureVal(m,'hip');
@@ -901,16 +930,48 @@ function fillBodyForm(p){
  $('ppBodySec').scrollIntoView({behavior:'smooth'});
 }
 function resetBodyForm(){
+ editingMeasurements=null;
  $('ppBodyForm').reset();$('ppBodyId').value='';
  $('ppBodyFormTitle').textContent='پروفایل اندازهٔ تازه';
  $('ppBodySubmit').textContent='ذخیرهٔ پروفایل اندازه';
  $('ppBodyCancel').hidden=true;formMsg($('ppBodyForm'),'');
 }
+async function syncLocalCustomers(){
+ if(!token())return;
+ var arr=[];
+ try{arr=JSON.parse(localStorage.getItem('tailoring_saved_profiles_v2')||'[]')}catch(e){}
+ if(!Array.isArray(arr))return;
+ var changed=false;
+ for(var i=0;i<arr.length;i++){
+  var x=arr[i];
+  if(!x||!x.name||x.pendingSync===false)continue;
+  try{
+   var d=await api('/api/panel/body-profiles','POST',{title:x.name,customer_name:x.name,measurements:x.measurements||{},flaws:x.flaws||[]});
+   x.serverId=(d.profile&&d.profile.id)||d.id||x.serverId;
+   x.pendingSync=false;changed=true;
+  }catch(e){break}
+ }
+ if(changed){try{localStorage.setItem('tailoring_saved_profiles_v2',JSON.stringify(arr))}catch(e){}}
+}
 async function loadBodyProfiles(){
+ var local=localCustomerProfiles();
  try{
+  await syncLocalCustomers();
+  local=localCustomerProfiles();
   var d=await api('/api/panel/body-profiles','GET');
-  renderBodyProfiles(asList(d,['profiles','body_profiles','bodyProfiles']));
- }catch(e){$('ppBodyList').innerHTML='<p class="muted">'+esc(e.message)+'</p>'}
+  var server=asList(d,['profiles','body_profiles','bodyProfiles']);
+  var serverNames={};
+  server.forEach(function(sp){serverNames[String(sp.customer_name||sp.title||'').trim().toLowerCase()]=1;serverNames['id:'+sp.id]=1});
+  var pending=local.filter(function(lp){return lp.pendingSync&&!serverNames[String(lp.customer_name||'').trim().toLowerCase()]&&!(lp.serverId&&serverNames['id:'+lp.serverId])});
+  renderBodyProfiles(pending.concat(server));
+ }catch(e){
+  if(local.length){
+   renderBodyProfiles(local);
+   msg('پنل شخصی هنوز فعال نیست؛ مشتری‌های موقت همین مرورگر را می‌بینی و بعد از فعال‌شدن منتقل می‌شوند.');
+  }else{
+   $('ppBodyList').innerHTML='<p class="muted">'+esc(e.message)+'</p>';
+  }
+ }
 }
 /* ---------- آرشیو ---------- */
 function itemTitle(it,fallback){
@@ -1107,11 +1168,23 @@ function wireForms(){
    });
   var flaws=[];
   $('ppFlaws').querySelectorAll('input[type="checkbox"]:checked').forEach(function(c){flaws.push(c.value)});
+  if(editingMeasurements){
+   var merged=Object.assign({},editingMeasurements);
+   ['height','bust','waist','hip','shoulder','sleeve'].forEach(function(k){delete merged[k]});
+   measurements=Object.assign(merged,measurements);
+   if(measurements.sleeve!=null)measurements.sleeveLen=measurements.sleeve;
+  }
+  var custName=$('ppCustomerName').value.trim()||title;
   var payload={title:title,measurements:measurements,flaws:flaws,
    customer_name:$('ppCustomerName').value.trim(),
    customer_phone:$('ppCustomerPhone').value.trim(),
    customer_note:$('ppCustomerNote').value.trim()};
-  var id=$('ppBodyId').value;if(id)payload.id=isNaN(Number(id))?id:Number(id);
+  var id=$('ppBodyId').value;
+  if(!id){
+   var dup=lastBodyList.filter(function(x){return !x.pendingSync&&String(x.customer_name||x.title||'').trim().toLowerCase()===custName.toLowerCase()})[0];
+   if(dup)id=dup.id;
+  }
+  if(id)payload.id=isNaN(Number(id))?id:Number(id);
   busy(f,async function(){
    try{await api('/api/panel/body-profiles','POST',payload);
     msg('پروفایل اندازه ذخیره شد.');resetBodyForm();loadBodyProfiles();
@@ -1201,6 +1274,7 @@ async function loadOverview(full){
  }
 }
 wireForms();
+if(!token()){var __localCust=localCustomerProfiles();if(__localCust.length)renderBodyProfiles(__localCust);}
 loadOverview(true);
 })();
 </script>
@@ -1605,7 +1679,7 @@ function showPreview(){
  var app=$('ppApp');
  if(app&&!$('ppPendingBanner')){
   var b=document.createElement('div');b.id='ppPendingBanner';b.className='pp-pending';b.setAttribute('role','status');
-  b.innerHTML='<b>پنل شخصی آماده است</b><p>همه بخش‌های پنل چیده شده و بعد از نصب بک‌اند فعال می‌شود؛ تا آن موقع اطلاعاتت ذخیره یا نمایش داده نمی‌شود.</p>';
+  b.innerHTML='<b>پنل شخصی آماده است</b><p>همه بخش‌های پنل چیده شده و بعد از نصب بک‌اند فعال می‌شود؛ تا آن موقع مشتری‌هایی که در الگوساز ثبت کنی موقت روی همین مرورگر می‌مانند و بعد از فعال‌شدن به پنل منتقل می‌شوند.</p>';
   app.insertBefore(b,app.firstChild);
  }
  var err=$('ppError');if(err)err.hidden=true;
