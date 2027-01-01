@@ -1001,4 +1001,54 @@ html.dz-auth-valid #dzBottomNav .dz-bn-personal{display:flex!important}
 html:not(.dz-auth-valid) header .dz-exit-icon-only,html:not(.dz-auth-valid) header [aria-label="خروج از پنل"]{display:none!important}
 html.dz-auth-valid header .dz-exit-icon-only,html.dz-auth-valid header [aria-label="خروج از پنل"]{display:inline-flex!important;align-items:center!important;justify-content:center!important}
 </style>
+<style id="dz-cart-real-icon-20270101">
+/* سبد خرید: آیکن خطی واقعی، هم‌سبک آدمک و خونه و ماه؛ فرم شب و روز یکی، فقط رنگ متفاوت */
+#cartBtn,#cart178Open,#cartPanelBtn,[data-p178="cart"],[data-p178-go="cart"],#dzBnCart{box-shadow:0 4px 12px rgba(37,99,235,.22)!important}
+html[data-mode="dark"] #cartBtn,html[data-mode="dark"] #cart178Open,html[data-mode="dark"] #cartPanelBtn,html[data-mode="dark"] [data-p178="cart"],html[data-mode="dark"] [data-p178-go="cart"],html[data-mode="dark"] #dzBnCart{box-shadow:0 4px 14px rgba(233,196,106,.20)!important}
+.dz-cart-svg{width:20px;height:20px;flex:0 0 auto;stroke-width:1.75;vertical-align:middle}
+#cartBtn,#cart178Open,#cartPanelBtn,[data-p178="cart"],[data-p178-go="cart"]{display:inline-flex!important;align-items:center;justify-content:center;gap:4px}
+.dz-cart-count{font-size:12px;font-weight:800;line-height:1}
+</style>
+<script id="dz-cart-real-icon-js-20270101">
+(function(){
+  var SVG='<svg class="dz-cart-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>';
+  var SEL='#cartBtn,#cart178Open,#cartPanelBtn,[data-p178="cart"],[data-p178-go="cart"],#dzBnCart,button[aria-label="سبد خرید"],a[aria-label="سبد خرید"]';
+  function isBadge(el){
+    if(!el||el.nodeType!==1)return false;
+    var id=el.id||'',cls=(el.className&&el.className.baseVal!==undefined)?el.className.baseVal:(el.className||'');
+    return /badge|count/i.test(id+' '+cls);
+  }
+  function fix(el){
+    if(!el)return;
+    el.setAttribute('aria-label','سبد خرید');
+    if(!el.title)el.title='سبد خرید';
+    var badge=null,count='';
+    Array.prototype.slice.call(el.childNodes).forEach(function(n){
+      if(n.nodeType===3){
+        var t=n.textContent||'';
+        var m=t.match(/[0-9۰-۹]+/);
+        if(m&&!badge)count=t.trim();
+        n.parentNode.removeChild(n);
+      }else if(n.nodeType===1){
+        if(isBadge(n)){badge=n;}
+        else if(n.tagName&&n.tagName.toLowerCase()==='svg'&&n.classList&&n.classList.contains('dz-cart-svg')){/* keep */}
+        else{n.parentNode.removeChild(n);}
+      }
+    });
+    if(!el.querySelector('svg.dz-cart-svg')){
+      var tmp=document.createElement('span');tmp.innerHTML=SVG;
+      el.insertBefore(tmp.firstChild,el.firstChild);
+    }
+    if(badge&&badge.parentNode!==el)el.appendChild(badge);
+    if(count&&!badge&&!el.querySelector('.dz-cart-count')){
+      var c=document.createElement('span');c.className='dz-cart-count';c.textContent=count;el.appendChild(c);
+    }
+    el.dataset.dzCartReal='1';
+  }
+  function run(){document.querySelectorAll(SEL).forEach(fix);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  var t=null;
+  new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;run();},250);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();
+</script>
 </body></html>
