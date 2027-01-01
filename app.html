@@ -4093,7 +4093,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
   <h3 id="panel178Title" style="margin:0 0 12px;font-weight:900">پنل شخصی</h3>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
     <button type="button" class="p178tab" data-p178="user" style="display:none">👤 پنل شخصی</button>
-    <button type="button" class="p178tab" data-p178="cart">🛒 سبد خرید <span id="cart178Badge"></span></button>
+    <button type="button" class="p178tab" data-p178="cart" aria-label="سبد خرید" title="سبد خرید">🛒 <span id="cart178Badge"></span></button>
     <button type="button" class="p178tab" data-p178="admin">🛠 پنل مدیر</button>
   </div>
   <div id="panel178Body"></div>
@@ -4125,7 +4125,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
   function adminVisible(){try{var su=JSON.parse(localStorage.getItem('siteUser')||'null');return isAdmin()||!!read(ADMIN,null)||!!(su&&su.role==='admin')}catch(e){return isAdmin()}}
   function normPhone(v){return String(v||'').replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/[^0-9]/g,'')}
   async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
-  function badge(){var n=cart().reduce(function(a,i){return a+i.qty},0);var b=$('cart178Badge');if(b)b.textContent=n?'('+n.toLocaleString('fa-IR')+')':'';var co178=$('cart178Open');if(co178)co178.textContent='🛒 سبد خرید'+(n?' ('+n.toLocaleString('fa-IR')+')':'')}
+  function badge(){var n=cart().reduce(function(a,i){return a+i.qty},0);var b=$('cart178Badge');if(b)b.textContent=n?'('+n.toLocaleString('fa-IR')+')':'';var co178=$('cart178Open');if(co178){co178.textContent='🛒'+(n?' ('+n.toLocaleString('fa-IR')+')':'');co178.setAttribute('aria-label','سبد خرید');co178.title='سبد خرید'}}
   var view='user';
   function open(v){view=v||view;bump('panel_'+view);$('panel178').style.display='flex';render()}
   function close(){$('panel178').style.display='none'}
@@ -4143,7 +4143,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
     if(!u)return '<div class="p178card"><b>اول وارد شو.</b><p style="color:#666">برای دیدن پنل شخصی، سفارش‌ها و خرید، با دکمهٔ «ورود و عضویت» وارد شو یا عضو شو.</p><button class="p178btn" id="p178GoAuth" type="button">ورود و عضویت</button></div>';
     var mine=orders().filter(function(o){return o.contact===u.contact});
     return '<div class="p178card"><b>'+esc(u.name||'کاربر')+'</b><div style="color:#555;font-size:13px;margin-top:4px">موبایل: <span dir="ltr">'+esc(u.phone||'—')+'</span>'+(u.email?'<br>ایمیل: <span dir="ltr">'+esc(u.email)+'</span>':'')+'</div>'+
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'+(adminVisible()?'<button class="p178btn" data-p178-go="admin" type="button">🖥 پنل مدیر</button>':'')+'<button class="p178btn" data-p178-go="cart" type="button">🛒 سبد خرید من</button><button class="p178btn2" id="p178Logout" type="button">خروج از حساب</button></div></div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'+(adminVisible()?'<button class="p178btn" data-p178-go="admin" type="button">🖥 پنل مدیر</button>':'')+'<button class="p178btn" data-p178-go="cart" type="button" aria-label="سبد خرید" title="سبد خرید">🛒</button><button class="p178btn2" id="p178Logout" type="button">خروج از حساب</button></div></div>'+
       (function(){var p=read('tailoring_shipping_v1',{});function f(id,label,val,type,ph){return '<label style="display:block;font-weight:800;font-size:13px;margin-top:8px">'+label+'<input class="p178inp" id="'+id+'" type="'+(type||'text')+'" placeholder="'+(ph||label)+'" value="'+esc(val||'')+'"></label>'}
       return '<div class="p178card"><b>ویرایش اطلاعات شخصی</b><p style="color:#666;font-size:13px">اگه اسمت رو می‌خوای عوض کنی یا آدرس رو اشتباه زدی، همین‌جا درستش کن.</p>'+
       f('editName','اسم و فامیل',p.name||u.name)+f('editPhone','شماره موبایل',p.phone||u.phone,'tel','مثل 09123456789')+
@@ -4255,8 +4255,8 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
   var co178b=$('cart178Open');if(co178b)co178b.onclick=function(){open('cart')};
   // header buttons next to account
   try{var ref=$('openAuthModalBtn');
-    if(ref&&ref.parentNode){[['👤 پنل شخصی','user'],['🛒 سبد خرید','cart']].forEach(function(x){
-      var b=document.createElement('button');b.type='button';b.className='p178navbtn';b.textContent=x[0];if(x[1]==='user')b.id='personalPanelBtn';if(x[1]==='admin')b.id='adminPanelBtn';
+    if(ref&&ref.parentNode){[['👤 پنل شخصی','user'],['🛒','cart']].forEach(function(x){
+      var b=document.createElement('button');b.type='button';b.className='p178navbtn';b.textContent=x[0];if(x[1]==='user')b.id='personalPanelBtn';if(x[1]==='cart'){b.id='cartPanelBtn';b.setAttribute('aria-label','سبد خرید');b.title='سبد خرید';b.classList.add('dz-blue-shadow')}if(x[1]==='admin')b.id='adminPanelBtn';
       b.onclick=function(){open(x[1])};ref.parentNode.insertBefore(b,ref);});
       var syncPersonal=function(){var b=$('personalPanelBtn');if(b)b.style.display=me()?'':'none';
         var showAdm=adminVisible();
@@ -4590,7 +4590,7 @@ header a:has(>span),header .brand{box-shadow:none!important;text-shadow:none!imp
 <style>html body header.ios-header,html body header.ios-header *,html body header.ios-header *:hover,html body #patternProjectBanner.ios-card,html body #patternProjectBanner *,html body #patternProjectBanner *:hover,html body .ios-card:has(#tryonGarmentDrop),html body #tryonGarmentDrop,html body #tryonGarmentDrop *,html body #tryonGarmentDrop *:hover{box-shadow:none!important;filter:none!important;text-shadow:none!important;transform:none!important}</style>
 <style>#dzLogoIcon{box-shadow:0 8px 18px -4px rgba(37,99,235,.55),0 3px 8px -2px rgba(37,99,235,.40)!important}</style>
 <style>#dayNightToggleBtn{box-shadow:0 8px 18px -4px rgba(0,0,0,.45),0 3px 8px -2px rgba(0,0,0,.35)!important}</style>
-<style>html body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rgba(37,99,235,.45),0 3px 8px -2px rgba(37,99,235,.35)!important}</style><script>(function(){function f(){document.querySelectorAll("header button,header a").forEach(function(e){if(/خروج از پنل|پنل شخصی|سبد خرید|پنل مدیر/.test(e.textContent))e.classList.add("dz-blue-shadow")})}f();setInterval(f,1500)})();</script>
+<style>html body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rgba(37,99,235,.45),0 3px 8px -2px rgba(37,99,235,.35)!important}</style><script>(function(){function f(){document.querySelectorAll("header button,header a").forEach(function(e){if(/خروج از پنل|پنل شخصی|سبد خرید|پنل مدیر/.test(e.textContent+" "+(e.getAttribute("aria-label")||"")))e.classList.add("dz-blue-shadow")})}f();setInterval(f,1500)})();</script>
 <style>button,a,[role="button"],.ios-pill{transition:transform .18s cubic-bezier(.34,1.56,.64,1)!important}button:hover,a:hover,[role="button"]:hover,.ios-pill:hover{transform:translateY(-1px) scale(1.04)!important}button:active,a:active,[role="button"]:active{transform:scale(.98)!important}</style>
 
 <style id="dz-shadow-stage3">
