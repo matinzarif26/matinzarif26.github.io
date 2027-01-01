@@ -5769,5 +5769,12 @@ window.addEventListener('storage',function(e){if(!e||e.key==='authToken')check()
 document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
 })();
 </script>
+<style id="dz-daily-debug-20270101">
+/* دیباگ روزانه ۱ ژانویه ۲۰۲۷: دکمه‌های راهنما روی هم نیفتند، نام دوزیار در شب طلایی، دکمه غیرفعال فعال‌نما نباشد */
+#gfPrev,#gfNext{position:relative!important;flex:0 0 38px!important;width:38px!important;height:38px!important;min-width:38px!important;transform:none!important;cursor:pointer}
+#gfPrev:hover,#gfNext:hover{transform:none!important}
+html[data-mode="dark"] header .text-ink{color:#E9C46A!important}
+button:disabled{opacity:.45!important;cursor:not-allowed!important;filter:grayscale(.35)}
+</style>
 </body>
 </html>
