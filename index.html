@@ -1114,56 +1114,96 @@ html[data-mode="dark"] .dz-cart-badge{background:#E9C46A!important;color:#1A1200
 </script>
 
 <style id="dz-pelak-gemini-20270101">
-/* dz-pelak-gemini-20270101 */
-@font-face{font-family:PelakFA;src:url("assets/vendor/fonts/webfonts/PelakFA-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:PelakFA;src:url("assets/vendor/fonts/webfonts/PelakFA-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:PelakFA;src:url("assets/vendor/fonts/webfonts/PelakFA-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:PelakFA;src:url("assets/vendor/fonts/webfonts/PelakFA-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+/* dz-pelak-gemini-20270101 v2 */
+@font-face{font-family:PelakFA;src:url("assets/vendor/fonts/webfonts/PelakFA-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:PelakFA;src:url("assets/vendor/fonts/webfonts/PelakFA-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:PelakFA;src:url("assets/vendor/fonts/webfonts/PelakFA-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:PelakFA;src:url("assets/vendor/fonts/webfonts/PelakFA-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
 html,body,input,select,button,textarea{font-family:PelakFA,Tahoma,"Segoe UI","Noto Sans Arabic",Arial,sans-serif!important;font-synthesis:none!important;font-variant-numeric:tabular-nums!important}
-html[data-mode="dark"] body{-webkit-font-smoothing:antialiased!important}
+body{font-size:14px!important;line-height:1.75!important;font-weight:400!important}
+html[data-mode="dark"] body{-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important}
 /* hero + headings */
-.hero h1,.dz-mp-hero h1,.page-hero h1,h1{font-size:26px!important;line-height:1.35!important;font-weight:800!important}
+.hero h1,.dz-mp-hero h1,.page-hero h1,h1{font-size:26px!important;line-height:1.4!important;font-weight:800!important}
 .lead,.dz-mp-sub,.hero p,.page-hero p{font-size:14px!important;line-height:1.8!important;font-weight:400!important}
-.dz-mp-label,.dz-tool-label{font-size:11px!important;line-height:1.3!important;font-weight:500!important}
+.dz-mp-label{font-size:11px!important;line-height:1.3!important;font-weight:500!important}
+.dz-tool-label{font-size:11px!important;line-height:1.3!important;font-weight:500!important}
 h2,.dz-mp h2{font-size:20px!important;line-height:1.4!important;font-weight:700!important}
-h3,.dz-mp h3,.card h3,.pp-card h3{font-size:15px!important;line-height:1.5!important;font-weight:700!important}
+h3,.dz-mp h3,.card h3,.pp-card h3{font-size:15px!important;line-height:1.4!important;font-weight:700!important}
 .dz-mp-card p,.dz-tool-card p,.card p,.pp-card p,.dz-mp-faq p,.dz-mp-points li,.dz-mp-step p{font-size:13.5px!important;line-height:1.8!important;font-weight:400!important}
 .dz-mp-faq summary,.dz-mp-faq button,.faq-q{font-size:14px!important;line-height:1.6!important;font-weight:500!important}
 .dz-mp-faq details[open] summary,.dz-mp-faq .open summary,.dz-mp-faq [aria-expanded="true"]{font-weight:700!important}
 .dz-mp-num,.dz-mp-stat b,.dz-mp-big,.pp-quota-num{font-size:28px!important;line-height:1.15!important;font-weight:800!important;font-variant-numeric:tabular-nums!important}
-.dz-mp-plans h3,.dz-mp-plan-name,.plan-name{font-size:17px!important;font-weight:700!important}
-.dz-mp-price,.price{font-size:22px!important;font-weight:800!important;font-variant-numeric:tabular-nums!important}
-.dz-mp-final h2,.dz-mp-final .dz-mp-big{font-size:22px!important;line-height:1.35!important;font-weight:800!important}
+.dz-mp-plans h3,.dz-mp-plan-name,.plan-name{font-size:17px!important;line-height:1.4!important;font-weight:700!important}
+.dz-mp-price,.price{font-size:22px!important;line-height:1.2!important;font-weight:800!important;font-variant-numeric:tabular-nums!important}
+.dz-mp-final h2,.dz-mp-final .dz-mp-big{font-size:22px!important;line-height:1.4!important;font-weight:800!important}
 /* panels + tabs */
 .p178tab,.ios-seg-btn,[role="tab"]{font-size:12px!important;line-height:1.2!important;font-weight:500!important}
 .p178tab.active,.ios-seg-btn.active,[role="tab"][aria-selected="true"],[role="tab"].active{font-weight:700!important}
-.pp-sec>h2,.pp-card>h2,.panel-title{font-size:16px!important;font-weight:700!important}
-label,.field label,.pp-fieldset label,.dz-tool-label{font-size:12.5px!important;line-height:1.5!important;font-weight:500!important}
-input,select,textarea{font-size:16px!important;font-weight:400!important;font-variant-numeric:tabular-nums!important}
-output,.slider-val,[id$="Val"],[id$="Num"]{font-size:13px!important;font-weight:700!important;font-variant-numeric:tabular-nums!important}
+.pp-sec>h2,.pp-card>h2,.panel-title{font-size:16px!important;line-height:1.4!important;font-weight:700!important}
+label,.field label,.pp-fieldset label{font-size:12.5px!important;line-height:1.5!important;font-weight:500!important}
+input,select,textarea{font-size:16px!important;line-height:1.5!important;font-weight:400!important;font-variant-numeric:tabular-nums!important}
+output,.slider-val,#aiResWidthVal,#aiWidthVal,#aiWidthNum{font-size:13px!important;line-height:1.2!important;font-weight:700!important;font-variant-numeric:tabular-nums!important}
 #aiResRange,#quickRefRangeBadge,.meterage-result{font-size:22px!important;line-height:1.2!important;font-weight:800!important;font-variant-numeric:tabular-nums!important}
 .muted,.note,.dz-mp-muted,.dz-mp-note,.dz-tool-note,.pp-empty{font-size:12px!important;line-height:1.7!important;font-weight:400!important}
+.card .muted,.dz-mp-card .muted,.dz-tool-card .muted,.pp-card .muted,.hero .muted,.dz-mp-hero .muted,.page-hero .muted,.modal-box .muted,.pp-sec .muted,.panel .muted{font-size:12px!important;line-height:1.7!important;font-weight:400!important}
 /* header + bottom nav */
-.logo,.brand{font-size:15px!important;font-weight:800!important}
-.nav a,.menu a,header nav a{font-size:13.5px!important;font-weight:500!important}
-.dz-bn a,.dz-bottom-nav a,[class*="bottom-nav"] a{font-size:11px!important;font-weight:500!important}
+.logo,.brand{font-size:15px!important;line-height:1.2!important;font-weight:800!important}
+.nav a,.menu a,header nav a{font-size:13.5px!important;line-height:1.2!important;font-weight:500!important}
+.dz-bn a,.dz-bottom-nav a,[class*="bottom-nav"] a{font-size:11px!important;line-height:1.2!important;font-weight:500!important}
 .dz-bn a.active,.dz-bottom-nav a.active,[class*="bottom-nav"] a.active{font-weight:700!important}
 /* buttons chips badges */
 .btn,.primary-btn,.dz-mp-btn,button[type="submit"]{font-size:14px!important;line-height:1.2!important;font-weight:700!important}
-.btn.light,.dz-mp-ghost,.dz-mp-chip,.chip,.ios-pill{font-size:12.5px!important;font-weight:500!important}
-.pill,.badge,.dz-mp-pop,[class*="badge"]{font-size:11px!important;font-weight:500!important}
-.dz-cart-badge,.dz-bn-badge,#cart178Badge{font-size:10.5px!important;line-height:1!important;font-weight:700!important;font-variant-numeric:tabular-nums!important}
+.btn.light,.btn.secondary,.dz-mp-ghost,.dz-mp-chip,.chip,.ios-pill{font-size:13px!important;line-height:1.2!important;font-weight:500!important}
+.pill,.badge,.dz-mp-pop,.ui-depth-badge,[data-plan-badge]{font-size:11px!important;line-height:1.2!important;font-weight:500!important}
+.dz-cart-badge,.dz-bn-badge,#cart178Badge{font-size:10.5px!important;line-height:1.2!important;font-weight:700!important;font-variant-numeric:tabular-nums!important}
 /* login */
-.modal-box h2,.modal-box h3,#authTitle177,#authModalTitle{font-size:18px!important;font-weight:700!important}
-.modal-box p,.modal-box .muted,#authSub177{font-size:13px!important;font-weight:400!important}
+.modal-box h2,.modal-box h3,#authTitle177,#authModalTitle{font-size:18px!important;line-height:1.4!important;font-weight:700!important}
+.modal-box p,#authSub177{font-size:13px!important;line-height:1.7!important;font-weight:400!important}
 /* guide */
-#gfCount{font-size:12px!important;font-weight:700!important;font-variant-numeric:tabular-nums!important}
-#gfTitle{font-size:16px!important;font-weight:700!important}
+#gfCount{font-size:12px!important;line-height:1.2!important;font-weight:700!important;font-variant-numeric:tabular-nums!important}
+#gfTitle{font-size:16px!important;line-height:1.4!important;font-weight:700!important}
 #gfDesc,#gfSteps,#gfTip,#gfMistake,#gfUse,#gfWhere{font-size:13px!important;line-height:1.75!important;font-weight:400!important}
 /* footer */
-.foot h3,.foot h4,footer h3,footer h4{font-size:13px!important;font-weight:700!important}
-.foot a,.foot p,footer a,footer p{font-size:12px!important;line-height:1.7!important;font-weight:400!important}
-@media (min-width:641px){
+.foot h3,.foot h4,footer h3,footer h4{font-size:13px!important;line-height:1.4!important;font-weight:700!important}
+.foot a,footer a{font-size:13px!important;line-height:1.7!important;font-weight:400!important}
+.foot p,footer p{font-size:12px!important;line-height:1.7!important;font-weight:400!important}
+.foot small,footer small,.copyright,.foot .copyright,footer .copyright{font-size:11.5px!important;line-height:1.6!important;font-weight:400!important}
+@media (min-width:641px) and (max-width:1023px){
+.hero h1,.dz-mp-hero h1,.page-hero h1,h1{font-size:32px!important}
+.lead,.dz-mp-sub,.hero p,.page-hero p{font-size:15px!important}
+.dz-mp-label,.dz-tool-label{font-size:12px!important}
+h2,.dz-mp h2{font-size:24px!important}
+h3,.dz-mp h3,.card h3,.pp-card h3{font-size:16px!important}
+.dz-mp-card p,.dz-tool-card p,.card p,.pp-card p,.dz-mp-faq p,.dz-mp-points li,.dz-mp-step p{font-size:14px!important}
+.dz-mp-faq summary,.dz-mp-faq button,.faq-q{font-size:14.5px!important}
+.dz-mp-num,.dz-mp-stat b,.dz-mp-big,.pp-quota-num{font-size:32px!important}
+.dz-mp-plans h3,.dz-mp-plan-name,.plan-name{font-size:18px!important}
+.dz-mp-price,.price{font-size:24px!important}
+.dz-mp-final h2,.dz-mp-final .dz-mp-big{font-size:26px!important}
+.p178tab,.ios-seg-btn,[role="tab"]{font-size:13px!important}
+.pp-sec>h2,.pp-card>h2,.panel-title{font-size:17px!important}
+label,.field label,.pp-fieldset label{font-size:13px!important}
+input,select,textarea{font-size:14px!important}
+output,.slider-val,#aiResWidthVal,#aiWidthVal,#aiWidthNum{font-size:13.5px!important}
+#aiResRange,#quickRefRangeBadge,.meterage-result{font-size:25px!important}
+.muted,.note,.dz-mp-muted,.dz-mp-note,.dz-tool-note,.pp-empty{font-size:12.5px!important}
+.card .muted,.dz-mp-card .muted,.dz-tool-card .muted,.pp-card .muted,.hero .muted,.dz-mp-hero .muted,.page-hero .muted,.modal-box .muted,.pp-sec .muted,.panel .muted{font-size:12.5px!important}
+.logo,.brand{font-size:16px!important}
+.btn,.primary-btn,.dz-mp-btn,button[type="submit"]{font-size:14px!important}
+.btn.light,.btn.secondary,.dz-mp-ghost,.dz-mp-chip,.chip,.ios-pill{font-size:13.5px!important}
+.pill,.badge,.dz-mp-pop,.ui-depth-badge,[data-plan-badge]{font-size:11.5px!important}
+.dz-cart-badge,.dz-bn-badge,#cart178Badge{font-size:11px!important}
+.modal-box h2,.modal-box h3,#authTitle177,#authModalTitle{font-size:19px!important}
+.modal-box p,#authSub177{font-size:13.5px!important}
+#gfCount{font-size:12.5px!important}
+#gfTitle{font-size:17px!important}
+#gfDesc,#gfSteps,#gfTip,#gfMistake,#gfUse,#gfWhere{font-size:13.5px!important}
+.foot h3,.foot h4,footer h3,footer h4{font-size:13.5px!important}
+.foot a,footer a{font-size:13.5px!important}
+.foot p,footer p{font-size:12.5px!important}
+.foot small,footer small,.copyright,.foot .copyright,footer .copyright{font-size:12px!important}
+}
+@media (min-width:1024px){
 .hero h1,.dz-mp-hero h1,.page-hero h1,h1{font-size:40px!important}
 .lead,.dz-mp-sub,.hero p,.page-hero p{font-size:16px!important}
 .dz-mp-label,.dz-tool-label{font-size:12px!important}
@@ -1179,20 +1219,23 @@ h3,.dz-mp h3,.card h3,.pp-card h3{font-size:17px!important}
 .pp-sec>h2,.pp-card>h2,.panel-title{font-size:18px!important}
 label,.field label,.pp-fieldset label{font-size:13px!important}
 input,select,textarea{font-size:14px!important}
-output,.slider-val,[id$="Val"],[id$="Num"]{font-size:14px!important}
+output,.slider-val,#aiResWidthVal,#aiWidthVal,#aiWidthNum{font-size:14px!important}
 #aiResRange,#quickRefRangeBadge,.meterage-result{font-size:28px!important}
 .muted,.note,.dz-mp-muted,.dz-mp-note,.dz-tool-note,.pp-empty{font-size:12.5px!important}
+.card .muted,.dz-mp-card .muted,.dz-tool-card .muted,.pp-card .muted,.hero .muted,.dz-mp-hero .muted,.page-hero .muted,.modal-box .muted,.pp-sec .muted,.panel .muted{font-size:12.5px!important}
 .logo,.brand{font-size:17px!important}
 .btn,.primary-btn,.dz-mp-btn,button[type="submit"]{font-size:14.5px!important}
-.btn.light,.dz-mp-ghost,.dz-mp-chip,.chip,.ios-pill{font-size:13px!important}
-.pill,.badge,.dz-mp-pop,[class*="badge"]{font-size:11.5px!important}
+.btn.light,.btn.secondary,.dz-mp-ghost,.dz-mp-chip,.chip,.ios-pill{font-size:13.5px!important}
+.pill,.badge,.dz-mp-pop,.ui-depth-badge,[data-plan-badge]{font-size:11.5px!important}
 .dz-cart-badge,.dz-bn-badge,#cart178Badge{font-size:11px!important}
 .modal-box h2,.modal-box h3,#authTitle177,#authModalTitle{font-size:20px!important}
-.modal-box p,.modal-box .muted,#authSub177{font-size:13.5px!important}
+.modal-box p,#authSub177{font-size:13.5px!important}
 #gfCount{font-size:13px!important}
 #gfTitle{font-size:18px!important}
 #gfDesc,#gfSteps,#gfTip,#gfMistake,#gfUse,#gfWhere{font-size:14px!important}
 .foot h3,.foot h4,footer h3,footer h4{font-size:13.5px!important}
-.foot a,.foot p,footer a,footer p{font-size:13px!important}
+.foot a,footer a{font-size:13.5px!important}
+.foot p,footer p{font-size:13px!important}
+.foot small,footer small,.copyright,.foot .copyright,footer .copyright{font-size:12px!important}
 }
 </style></body></html>
