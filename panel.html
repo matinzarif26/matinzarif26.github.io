@@ -1434,4 +1434,9 @@ html:not(.dz-auth-valid) header .dz-header-personal,html:not(.dz-auth-valid) #pe
 html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;align-items:center;justify-content:center}
 html.dz-auth-valid #dzBottomNav .dz-bn-personal{display:flex!important}
 </style>
+<style id="dz-exit-visibility-20270101">
+/* خروج فقط بعد از ورود معتبر؛ پیش از ورود ماه و آدمک و سبد می‌مانند */
+html:not(.dz-auth-valid) header .dz-exit-icon-only,html:not(.dz-auth-valid) header [aria-label="خروج از پنل"]{display:none!important}
+html.dz-auth-valid header .dz-exit-icon-only,html.dz-auth-valid header [aria-label="خروج از پنل"]{display:inline-flex!important;align-items:center!important;justify-content:center!important}
+</style>
 </body></html>
