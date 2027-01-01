@@ -177,6 +177,40 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
 <div class="dz-mp-card"><h3>نگهداری ۳۰ روزه</h3><p>عکس‌های پرو حداکثر ۳۰ روز نگه داشته می‌شوند. <a href="privacy.html">حریم خصوصی</a></p></div>
 </div></section>
 
+
+<section id="free-tools">
+<div class="dz-mp-center"><span class="dz-mp-label">ابزارهای رایگان</span><h2>ابزارهای رایگان <span class="dz-mp-grad">خیاطی و الگوسازی</span></h2>
+<p class="dz-mp-sub dz-mp-narrow">ماشین‌حساب، راهنما و تست چاپ برای خیاط و طراح؛ همه رایگان و بدون ثبت‌نام.</p></div>
+<div class="dz-tools-grid">
+<div class="dz-mp-card dz-tool-card"><span class="dz-mp-label">ماشین‌حساب</span><h3>ماشین‌حساب متراژ پارچه</h3><p>برای مدل و سایزت حساب کن چقدر پارچه لازم داری؛ عرض پارچه، آبرفت و حاشیه هم در نظر گرفته می‌شود.</p><a class="dz-mp-btn" href="app.html?tab=meterage">حساب کردن متراژ</a></div>
+
+<div class="dz-mp-card dz-tool-card"><span class="dz-mp-label">تبدیل سایز</span><h3>تبدیل سایز زنانه</h3><p>سایز ایران/اروپا را انتخاب کن تا معادل آمریکا، انگلیس، فرانسه، ایتالیا و ژاپن و اندازه‌های تقریبی بدن را ببینی.</p>
+<label class="dz-tool-label" for="dzSizeSelect">سایز ایران / اروپا</label>
+<select id="dzSizeSelect" class="dz-tool-select" onchange="dzConvertSize(this.value)">
+<option value="34">۳۴</option><option value="36">۳۶</option><option value="38">۳۸</option><option value="40">۴۰</option><option value="42" selected>۴۲</option><option value="44">۴۴</option><option value="46">۴۶</option><option value="48">۴۸</option><option value="50">۵۰</option><option value="52">۵۲</option>
+</select>
+<div id="dzSizeResult" class="dz-size-result" aria-live="polite"></div>
+<p class="dz-tool-note">این تبدیل و اندازه‌ها تقریبی‌اند و بین برندها فرق می‌کنند؛ برای الگو همیشه اندازه واقعی بدن ملاک است.</p></div>
+
+<div class="dz-mp-card dz-tool-card"><span class="dz-mp-label">چاپ الگو</span><h3>تست کالیبراسیون چاپگر</h3><p>قبل از چاپ الگو، این مربع را چاپ کن و با خط‌کش اندازه بگیر؛ هر ضلعش باید دقیقاً ۱۰ سانتی‌متر باشد. اگر نبود، در تنظیمات چاپ مقیاس را روی ۱۰۰٪ بگذار و «Fit to page» را خاموش کن.</p>
+<div id="dzCalPrint" class="dz-cal-wrap"><div class="dz-cal-square"><span>۱۰ × ۱۰ سانتی‌متر</span></div><p class="dz-cal-caption">تست کالیبراسیون چاپگر دوزیار — هر ضلع مربع باید ۱۰ سانتی‌متر باشد.</p></div>
+<button type="button" class="dz-mp-btn" onclick="dzPrintCalibration()">چاپ مربع تست</button></div>
+
+<div class="dz-mp-card dz-tool-card"><span class="dz-mp-label">به‌زودی</span><h3>تبدیل DXF به PDF</h3><p>تبدیل فایل DXF الگو به صفحه‌های A4 در اندازه واقعی، بدون آپلود فایل روی سرور.</p><button type="button" class="dz-mp-btn dz-mp-ghost" disabled aria-disabled="true">به‌زودی</button>
+<p class="dz-tool-note">این ابزار هنوز آماده نیست؛ وقتی واقعاً در مرورگر درست کار کند فعال می‌شود.</p></div>
+
+<div class="dz-mp-card dz-tool-card dz-tool-wide"><span class="dz-mp-label">راهنما</span><h3>راهنمای علامت‌های شست‌وشو</h3><p>معنی علامت‌های اصلی روی برچسب لباس؛ قبل از شستن، سفید کردن، خشک کردن و اتو کشیدن یک نگاه بینداز.</p>
+<div class="dz-laundry">
+<div><h4>شست‌وشو</h4><ul><li><b>حوض آب با عدد ۳۰ یا ۴۰</b> — شست‌وشو با حداکثر همان دما</li><li><b>حوض آب با دست</b> — فقط شست‌وشو با دست</li><li><b>حوض آب با ضربدر</b> — شسته نشود</li><li><b>خط زیر حوض</b> — برنامه ملایم</li></ul></div>
+<div><h4>سفیدکننده</h4><ul><li><b>مثلث خالی</b> — سفیدکننده مجاز است</li><li><b>مثلث خط‌دار</b> — فقط سفیدکننده اکسیژنه</li><li><b>مثلث با ضربدر</b> — سفیدکننده ممنوع</li></ul></div>
+<div><h4>خشک‌کردن</h4><ul><li><b>مربع با دایره</b> — خشک‌کن مجاز است</li><li><b>یک نقطه در دایره</b> — حرارت کم</li><li><b>دو نقطه در دایره</b> — حرارت متوسط</li><li><b>مربع با خط افقی</b> — پهن و صاف خشک شود</li><li><b>مربع با خط عمودی</b> — آویزان خشک شود</li><li><b>ضربدر روی مربع و دایره</b> — خشک‌کن ممنوع</li></ul></div>
+<div><h4>اتو</h4><ul><li><b>اتو با یک نقطه</b> — حرارت کم</li><li><b>اتو با دو نقطه</b> — حرارت متوسط</li><li><b>اتو با سه نقطه</b> — حرارت زیاد</li><li><b>اتو با ضربدر</b> — اتو نشود</li></ul></div>
+<div><h4>خشک‌شویی</h4><ul><li><b>دایره</b> — خشک‌شویی مجاز است</li><li><b>دایره با P یا F</b> — نوع حلال خشک‌شویی را مشخص می‌کند</li><li><b>دایره با ضربدر</b> — خشک‌شویی نشود</li></ul></div>
+</div></div>
+</div>
+<p class="dz-mp-note dz-mp-center">ابزارهای بیشتری در راه است.</p>
+</section>
+
 <section id="subscriptions">
 <div class="dz-mp-center"><span class="dz-mp-label">اشتراک‌ها</span><h2>از رایگان <span class="dz-mp-grad">شروع کن</span></h2>
 <p class="dz-mp-sub dz-mp-narrow">درگاه پرداخت هنوز وصل نشده و پرداختی فعال نیست؛ پلن‌های بالاتر با برچسب «به‌زودی» مشخص‌اند.</p></div>
@@ -708,4 +742,43 @@ html[data-mode="dark"] .dz-mp-chip.dz-mp-on{color:#241a05}
 .dz-mp-final{text-align:center;border-radius:36px;padding-inline:22px!important;background:radial-gradient(800px 420px at 50% 0,var(--mp-bg1),transparent 65%),linear-gradient(180deg,transparent,var(--mp-card2))}
 @media(max-width:860px){.dz-mp section{padding:58px 0}.dz-mp-split,.dz-mp-compare,.dz-mp-mock-in{grid-template-columns:1fr}.dz-mp-cards{grid-template-columns:1fr}.dz-mp-steps{grid-template-columns:1fr 1fr}.dz-mp-sample{grid-template-columns:1fr}.dz-mp-arrow{transform:rotate(-90deg);text-align:center}}
 @media(max-width:480px){.dz-mp-steps{grid-template-columns:1fr}.dz-mp-hero{padding-top:58px!important}.dz-mp-btn{width:100%}.dz-mp-actions{gap:10px}}
-</style></body></html>
+</style>
+<style id="dz-free-tools-20270101">
+/* فقط بخش ابزارهای رایگان در توضیحات پایین صفحه اول */
+.dz-tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.dz-tool-card{display:flex;flex-direction:column;align-items:flex-start}
+.dz-tool-card .dz-mp-btn{margin-top:auto}
+.dz-tool-card button[disabled]{opacity:.55;cursor:not-allowed}
+.dz-tool-wide{grid-column:1/-1}
+.dz-tool-label{font-weight:800;margin:8px 0}
+.dz-tool-select{font:inherit;font-weight:800;color:var(--mp-ink);background:var(--mp-card);border:1px solid var(--mp-line);border-radius:999px;padding:12px 22px;min-height:48px;margin-bottom:16px}
+.dz-size-result{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-bottom:14px}
+.dz-size-cell{border:1px solid var(--mp-line);border-radius:16px;padding:12px;text-align:center;background:var(--mp-card2)}
+.dz-size-cell b{display:block;font-size:22px;color:var(--mp-accent)}
+.dz-size-cell span{color:var(--mp-muted);font-size:13px}
+.dz-tool-note{font-size:14px}
+.dz-cal-wrap{margin:8px auto 20px;text-align:center}
+.dz-cal-square{width:10cm;height:10cm;max-width:100%;aspect-ratio:1;border:2px solid var(--mp-accent);display:flex;align-items:center;justify-content:center;margin-inline:auto;color:var(--mp-accent);font-weight:900;background:var(--mp-card)}
+.dz-cal-caption{color:var(--mp-muted);font-size:13px}
+.dz-laundry{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;width:100%;margin-top:10px}
+.dz-laundry h4{margin:0 0 8px;color:var(--mp-accent)}
+.dz-laundry ul{margin:0;padding-inline-start:18px}
+.dz-laundry li{color:var(--mp-muted);line-height:1.9;margin-bottom:6px}
+.dz-laundry b{color:var(--mp-ink)}
+@media(max-width:860px){.dz-tools-grid{grid-template-columns:1fr}.dz-size-result{grid-template-columns:repeat(2,1fr)}}
+@media print{
+body.dz-printing-calibration *{visibility:hidden!important}
+body.dz-printing-calibration #dzCalPrint,body.dz-printing-calibration #dzCalPrint *{visibility:visible!important}
+body.dz-printing-calibration #dzCalPrint{position:absolute;top:1cm;right:1cm;margin:0}
+body.dz-printing-calibration .dz-cal-square{width:10cm!important;height:10cm!important;max-width:none;border:2px solid #000;color:#000;background:#fff}
+body.dz-printing-calibration .dz-cal-caption{color:#000}
+}
+</style>
+<script id="dz-free-tools-script-20270101">
+var DZ_SIZES={'34':[2,6,36,40,7,80,62,88],'36':[4,8,38,42,9,84,66,92],'38':[6,10,40,44,11,88,70,96],'40':[8,12,42,46,13,92,74,100],'42':[10,14,44,48,15,96,78,104],'44':[12,16,46,50,17,100,82,108],'46':[14,18,48,52,19,104,86,112],'48':[16,20,50,54,21,108,90,116],'50':[18,22,52,56,23,112,94,120],'52':[20,24,54,58,25,116,98,124]};
+function dzFa(n){return String(n).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
+function dzConvertSize(eu){var r=DZ_SIZES[eu];if(!r)return;var labels=['آمریکا','انگلیس','فرانسه','ایتالیا','ژاپن','دور سینه تقریبی','دور کمر تقریبی','دور باسن تقریبی'];var html='';for(var i=0;i<r.length;i++){var v=i>4?dzFa(r[i])+' سانتی‌متر':dzFa(r[i]);html+='<div class="dz-size-cell"><b>'+v+'</b><span>'+labels[i]+'</span></div>'}document.getElementById('dzSizeResult').innerHTML=html}
+function dzPrintCalibration(){document.body.classList.add('dz-printing-calibration');window.print();setTimeout(function(){document.body.classList.remove('dz-printing-calibration')},300)}
+dzConvertSize('42');
+</script>
+</body></html>
