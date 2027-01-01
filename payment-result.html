@@ -666,4 +666,17 @@ h1{line-height:1.4}h2{line-height:1.45}
 })();
 </script>
 
+<style id="dz-theme-contrast-20270101">
+/* روز آبی‌وسفید: هیچ طلایی و کرم در لبه‌ها و پس‌زمینه نماند */
+html:not([data-mode="dark"]) .dz-decor{background:#0A84FF!important;opacity:.13!important}
+html:not([data-mode="dark"]) body{background:#F5F5F7!important}
+html:not([data-mode="dark"]) input[type=checkbox],html:not([data-mode="dark"]) input[type=radio]{accent-color:#0071E3!important}
+/* شب مشکی‌وطلایی: نوشته روی دکمه طلایی خوانا و پرکنتراست */
+html[data-mode="dark"] .dz-mp-btn,html[data-mode="dark"] .dz-mp-final .dz-mp-btn,html[data-mode="dark"] .btn.gold{color:#1A1200!important;-webkit-text-fill-color:#1A1200!important;font-weight:900}
+html[data-mode="dark"] .dz-decor{background:#E9C46A!important}
+/* پنل شخصی فقط بعد از ورود معتبر؛ پیش از ورود در هدر و نوار پایین دیده نشود */
+html:not(.dz-auth-valid) header .dz-header-personal,html:not(.dz-auth-valid) #personalPanelBtn,html:not(.dz-auth-valid) #dzBottomNav .dz-bn-personal,html:not(.dz-auth-valid) a[href="panel.html"],html:not(.dz-auth-valid) a[href="./panel.html"],html:not(.dz-auth-valid) a[href$="/panel.html"]{display:none!important}
+html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;align-items:center;justify-content:center}
+html.dz-auth-valid #dzBottomNav .dz-bn-personal{display:flex!important}
+</style>
 </body></html>
