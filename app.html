@@ -5857,5 +5857,23 @@ header .logo{flex:0 1 auto;min-width:0;white-space:nowrap}
   var dzT=null; new MutationObserver(function(){if(dzT)return; dzT=setTimeout(function(){dzT=null;run();},300);}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+<style id="dz-guide-close-overlap-20270101">
+/* ضربدر راهنما گوشه بالا سمت چپ؛ قبلی و بعدی با فاصله روشن از آن، بدون هم‌پوشانی در گوشی و کامپیوتر */
+#guideFa>div{position:relative!important}
+#guideFa>div>div:first-child{box-sizing:border-box!important;min-height:72px!important;padding-top:14px!important;padding-bottom:14px!important;padding-right:20px!important;padding-left:104px!important;position:static!important;transform:none!important}
+#guideFa>div>div:first-child>div{position:static!important;transform:none!important}
+#guideFa>div>div:first-child>div:last-child{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:nowrap!important;flex:0 0 auto!important;margin-left:12px!important}
+#gfClose{position:absolute!important;top:14px!important;left:14px!important;right:auto!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;transform:none!important;z-index:10!important;pointer-events:auto!important;visibility:visible!important;cursor:pointer!important;background:#fff!important;color:#0071E3!important;border:1px solid #0071E3!important;box-shadow:none!important}
+#gfPrev,#gfNext{position:static!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;transform:none!important;pointer-events:auto!important;visibility:visible!important;cursor:pointer!important;background:#fff!important;color:#0071E3!important;border:1px solid #0071E3!important;box-shadow:none!important}
+#gfClose:hover,#gfClose:active,#gfPrev:hover,#gfPrev:active,#gfNext:hover,#gfNext:active{transform:none!important}
+#gfPrev:disabled,#gfNext:disabled{opacity:.35!important;cursor:not-allowed!important}
+html[data-mode="dark"] #gfPrev,html[data-mode="dark"] #gfNext,html[data-mode="dark"] #gfClose{background:#111!important;color:#E9C46A!important;border-color:#E9C46A!important}
+@media (max-width:640px){
+#guideFa{padding:10px!important}
+#guideFa>div>div:first-child{padding-left:100px!important;padding-right:14px!important}
+#guideFa>div>div:first-child>div:last-child{margin-left:8px!important}
+#gfClose{top:10px!important;left:10px!important}
+}
+</style>
 </body>
 </html>
