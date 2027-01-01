@@ -1251,4 +1251,62 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)chec
 })();
 </script>
 <style id="dz-daily-debug-20270101">button:disabled{opacity:.45!important;cursor:not-allowed!important;filter:grayscale(.35)}</style>
-<script id="dz-device-theme-sync-20270101">(function(){var SUN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';var MOON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';function sync(){var dark=document.documentElement.getAttribute('data-mode')==='dark';var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#000000':'#ffffff');var icon=document.getElementById('dayNightIcon');if(icon){icon.setAttribute('data-lucide',dark?'sun':'moon');try{currentMode=dark?'dark':'light'}catch(e){}if(window.lucide&&window.lucide.createIcons)window.lucide.createIcons();try{if(typeof renderPatternModule==='function')renderPatternModule()}catch(e){}try{if(typeof renderAiHistory==='function')renderAiHistory()}catch(e){}}else{var b=document.getElementById('dayNightToggleBtn');if(b)b.innerHTML=dark?SUN:MOON}}sync();try{new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']})}catch(e){}})();</script></body></html>
+<script id="dz-device-theme-sync-20270101">(function(){var SUN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';var MOON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';function sync(){var dark=document.documentElement.getAttribute('data-mode')==='dark';var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#000000':'#ffffff');var icon=document.getElementById('dayNightIcon');if(icon){icon.setAttribute('data-lucide',dark?'sun':'moon');try{currentMode=dark?'dark':'light'}catch(e){}if(window.lucide&&window.lucide.createIcons)window.lucide.createIcons();try{if(typeof renderPatternModule==='function')renderPatternModule()}catch(e){}try{if(typeof renderAiHistory==='function')renderAiHistory()}catch(e){}}else{var b=document.getElementById('dayNightToggleBtn');if(b)b.innerHTML=dark?SUN:MOON}}sync();try{new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']})}catch(e){}})();</script>
+<style id="dz-header-icons-20270101">
+/* هدر آیکنی و جمع‌وجور روی گوشی: خانه، آدمک، سبد، خروج */
+header .dz-icon-btn{width:40px!important;height:40px!important;min-width:40px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:999px;flex:0 0 auto}
+header .dz-icon-btn svg{width:20px;height:20px;flex:0 0 auto}
+.dz-sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header .dz-icon-shadow{box-shadow:0 6px 16px rgba(10,102,230,.35)!important}
+html[data-mode="dark"] header .dz-icon-shadow{box-shadow:0 6px 16px rgba(233,196,106,.45)!important}
+header .dz-icon-flat{box-shadow:none!important}
+header .nav,header .actions{flex-wrap:nowrap!important}
+header .actions{gap:6px!important}
+header .logo{flex:0 1 auto;min-width:0;white-space:nowrap}
+@media(max-width:640px){
+  header .actions a[href="subscriptions.html"]{display:none!important}
+  header .nav{gap:8px!important}
+  header .logo{font-size:15px}
+  .ios-header .ios-seg-btn span{display:none!important}
+  .ios-header .ios-seg-btn{padding:6px 8px!important}
+  .ios-header>div{gap:6px!important;padding-left:8px!important;padding-right:8px!important}
+}
+@media(max-width:640px){
+  header .dz-icon-btn{width:36px!important;height:36px!important;min-width:36px}
+  header #dayNightToggleBtn{width:36px!important;height:36px!important;flex:0 0 auto}
+  .ios-header .ios-seg-btn{padding:6px 7px!important}
+  .ios-header #dzLogoIcon{width:32px!important;height:32px!important}
+}
+</style>
+<script id="dz-header-icons-js-20270101">
+(function(){
+  var home='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>';
+  var user='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+  function iconize(el,svg,label,shadow){
+    if(!el||el.dataset.dzIconDone)return;
+    el.dataset.dzIconDone='1';
+    el.classList.add('dz-icon-btn',shadow?'dz-icon-shadow':'dz-icon-flat');
+    el.setAttribute('aria-label',label); el.title=label;
+    var keep=el.querySelector('#headerAccountLabel');
+    el.innerHTML=svg+'<span class="dz-sr-only">'+label+'</span>';
+    if(keep){keep.classList.add('dz-sr-only');keep.classList.remove('hidden','sm:inline');el.appendChild(keep);}
+  }
+  function run(){
+    document.querySelectorAll('header .dz-header-personal').forEach(function(el){iconize(el,home,'پنل شخصی',true);});
+    document.querySelectorAll('header #openAuthModalBtn').forEach(function(el){iconize(el,user,'ورود به پنل',false);});
+    document.querySelectorAll('header button,header a').forEach(function(el){
+      var t=(el.textContent||'').trim();
+      if(t==='ورود به پنل')iconize(el,user,'ورود به پنل',false);
+      if(t==='پنل شخصی'||t==='👤 پنل شخصی')iconize(el,home,'پنل شخصی',true);
+      if(el.getAttribute('aria-label')==='خروج از پنل'){el.classList.add('dz-icon-btn','dz-icon-shadow');}
+      if(el.getAttribute('aria-label')==='سبد خرید'){el.classList.add('dz-icon-shadow');}
+    });
+    document.querySelectorAll('.ios-seg-btn').forEach(function(b){
+      var s=b.querySelector('span'); if(s&&!b.getAttribute('aria-label'))b.setAttribute('aria-label',s.textContent.trim());
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  var dzT=null; new MutationObserver(function(){if(dzT)return; dzT=setTimeout(function(){dzT=null;run();},300);}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+</body></html>
