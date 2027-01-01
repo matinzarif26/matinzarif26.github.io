@@ -139,6 +139,35 @@ html[data-mode="dark"] #dzPersonalPanel .btn.pp-danger-light{background:#111;col
 /* پنل شخصی فقط بعد از ورود معتبر و فقط در هدر دیده می‌شود */
 a[href="panel.html"],a[href="./panel.html"],a[href$="/panel.html"],.dz-header-personal,#personalPanelBtn{display:none!important}
 html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;align-items:center}
+</style><style id="dz-panel-exact-measures-20270102">
+#dzPersonalPanel .pp-body-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#dzPersonalPanel .pp-body-head h2{margin:0}
+#dzPersonalPanel .pp-body-head .pp-sec-desc{order:3;flex:1 0 100%;margin:0 0 14px}
+#dzPersonalPanel .pp-guide-link{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;box-shadow:none!important;white-space:nowrap}
+#dzPersonalPanel .pp-measure-note{margin:8px 0 2px}
+#dzPersonalPanel .pp-measure-sec{margin:16px 0}
+#dzPersonalPanel .pp-measure-desc{margin:2px 0 12px}
+#dzPersonalPanel .pp-measure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#dzPersonalPanel .pp-measure-card{border:1px solid #dbe7f5;border-radius:10px;padding:8px;min-width:0;box-shadow:none;background:#fff}
+#dzPersonalPanel .pp-measure-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+#dzPersonalPanel .pp-measure-head label{font-weight:700;min-width:0}
+#dzPersonalPanel .pp-measure-head input[type=number]{width:52px;flex:0 0 52px;padding:2px 4px;text-align:center;font-weight:800;color:#0071E3;border-radius:10px}
+#dzPersonalPanel .pp-measure-card input[type=range]{-webkit-appearance:none!important;appearance:none!important;display:block;width:100%;height:20px;min-height:20px;padding:0!important;border:0!important;box-shadow:none!important;cursor:pointer;accent-color:#0071e3;background:linear-gradient(to left,#0071e3 var(--dz-fill,50%),#D9DEE7 var(--dz-fill,50%)) center/100% 4px no-repeat!important}
+#dzPersonalPanel .pp-measure-card input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:999px;border:0;background:linear-gradient(to left,#0071e3 var(--dz-fill,50%),#D9DEE7 var(--dz-fill,50%))!important;box-shadow:none!important}
+#dzPersonalPanel .pp-measure-card input[type=range]::-webkit-slider-thumb{-webkit-appearance:none!important;appearance:none!important;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#0071e3!important;border:0!important;box-shadow:none!important}
+#dzPersonalPanel .pp-measure-card input[type=range]::-moz-range-track{height:4px;border-radius:999px;border:0;background:#D9DEE7!important;box-shadow:none!important}
+#dzPersonalPanel .pp-measure-card input[type=range]::-moz-range-progress{height:4px;border-radius:999px;background:#0071e3!important}
+#dzPersonalPanel .pp-measure-card input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#0071e3!important;border:0!important;box-shadow:none!important}
+html[data-mode="dark"] #dzPersonalPanel .pp-measure-card{background:#0A0A0A;border-color:rgba(233,196,106,.28)}
+html[data-mode="dark"] #dzPersonalPanel .pp-measure-head input[type=number]{color:#E9C46A}
+html[data-mode="dark"] #dzPersonalPanel .pp-measure-card input[type=range]{accent-color:#D9A849!important;background:linear-gradient(to left,#E9C46A var(--dz-fill,50%),#3A3A3C var(--dz-fill,50%)) center/100% 4px no-repeat!important}
+html[data-mode="dark"] #dzPersonalPanel .pp-measure-card input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to left,#E9C46A var(--dz-fill,50%),#3A3A3C var(--dz-fill,50%))!important}
+html[data-mode="dark"] #dzPersonalPanel .pp-measure-card input[type=range]::-webkit-slider-thumb{background:#E9C46A!important}
+html[data-mode="dark"] #dzPersonalPanel .pp-measure-card input[type=range]::-moz-range-track{background:#3A3A3C!important}
+html[data-mode="dark"] #dzPersonalPanel .pp-measure-card input[type=range]::-moz-range-progress{background:#E9C46A!important}
+html[data-mode="dark"] #dzPersonalPanel .pp-measure-card input[type=range]::-moz-range-thumb{background:#E9C46A!important}
+@media(max-width:860px){#dzPersonalPanel .pp-measure-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#dzPersonalPanel .pp-body-head{align-items:flex-start}#dzPersonalPanel .pp-guide-link{padding:8px 12px;font-size:13px}}
 </style></head><body><div class="dz-decor" aria-hidden="true" style="width:340px;height:340px;top:30%;left:-120px"></div><div class="dz-decor" aria-hidden="true" style="width:280px;height:280px;top:8%;right:-140px"></div><div class="dz-decor" aria-hidden="true" style="width:240px;height:240px;top:62%;right:-110px"></div>
 <header><div class="wrap nav">
 <a class="logo" href="index.html"><span id="dzLogoIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></span><span>دوزیار</span></a>
@@ -223,20 +252,18 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
 </div>
 </section>
 
-<section class="pp-sec" id="ppBodySec"><h2>پروفایل‌های اندازهٔ بدن</h2>
+<section class="pp-sec" id="ppBodySec"><div class="pp-body-head"><h2>پروفایل‌های اندازهٔ بدن</h2><a class="btn light pp-guide-link" href="app.html?tab=pattern&guide=1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21l-4-4Z"/><path d="m8 16 1.5 1.5M11 13l1.5 1.5M14 10l1.5 1.5M17 7l1.5 1.5"/></svg>راهنمای اندازه‌گیری</a></div>
 <div class="card pp-card">
 <h3 id="ppBodyFormTitle">پروفایل اندازهٔ تازه</h3>
 <form id="ppBodyForm" novalidate>
 <input type="hidden" id="ppBodyId">
 <label>عنوان پروفایل *<input id="ppBodyTitle" type="text" placeholder="مثلاً: خودم" required></label>
-<div class="pp-formgrid pp-formgrid3">
-<label>قد (سانت)<input id="ppMHeight" type="number" inputmode="decimal" min="50" max="230" step="0.1"></label>
-<label>دور سینه (سانت)<input id="ppMBust" type="number" inputmode="decimal" min="30" max="200" step="0.1"></label>
-<label>دور کمر (سانت)<input id="ppMWaist" type="number" inputmode="decimal" min="30" max="200" step="0.1"></label>
-<label>دور باسن (سانت)<input id="ppMHip" type="number" inputmode="decimal" min="30" max="220" step="0.1"></label>
-<label>عرض سرشانه (سانت)<input id="ppMShoulder" type="number" inputmode="decimal" min="5" max="30" step="0.1"></label>
-<label>قد آستین (سانت)<input id="ppMSleeve" type="number" inputmode="decimal" min="10" max="100" step="0.1"></label>
-</div>
+<div class="pp-formgrid pp-formgrid3"><label>قد (سانت)<input id="ppMHeight" type="number" inputmode="decimal" min="50" max="230" step="0.1"></label></div>
+<p class="muted pp-measure-note">اندازه‌های دقیق هر چهار بخش الگوساز اینجاست؛ اسلایدر یا عدد هر اندازه را تنظیم کن تا همان مقدار برای این پروفایل یا مشتری ذخیره شود. اندازه‌های مشترک در بخش‌ها با هم یکی می‌مانند.</p>
+<fieldset class="pp-fieldset pp-measure-sec" data-pp-measure-sec="bodice"><legend>اندازه‌های بدن بالاتنه</legend><p class="muted pp-measure-desc">دورها را با متر افقی و بدون فشار بگیر؛ قدهای بالاتنه از گودی زیر گردن در جلو و مهرهٔ هفتم گردن در پشت تا خط کمر است.</p><div class="pp-measure-grid"><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_neckNum">دور گردن</label><input id="ppMeasure_bodice_neckNum" data-pp-measure="neck" data-pp-kind="number" type="number" min="30" max="48" step="0.1" value="36" dir="ltr" inputmode="decimal" aria-label="دور گردن به سانتی‌متر"></div><input id="ppMeasure_bodice_neck" data-pp-measure="neck" data-pp-kind="range" type="range" min="30" max="48" step="0.1" value="36" aria-label="اسلایدر دور گردن"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_shoulderNum">عرض سرشانه</label><input id="ppMeasure_bodice_shoulderNum" data-pp-measure="shoulder" data-pp-kind="number" type="number" min="10" max="18" step="0.1" value="13" dir="ltr" inputmode="decimal" aria-label="عرض سرشانه به سانتی‌متر"></div><input id="ppMeasure_bodice_shoulder" data-pp-measure="shoulder" data-pp-kind="range" type="range" min="10" max="18" step="0.1" value="13" aria-label="اسلایدر عرض سرشانه"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_frontKarorNum">کارور جلو</label><input id="ppMeasure_bodice_frontKarorNum" data-pp-measure="frontKaror" data-pp-kind="number" type="number" min="28" max="46" step="0.1" value="34" dir="ltr" inputmode="decimal" aria-label="کارور جلو به سانتی‌متر"></div><input id="ppMeasure_bodice_frontKaror" data-pp-measure="frontKaror" data-pp-kind="range" type="range" min="28" max="46" step="0.1" value="34" aria-label="اسلایدر کارور جلو"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_backKarorNum">کارور پشت</label><input id="ppMeasure_bodice_backKarorNum" data-pp-measure="backKaror" data-pp-kind="number" type="number" min="30" max="48" step="0.1" value="36" dir="ltr" inputmode="decimal" aria-label="کارور پشت به سانتی‌متر"></div><input id="ppMeasure_bodice_backKaror" data-pp-measure="backKaror" data-pp-kind="range" type="range" min="30" max="48" step="0.1" value="36" aria-label="اسلایدر کارور پشت"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_bustNum">دور سینه</label><input id="ppMeasure_bodice_bustNum" data-pp-measure="bust" data-pp-kind="number" type="number" min="76" max="136" step="0.1" value="96" dir="ltr" inputmode="decimal" aria-label="دور سینه به سانتی‌متر"></div><input id="ppMeasure_bodice_bust" data-pp-measure="bust" data-pp-kind="range" type="range" min="76" max="136" step="0.1" value="96" aria-label="اسلایدر دور سینه"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_bustDepthNum">قد سینه</label><input id="ppMeasure_bodice_bustDepthNum" data-pp-measure="bustDepth" data-pp-kind="number" type="number" min="21" max="35" step="0.1" value="27" dir="ltr" inputmode="decimal" aria-label="قد سینه به سانتی‌متر"></div><input id="ppMeasure_bodice_bustDepth" data-pp-measure="bustDepth" data-pp-kind="range" type="range" min="21" max="35" step="0.1" value="27" aria-label="اسلایدر قد سینه"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_bustSpanNum">فاصله سینه</label><input id="ppMeasure_bodice_bustSpanNum" data-pp-measure="bustSpan" data-pp-kind="number" type="number" min="14" max="26" step="0.1" value="19" dir="ltr" inputmode="decimal" aria-label="فاصله سینه به سانتی‌متر"></div><input id="ppMeasure_bodice_bustSpan" data-pp-measure="bustSpan" data-pp-kind="range" type="range" min="14" max="26" step="0.1" value="19" aria-label="اسلایدر فاصله سینه"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_armholeWidthNum">کف حلقه</label><input id="ppMeasure_bodice_armholeWidthNum" data-pp-measure="armholeWidth" data-pp-kind="number" type="number" min="8" max="18" step="0.1" value="12" dir="ltr" inputmode="decimal" aria-label="کف حلقه به سانتی‌متر"></div><input id="ppMeasure_bodice_armholeWidth" data-pp-measure="armholeWidth" data-pp-kind="range" type="range" min="8" max="18" step="0.1" value="12" aria-label="اسلایدر کف حلقه"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_armholeCircumNum">دور حلقه</label><input id="ppMeasure_bodice_armholeCircumNum" data-pp-measure="armholeCircum" data-pp-kind="number" type="number" min="36" max="58" step="0.1" value="44" dir="ltr" inputmode="decimal" aria-label="دور حلقه به سانتی‌متر"></div><input id="ppMeasure_bodice_armholeCircum" data-pp-measure="armholeCircum" data-pp-kind="range" type="range" min="36" max="58" step="0.1" value="44" aria-label="اسلایدر دور حلقه"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_frontBodiceLenNum">قد بالاتنه جلو</label><input id="ppMeasure_bodice_frontBodiceLenNum" data-pp-measure="frontBodiceLen" data-pp-kind="number" type="number" min="36" max="54" step="0.1" value="44" dir="ltr" inputmode="decimal" aria-label="قد بالاتنه جلو به سانتی‌متر"></div><input id="ppMeasure_bodice_frontBodiceLen" data-pp-measure="frontBodiceLen" data-pp-kind="range" type="range" min="36" max="54" step="0.1" value="44" aria-label="اسلایدر قد بالاتنه جلو"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_backBodiceLenNum">قد بالاتنه پشت</label><input id="ppMeasure_bodice_backBodiceLenNum" data-pp-measure="backBodiceLen" data-pp-kind="number" type="number" min="34" max="50" step="0.1" value="41" dir="ltr" inputmode="decimal" aria-label="قد بالاتنه پشت به سانتی‌متر"></div><input id="ppMeasure_bodice_backBodiceLen" data-pp-measure="backBodiceLen" data-pp-kind="range" type="range" min="34" max="50" step="0.1" value="41" aria-label="اسلایدر قد بالاتنه پشت"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_waistNum">دور کمر</label><input id="ppMeasure_bodice_waistNum" data-pp-measure="waist" data-pp-kind="number" type="number" min="56" max="120" step="0.1" value="76" dir="ltr" inputmode="decimal" aria-label="دور کمر به سانتی‌متر"></div><input id="ppMeasure_bodice_waist" data-pp-measure="waist" data-pp-kind="range" type="range" min="56" max="120" step="0.1" value="76" aria-label="اسلایدر دور کمر"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_hipDepthNum">قد باسن</label><input id="ppMeasure_bodice_hipDepthNum" data-pp-measure="hipDepth" data-pp-kind="number" type="number" min="16" max="26" step="0.1" value="20" dir="ltr" inputmode="decimal" aria-label="قد باسن به سانتی‌متر"></div><input id="ppMeasure_bodice_hipDepth" data-pp-measure="hipDepth" data-pp-kind="range" type="range" min="16" max="26" step="0.1" value="20" aria-label="اسلایدر قد باسن"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_hipNum">دور باسن</label><input id="ppMeasure_bodice_hipNum" data-pp-measure="hip" data-pp-kind="number" type="number" min="82" max="144" step="0.1" value="102" dir="ltr" inputmode="decimal" aria-label="دور باسن به سانتی‌متر"></div><input id="ppMeasure_bodice_hip" data-pp-measure="hip" data-pp-kind="range" type="range" min="82" max="144" step="0.1" value="102" aria-label="اسلایدر دور باسن"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_bodice_garmentLenNum">قد لباس (تبدیل به لباس)</label><input id="ppMeasure_bodice_garmentLenNum" data-pp-measure="garmentLen" data-pp-kind="number" type="number" min="55" max="150" step="0.1" value="95" dir="ltr" inputmode="decimal" aria-label="قد لباس (تبدیل به لباس) به سانتی‌متر"></div><input id="ppMeasure_bodice_garmentLen" data-pp-measure="garmentLen" data-pp-kind="range" type="range" min="55" max="150" step="0.1" value="95" aria-label="اسلایدر قد لباس (تبدیل به لباس)"></div></div></fieldset>
+<fieldset class="pp-fieldset pp-measure-sec" data-pp-measure-sec="sleeve"><legend>آستین</legend><p class="muted pp-measure-desc">دست را آزاد کنار بدن نگه دار؛ دور بازو از پرترین قسمت و قد آستین از نوک سرشانه تا مچ گرفته می‌شود.</p><div class="pp-measure-grid"><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_sleeve_armholeCircumNum">دور حلقه آستین</label><input id="ppMeasure_sleeve_armholeCircumNum" data-pp-measure="armholeCircum" data-pp-kind="number" type="number" min="36" max="58" step="0.1" value="44" dir="ltr" inputmode="decimal" aria-label="دور حلقه آستین به سانتی‌متر"></div><input id="ppMeasure_sleeve_armholeCircum" data-pp-measure="armholeCircum" data-pp-kind="range" type="range" min="36" max="58" step="0.1" value="44" aria-label="اسلایدر دور حلقه آستین"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_sleeve_armCircumNum">دور بازو</label><input id="ppMeasure_sleeve_armCircumNum" data-pp-measure="armCircum" data-pp-kind="number" type="number" min="24" max="50" step="0.1" value="31" dir="ltr" inputmode="decimal" aria-label="دور بازو به سانتی‌متر"></div><input id="ppMeasure_sleeve_armCircum" data-pp-measure="armCircum" data-pp-kind="range" type="range" min="24" max="50" step="0.1" value="31" aria-label="اسلایدر دور بازو"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_sleeve_sleeveLenNum">قد آستین</label><input id="ppMeasure_sleeve_sleeveLenNum" data-pp-measure="sleeveLen" data-pp-kind="number" type="number" min="20" max="72" step="0.1" value="60" dir="ltr" inputmode="decimal" aria-label="قد آستین به سانتی‌متر"></div><input id="ppMeasure_sleeve_sleeveLen" data-pp-measure="sleeveLen" data-pp-kind="range" type="range" min="20" max="72" step="0.1" value="60" aria-label="اسلایدر قد آستین"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_sleeve_elbowLenNum">سرشانه تا آرنج</label><input id="ppMeasure_sleeve_elbowLenNum" data-pp-measure="elbowLen" data-pp-kind="number" type="number" min="20" max="45" step="0.1" value="33" dir="ltr" inputmode="decimal" aria-label="سرشانه تا آرنج به سانتی‌متر"></div><input id="ppMeasure_sleeve_elbowLen" data-pp-measure="elbowLen" data-pp-kind="range" type="range" min="20" max="45" step="0.1" value="33" aria-label="اسلایدر سرشانه تا آرنج"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_sleeve_wristCircumNum">دور مچ</label><input id="ppMeasure_sleeve_wristCircumNum" data-pp-measure="wristCircum" data-pp-kind="number" type="number" min="14" max="32" step="0.1" value="19" dir="ltr" inputmode="decimal" aria-label="دور مچ به سانتی‌متر"></div><input id="ppMeasure_sleeve_wristCircum" data-pp-measure="wristCircum" data-pp-kind="range" type="range" min="14" max="32" step="0.1" value="19" aria-label="اسلایدر دور مچ"></div></div></fieldset>
+<fieldset class="pp-fieldset pp-measure-sec" data-pp-measure-sec="skirt"><legend>دامن</legend><p class="muted pp-measure-desc">دور کمر و باسن افقی گرفته شود؛ قد باسن از خط کمر تا پرترین قسمت باسن و قد دامن از کمر تا لبهٔ دلخواه است.</p><div class="pp-measure-grid"><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_skirt_waistNum">دور کمر</label><input id="ppMeasure_skirt_waistNum" data-pp-measure="waist" data-pp-kind="number" type="number" min="56" max="120" step="0.1" value="76" dir="ltr" inputmode="decimal" aria-label="دور کمر به سانتی‌متر"></div><input id="ppMeasure_skirt_waist" data-pp-measure="waist" data-pp-kind="range" type="range" min="56" max="120" step="0.1" value="76" aria-label="اسلایدر دور کمر"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_skirt_hipNum">دور باسن</label><input id="ppMeasure_skirt_hipNum" data-pp-measure="hip" data-pp-kind="number" type="number" min="82" max="144" step="0.1" value="102" dir="ltr" inputmode="decimal" aria-label="دور باسن به سانتی‌متر"></div><input id="ppMeasure_skirt_hip" data-pp-measure="hip" data-pp-kind="range" type="range" min="82" max="144" step="0.1" value="102" aria-label="اسلایدر دور باسن"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_skirt_hipDepthNum">قد باسن</label><input id="ppMeasure_skirt_hipDepthNum" data-pp-measure="hipDepth" data-pp-kind="number" type="number" min="16" max="26" step="0.1" value="20" dir="ltr" inputmode="decimal" aria-label="قد باسن به سانتی‌متر"></div><input id="ppMeasure_skirt_hipDepth" data-pp-measure="hipDepth" data-pp-kind="range" type="range" min="16" max="26" step="0.1" value="20" aria-label="اسلایدر قد باسن"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_skirt_skirtLenNum">قد دامن</label><input id="ppMeasure_skirt_skirtLenNum" data-pp-measure="skirtLen" data-pp-kind="number" type="number" min="40" max="115" step="0.1" value="72" dir="ltr" inputmode="decimal" aria-label="قد دامن به سانتی‌متر"></div><input id="ppMeasure_skirt_skirtLen" data-pp-measure="skirtLen" data-pp-kind="range" type="range" min="40" max="115" step="0.1" value="72" aria-label="اسلایدر قد دامن"></div></div></fieldset>
+<fieldset class="pp-fieldset pp-measure-sec" data-pp-measure-sec="pants"><legend>شلوار</legend><p class="muted pp-measure-desc">دور کمر و باسن افقی گرفته شود؛ قدها از خط کمر و دور زانو و دمپا دور همان قسمت بدن اندازه‌گیری می‌شود.</p><div class="pp-measure-grid"><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_pants_waistNum">دور کمر</label><input id="ppMeasure_pants_waistNum" data-pp-measure="waist" data-pp-kind="number" type="number" min="56" max="120" step="0.1" value="76" dir="ltr" inputmode="decimal" aria-label="دور کمر به سانتی‌متر"></div><input id="ppMeasure_pants_waist" data-pp-measure="waist" data-pp-kind="range" type="range" min="56" max="120" step="0.1" value="76" aria-label="اسلایدر دور کمر"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_pants_hipNum">دور باسن</label><input id="ppMeasure_pants_hipNum" data-pp-measure="hip" data-pp-kind="number" type="number" min="82" max="144" step="0.1" value="102" dir="ltr" inputmode="decimal" aria-label="دور باسن به سانتی‌متر"></div><input id="ppMeasure_pants_hip" data-pp-measure="hip" data-pp-kind="range" type="range" min="82" max="144" step="0.1" value="102" aria-label="اسلایدر دور باسن"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_pants_crotchDepthNum">قد فاق</label><input id="ppMeasure_pants_crotchDepthNum" data-pp-measure="crotchDepth" data-pp-kind="number" type="number" min="22" max="36" step="0.1" value="27" dir="ltr" inputmode="decimal" aria-label="قد فاق به سانتی‌متر"></div><input id="ppMeasure_pants_crotchDepth" data-pp-measure="crotchDepth" data-pp-kind="range" type="range" min="22" max="36" step="0.1" value="27" aria-label="اسلایدر قد فاق"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_pants_waistToKneeNum">قد کمر تا زانو</label><input id="ppMeasure_pants_waistToKneeNum" data-pp-measure="waistToKnee" data-pp-kind="number" type="number" min="46" max="68" step="0.1" value="57" dir="ltr" inputmode="decimal" aria-label="قد کمر تا زانو به سانتی‌متر"></div><input id="ppMeasure_pants_waistToKnee" data-pp-measure="waistToKnee" data-pp-kind="range" type="range" min="46" max="68" step="0.1" value="57" aria-label="اسلایدر قد کمر تا زانو"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_pants_kneeCircumNum">دور زانو</label><input id="ppMeasure_pants_kneeCircumNum" data-pp-measure="kneeCircum" data-pp-kind="number" type="number" min="32" max="66" step="0.1" value="44" dir="ltr" inputmode="decimal" aria-label="دور زانو به سانتی‌متر"></div><input id="ppMeasure_pants_kneeCircum" data-pp-measure="kneeCircum" data-pp-kind="range" type="range" min="32" max="66" step="0.1" value="44" aria-label="اسلایدر دور زانو"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_pants_waistToHemNum">قد کمر تا دمپا</label><input id="ppMeasure_pants_waistToHemNum" data-pp-measure="waistToHem" data-pp-kind="number" type="number" min="84" max="120" step="0.1" value="104" dir="ltr" inputmode="decimal" aria-label="قد کمر تا دمپا به سانتی‌متر"></div><input id="ppMeasure_pants_waistToHem" data-pp-measure="waistToHem" data-pp-kind="range" type="range" min="84" max="120" step="0.1" value="104" aria-label="اسلایدر قد کمر تا دمپا"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_pants_inseamLenNum">قد فاق تا زمین</label><input id="ppMeasure_pants_inseamLenNum" data-pp-measure="inseamLen" data-pp-kind="number" type="number" min="64" max="92" step="0.1" value="77" dir="ltr" inputmode="decimal" aria-label="قد فاق تا زمین به سانتی‌متر"></div><input id="ppMeasure_pants_inseamLen" data-pp-measure="inseamLen" data-pp-kind="range" type="range" min="64" max="92" step="0.1" value="77" aria-label="اسلایدر قد فاق تا زمین"></div><div class="pp-measure-card"><div class="pp-measure-head"><label for="ppMeasure_pants_hemCircumNum">دور دمپا</label><input id="ppMeasure_pants_hemCircumNum" data-pp-measure="hemCircum" data-pp-kind="number" type="number" min="26" max="72" step="0.1" value="42" dir="ltr" inputmode="decimal" aria-label="دور دمپا به سانتی‌متر"></div><input id="ppMeasure_pants_hemCircum" data-pp-measure="hemCircum" data-pp-kind="range" type="range" min="26" max="72" step="0.1" value="42" aria-label="اسلایدر دور دمپا"></div></div></fieldset>
 <fieldset class="pp-fieldset"><legend>تیک‌های اندامی</legend>
 <div class="pp-checks" id="ppFlaws">
 <label><input type="checkbox" value="سینه برجسته"> سینه برجسته</label>
@@ -843,6 +870,37 @@ async function busy(form,fn){
 /* ---------- پروفایل‌های اندازه ---------- */
 var MEASURE_LABELS={height:'قد',neck:'دور گردن',shoulder:'عرض سرشانه',frontKaror:'کارور جلو',backKaror:'کارور پشت',bust:'دور سینه',bustDepth:'قد سینه',bustSpan:'فاصله سینه',armholeWidth:'کف حلقه',armholeCircum:'دور حلقه',frontBodiceLen:'قد بالاتنه جلو',backBodiceLen:'قد بالاتنه پشت',waist:'دور کمر',hipDepth:'قد باسن',hip:'دور باسن',garmentLen:'قد لباس',armCircum:'دور بازو',sleeveLen:'قد آستین',elbowLen:'سرشانه تا آرنج',wristCircum:'دور مچ',skirtLen:'قد دامن',crotchDepth:'قد فاق',waistToKnee:'قد کمر تا زانو',kneeCircum:'دور زانو',waistToHem:'قد کمر تا دمپا',inseamLen:'قد فاق تا زمین',hemCircum:'دور دمپا'};
 var lastBodyList=[];var editingMeasurements=null;
+var PP_MEASURE_DEFAULTS={neck:36,shoulder:13,frontKaror:34,backKaror:36,bust:96,bustDepth:27,bustSpan:19,armholeWidth:12,armholeCircum:44,frontBodiceLen:44,backBodiceLen:41,waist:76,hipDepth:20,hip:102,garmentLen:95,armCircum:31,sleeveLen:60,elbowLen:33,wristCircum:19,skirtLen:72,crotchDepth:27,waistToKnee:57,kneeCircum:44,waistToHem:104,inseamLen:77,hemCircum:42};
+function paintMeasureSlider(el){
+ var min=parseFloat(el.min),max=parseFloat(el.max),v=parseFloat(el.value);
+ if(isNaN(min))min=0;if(isNaN(max)||max<=min)max=min+100;if(isNaN(v))v=min;
+ v=Math.max(min,Math.min(max,v));
+ el.style.setProperty('--dz-fill',((v-min)/(max-min)*100).toFixed(2)+'%');
+}
+function syncMeasureInputs(k,value,touched){
+ document.querySelectorAll('[data-pp-measure="'+k+'"]').forEach(function(el){
+  el.value=value;
+  if(touched)el.setAttribute('data-pp-touched','1');else el.removeAttribute('data-pp-touched');
+  if(el.type==='range')paintMeasureSlider(el);
+ });
+}
+function setMeasureForm(m){
+ m=m||{};
+ Object.keys(PP_MEASURE_DEFAULTS).forEach(function(k){
+  var v=(k==='sleeveLen'&&m[k]==null)?measureVal(m,'sleeve'):m[k];
+  var has=v!==''&&v!=null&&isFinite(Number(v));
+  syncMeasureInputs(k,has?Number(v):PP_MEASURE_DEFAULTS[k],has);
+ });
+}
+function collectMeasureForm(){
+ var out={};
+ document.querySelectorAll('[data-pp-measure][data-pp-touched="1"]').forEach(function(el){
+  var v=Number(el.value);
+  if(isFinite(v))out[el.getAttribute('data-pp-measure')]=v;
+ });
+ return out;
+}
+
 function measureVal(m,k){
  if(!m)return '';
  if(m[k]!=null)return m[k];
@@ -917,9 +975,8 @@ function fillBodyForm(p){
  var m=p.measurements||{};
  editingMeasurements=Object.assign({},m);
  $('ppBodyId').value=p.id||'';$('ppBodyTitle').value=p.title||'';
- $('ppMHeight').value=measureVal(m,'height');$('ppMBust').value=measureVal(m,'bust');
- $('ppMWaist').value=measureVal(m,'waist');$('ppMHip').value=measureVal(m,'hip');
- $('ppMShoulder').value=measureVal(m,'shoulder');$('ppMSleeve').value=measureVal(m,'sleeve');
+ $('ppMHeight').value=measureVal(m,'height');
+ setMeasureForm(m);
  var flaws=Array.isArray(p.flaws)?p.flaws:[];
  $('ppFlaws').querySelectorAll('input[type="checkbox"]').forEach(function(c){c.checked=flaws.indexOf(c.value)>=0});
  $('ppCustomerName').value=p.customer_name||'';$('ppCustomerPhone').value=p.customer_phone||'';
@@ -931,7 +988,7 @@ function fillBodyForm(p){
 }
 function resetBodyForm(){
  editingMeasurements=null;
- $('ppBodyForm').reset();$('ppBodyId').value='';
+ $('ppBodyForm').reset();$('ppBodyId').value='';setMeasureForm({});
  $('ppBodyFormTitle').textContent='پروفایل اندازهٔ تازه';
  $('ppBodySubmit').textContent='ذخیرهٔ پروفایل اندازه';
  $('ppBodyCancel').hidden=true;formMsg($('ppBodyForm'),'');
@@ -1156,24 +1213,28 @@ function wireForms(){
   v=v.toLowerCase();return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?v:'';
  });
  $('ppBodyCancel').addEventListener('click',resetBodyForm);
+ $('ppBodyForm').addEventListener('input',function(e){
+  var el=e.target;
+  if(!el||!el.getAttribute||!el.getAttribute('data-pp-measure'))return;
+  var v=Number(el.value);
+  if(!isFinite(v))return;
+  syncMeasureInputs(el.getAttribute('data-pp-measure'),v,true);
+ });
+ setMeasureForm({});
  $('ppBodyForm').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target;formMsg(f,'');
   var title=$('ppBodyTitle').value.trim();
   if(!title){formMsg(f,'عنوان پروفایل را بنویس.');return}
-  var measurements={};
-  [['height','ppMHeight'],['bust','ppMBust'],['waist','ppMWaist'],['hip','ppMHip'],['shoulder','ppMShoulder'],['sleeve','ppMSleeve']]
-   .forEach(function(pair){
-    var v=$(pair[1]).value.trim();
-    if(v!==''){var n=Number(v);if(isFinite(n))measurements[pair[0]]=n}
-   });
+  var measurements=collectMeasureForm();
+  var heightValue=$('ppMHeight').value.trim();
+  if(heightValue!==''){var heightNumber=Number(heightValue);if(isFinite(heightNumber))measurements.height=heightNumber}
   var flaws=[];
   $('ppFlaws').querySelectorAll('input[type="checkbox"]:checked').forEach(function(c){flaws.push(c.value)});
   if(editingMeasurements){
-   var merged=Object.assign({},editingMeasurements);
-   ['height','bust','waist','hip','shoulder','sleeve'].forEach(function(k){delete merged[k]});
-   measurements=Object.assign(merged,measurements);
-   if(measurements.sleeve!=null)measurements.sleeveLen=measurements.sleeve;
+   measurements=Object.assign({},editingMeasurements,measurements);
+   if(heightValue==='')delete measurements.height;
   }
+  if(measurements.sleeveLen!=null)measurements.sleeve=measurements.sleeveLen;
   var custName=$('ppCustomerName').value.trim()||title;
   var payload={title:title,measurements:measurements,flaws:flaws,
    customer_name:$('ppCustomerName').value.trim(),

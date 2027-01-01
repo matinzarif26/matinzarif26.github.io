@@ -976,10 +976,10 @@ h1{line-height:1.4}h2{line-height:1.45}
 .dz-mp-plans .dz-mp-card .dz-mp-btn{margin-top:auto;align-self:flex-start}
 .dz-mp-card,.dz-mp-step,.dz-mp-visual,.dz-mp-mock,.dz-mp-sample-box,.dz-mp-faq details{border-width:1px!important;box-shadow:none!important}
 .dz-mp-final{background:radial-gradient(760px 420px at 50% -10%,var(--mp-bg1),transparent 65%),linear-gradient(180deg,transparent,var(--mp-bg2) 55%,var(--mp-card2));border:1px solid var(--mp-line)}
-.dz-mp-faq details summary{display:flex;justify-content:space-between;gap:16px;list-style:none}
+.dz-mp-faq details summary{display:flex;justify-content:flex-start;align-items:center;gap:16px;list-style:none;text-align:right}
 .dz-mp-faq details summary::-webkit-details-marker{display:none}
-.dz-mp-faq details summary::after{content:"+";color:var(--mp-accent);font-weight:800}
-.dz-mp-faq details[open] summary::after{content:"−"}
+.dz-mp-faq details summary::before{content:"+";color:var(--mp-accent);font-weight:800;flex:0 0 auto}
+.dz-mp-faq details[open] summary::before{content:"−"}
 @media(max-width:860px){.dz-mp-stats{grid-template-columns:1fr 1fr}.dz-mp section{padding:54px 0}.dz-mp-split{gap:30px}}
 @media(max-width:640px){.dz-mp-stats,.dz-mp-split,.dz-mp-compare,.dz-mp-cards,.dz-mp-steps,.dz-tools-grid{grid-template-columns:1fr}.dz-mp-stat{min-height:0}.dz-mp-visual{min-height:260px}.dz-mp h2{font-size:30px}}
 </style>
