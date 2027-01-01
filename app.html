@@ -3844,8 +3844,8 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
    </div>
    <div style="display:flex;gap:8px;align-items:center">
     <span style="font-size:11px;color:#7a8aa0">اندازه‌های این الگو</span><b id="gfCount">۱/۱۶</b>
-    <button type="button" id="gfPrev" aria-label="قبلی" title="قبلی" style="width:38px;height:38px;border-radius:50%;border:1px solid #cfe6ff;background:#fff;color:#12233d">›</button>
-    <button type="button" id="gfNext" aria-label="بعدی" title="بعدی" style="width:38px;height:38px;border-radius:50%;border:1px solid #cfe6ff;background:#fff;color:#12233d">‹</button>
+    <button type="button" id="gfPrev" aria-label="مرحله قبلی" title="مرحله قبلی" style="width:38px;height:38px;border-radius:50%;border:1px solid #cfe6ff;background:#fff;color:#12233d">›</button>
+    <button type="button" id="gfNext" aria-label="مرحله بعدی" title="مرحله بعدی" style="width:38px;height:38px;border-radius:50%;border:1px solid #cfe6ff;background:#fff;color:#12233d">‹</button>
     <button type="button" id="gfClose" aria-label="بستن راهنما" title="بستن" style="width:38px;height:38px;border-radius:50%;border:1px solid #cfe6ff;background:#fff;color:#12233d">×</button>
    </div>
   </div>
@@ -3953,7 +3953,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
  'دور حلقه':{front:[79.5,18.6,70,36],side:[53,30,34,30],back:[79.5,18.6,70,36]},
  'مچ دست':{front:[85,81.2,88.4,81.2],side:[47.3,82.5,52,82.5],back:[85,81.2,88.4,81.2]}
  };
- function r(){var d=D[i];gfCount.textContent=fa(i+1)+'/'+fa(D.length);
+ function r(){var d=D[i];gfPrev.disabled=(i<=0);gfNext.disabled=(i>=D.length-1);gfCount.textContent=fa(i+1)+'/'+fa(D.length);
   gfCat.textContent=fa(i+1)+' / '+fa(D.length)+' · '+d[1];gfTitle.textContent=d[0];gfVal.textContent='';gfVal.style.display='none';
   gfDesc.textContent=d[3];gfWhere.textContent=d[4];gfTip.textContent=d[6];gfMistake.textContent=d[7];gfUse.textContent=d[8];
   var neck=d[0]=='دور گردن',low=d[0]=='کمر تا زمین',arm=d[0]=='دور حلقه';
@@ -3985,7 +3985,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
  function gfReset(){clearInterval(gfTimer);gfTimer=setInterval(gfTick,2000);}
  function gfOpen(){i=0;view=(D[i]&&D[i][0]=='دور حلقه')?'side':'front';guideFa.style.display='flex';document.body.style.overflow='hidden';r();gfReset();}
  function gfCloseFn(){guideFa.style.display='none';document.body.style.overflow='';clearInterval(gfTimer);}
- gfNext.onclick=function(){i=(i+1)%D.length;view=D[i][0]=='دور حلقه'?'side':D[i][0]=='قد باسن'?'back':(D[i][0]=='شانه تا آرنج'||D[i][0]=='شانه تا مچ')?'side':'front';r();gfReset();};gfPrev.onclick=function(){i=(i-1+D.length)%D.length;view=D[i][0]=='دور حلقه'?'side':D[i][0]=='قد باسن'?'back':(D[i][0]=='شانه تا آرنج'||D[i][0]=='شانه تا مچ')?'side':'front';r();gfReset();};
+ gfNext.onclick=function(){i=Math.min(D.length-1,i+1);view=D[i][0]=='دور حلقه'?'side':D[i][0]=='قد باسن'?'back':(D[i][0]=='شانه تا آرنج'||D[i][0]=='شانه تا مچ')?'side':'front';r();gfReset();};gfPrev.onclick=function(){i=Math.max(0,i-1);view=D[i][0]=='دور حلقه'?'side':D[i][0]=='قد باسن'?'back':(D[i][0]=='شانه تا آرنج'||D[i][0]=='شانه تا مچ')?'side':'front';r();gfReset();};
  document.querySelectorAll('.gfView').forEach(function(e){e.onclick=function(){view=e.dataset.v;r();gfReset();};});
  window.gfOpen=gfOpen;
  gfClose.onclick=gfCloseFn;
@@ -5775,6 +5775,19 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)chec
 #gfPrev:hover,#gfNext:hover{transform:none!important}
 html[data-mode="dark"] header .text-ink{color:#E9C46A!important}
 button:disabled{opacity:.45!important;cursor:not-allowed!important;filter:grayscale(.35)}
+</style>
+<style id="dz-guide-buttons-20270101">
+/* راهنمای اندازه‌گیری: قبلی، بعدی و ضربدر جدا و ثابت؛ ضربدر روی بعدی نیفتد */
+#guideFa>div{position:relative!important}
+#guideFa>div>div:first-child{padding-left:72px!important}
+#guideFa>div>div:first-child>div:last-child{display:flex!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important;flex-wrap:nowrap!important;position:relative!important;z-index:7!important}
+#gfCount{flex:0 0 auto!important}
+#gfPrev,#gfNext{position:static!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;margin:0!important;transform:none!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important;cursor:pointer!important;background:#fff!important;color:#0071E3!important;border:1px solid #0071E3!important;box-shadow:none!important;font-size:22px!important;line-height:1!important}
+#gfPrev:hover,#gfNext:hover,#gfPrev:active,#gfNext:active{transform:none!important}
+#gfPrev:disabled,#gfNext:disabled{opacity:.35!important;cursor:not-allowed!important;filter:none!important}
+#gfClose{position:absolute!important;top:14px!important;left:14px!important;width:44px!important;height:44px!important;min-width:44px!important;margin:0!important;transform:none!important;pointer-events:auto!important;visibility:visible!important;z-index:8!important;cursor:pointer!important;background:#fff!important;color:#0071E3!important;border:1px solid #0071E3!important;box-shadow:none!important;font-size:22px!important;line-height:1!important}
+#gfClose:hover,#gfClose:active{transform:none!important}
+html[data-mode="dark"] #gfPrev,html[data-mode="dark"] #gfNext,html[data-mode="dark"] #gfClose{background:#111!important;color:#E9C46A!important;border-color:#E9C46A!important}
 </style>
 </body>
 </html>
