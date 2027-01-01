@@ -97,7 +97,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
 <form id="authForm" novalidate onsubmit="authSubmit(event)">
 <div style="display:flex;gap:6px;margin:10px 0"><button type="button" id="tabPhone" class="btn" style="flex:1" onclick="switchTab(true)">با شماره موبایل</button><button type="button" id="tabEmail" class="btn light" style="flex:1" onclick="switchTab(false)">با آدرس ایمیل</button></div><span id="dzPhonePrefix" dir="ltr" style="display:inline-flex;align-items:center;gap:7px;font-weight:800;color:#0A66E6;margin:2px 0 6px"><svg width="26" height="18" viewBox="0 0 26 18" aria-label="ایران" role="img" style="border-radius:3px;overflow:hidden"><rect width="26" height="6" fill="#239f40"/><rect y="6" width="26" height="6" fill="#fff"/><rect y="12" width="26" height="6" fill="#da0000"/></svg>+98</span><input id="loginId" type="tel" inputmode="tel" placeholder="شماره تماس (نام کاربری)" required>
 <div id="signupFields" style="display:none">
-<input id="signupName" type="text" placeholder="نام و نام خانوادگی *">
+<input id="signupName" type="text" placeholder="نام و نام خانوادگی *"> <input id="signupPhone" type="tel" inputmode="tel" placeholder="شماره موبایل (نام کاربری) *"> <input id="signupEmail" type="email" placeholder="ایمیل *">
 <input id="signupCity" type="text" placeholder="شهری که زندگی می‌کنی *">
 <input id="signupAddress" type="text" placeholder="آدرس کامل *">
 <input id="signupPostal" type="text" inputmode="numeric" placeholder="کد پستی ۱۰ رقمی *">
@@ -128,14 +128,14 @@ try{
   const d=await api('/api/auth/check',{contact:authContact});
   document.getElementById('loginPass').style.display='block';
   if(d.registered||d.exists){authStep='login';document.getElementById('authTitle').textContent='ورود';document.getElementById('authHint').textContent='خوش برگشتی! رمزت رو بزن.'}
-  else{authStep='signup';document.getElementById('signupFields').style.display='block';document.getElementById('authTitle').textContent='عضویت';document.getElementById('authHint').textContent='تازه‌ای؛ همهٔ جاخالی‌ها رو کامل پر کن و یه رمز انتخاب کن.'}
+  else{authStep='signup';document.getElementById('signupFields').style.display='block';var dzSp=document.getElementById('signupPhone'),dzSe=document.getElementById('signupEmail');if(dzSp&&/^09/.test(authContact))dzSp.value=authContact;if(dzSe&&authContact.includes('@'))dzSe.value=authContact;document.getElementById('authTitle').textContent='عضویت';document.getElementById('authHint').textContent='تازه‌ای؛ همهٔ جاخالی‌ها رو کامل پر کن و یه رمز انتخاب کن.'}
   document.getElementById('authBtn').textContent=authStep==='login'?'ورود':'ثبت‌نام و ورود';return}
  if(authStep==='login'){const d=await api('/api/auth/login',{contact:authContact,password:document.getElementById('loginPass').value});
   if(d.token)localStorage.setItem('authToken',d.token);var dzTarget=dzReturnTarget('app.html');try{sessionStorage.removeItem('dozyar_return_to')}catch(e){}location.href=dzTarget;return}
  const v=id=>document.getElementById(id).value.trim();
  const ship={name:v('signupName'),phone:authContact,city:v('signupCity'),address:v('signupAddress'),postal:v('signupPostal').replace(/[^0-9]/g,''),birth:v('signupBirth'),user_type:(document.getElementById('signupUserType')||{}).value||''};
  if(!ship.name||!ship.city||!ship.address||ship.postal.length!==10||!ship.birth||!ship.user_type||!document.getElementById('loginPass').value)throw new Error('همهٔ جاخالی‌ها رو کامل پر کن؛ کد پستی هم ۱۰ رقم باشه.');
- const d=await api('/api/auth/register',{contact:authContact,name:ship.name,phone:ship.phone,city:ship.city,address:ship.address,postal:ship.postal,birth:ship.birth,user_type:ship.user_type,password:document.getElementById('loginPass').value});
+ const dzPhone=(document.getElementById('signupPhone').value||'').trim()||ship.phone;const dzEmail=(document.getElementById('signupEmail').value||'').trim()||(authContact.includes('@')?authContact:'');if(!/^09\d{9}$/.test(dzPhone.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/\D/g,'').replace(/^98/,'0'))||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dzEmail))throw new Error('شماره موبایل و ایمیل معتبر را هم کامل وارد کن؛ همهٔ فیلدها اجباری است.');const d=await api('/api/auth/register',{contact:authContact,name:ship.name,phone:dzPhone,email:dzEmail,city:ship.city,address:ship.address,postal:ship.postal,birth:ship.birth,user_type:ship.user_type,password:document.getElementById('loginPass').value});
  localStorage.setItem('tailoring_shipping_v1',JSON.stringify(ship));
  if(d.token)localStorage.setItem('authToken',d.token);var dzTarget2=dzReturnTarget('app.html');try{sessionStorage.removeItem('dozyar_return_to')}catch(e){}location.href=dzTarget2;
 }catch(err){msg.textContent=err.message}}
@@ -542,7 +542,7 @@ header .logo{flex:0 1 auto;min-width:0;white-space:nowrap}
     document.querySelectorAll('header button,header a').forEach(function(el){
       var t=(el.textContent||'').trim();
       if(t==='ورود به پنل')iconize(el,user,'ورود به پنل',false);
-      if(t==='پنل شخصی'||t==='👤 پنل شخصی')iconize(el,home,'پنل شخصی',true);
+      if(t==='پنل شخصی'||t==='__none__')iconize(el,home,'پنل شخصی',true);
       if(el.getAttribute('aria-label')==='خروج از پنل'){el.classList.add('dz-icon-btn','dz-icon-shadow');}
       if(el.getAttribute('aria-label')==='سبد خرید'){el.classList.add('dz-icon-shadow');}
     });
@@ -921,4 +921,153 @@ output,.slider-val,#aiResWidthVal,#aiWidthVal,#aiWidthNum{font-size:14px!importa
 .foot p,footer p{font-size:13px!important}
 .foot small,footer small,.copyright,.foot .copyright,footer .copyright{font-size:12px!important}
 }
-</style></body></html>
+</style><style id="dz-auth-server-20270102">
+/* پنل شخصی فقط بعد از پاسخ ۲۰۰ سرور؛ پیش‌نمایش بدون ورود دیده نمی‌شود */
+html:not(.dz-auth-valid) #ppApp{display:none!important}
+html:not(.dz-auth-admin) #adminPanelBtn,html:not(.dz-auth-admin) [data-p178="admin"],html:not(.dz-auth-admin) [data-p178-go="admin"]{display:none!important}
+</style>
+<script id="dz-auth-server-js-20270102">
+(function(){
+"use strict";
+/* سرور تنها مرجع حقیقت ورود است: نشست فقط کوکی HttpOnly سرور،
+   تشخیص ورود فقط GET /api/auth/me، بدون اعتماد به localStorage. */
+var BAD_KEYS=["authToken","tailoring_active_user_v1","siteUser","siteOwner",
+  "tailoring_users_db_v1","tailoring_admin_v179"];
+function purge(){try{BAD_KEYS.forEach(function(k){localStorage.removeItem(k)});
+  sessionStorage.removeItem("tailoring_admin_session")}catch(e){}}
+purge();
+try{
+  var _set=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(k,v){
+    if(BAD_KEYS.indexOf(String(k))>-1||String(k)==="tailoring_admin_session")return;
+    return _set.apply(this,arguments)};
+}catch(e){}
+/* همهٔ فراخوانی‌های API با کوکی نشست؛ هدر Authorization محلی حذف می‌شود */
+var _fetch=window.fetch;
+window.fetch=function(input,init){
+  try{
+    var url=typeof input==="string"?input:(input&&input.url)||"";
+    if(url.indexOf("/api/")>-1){
+      init=Object.assign({},init||{});
+      init.credentials="include";
+      var h=new Headers(init.headers||(typeof input!=="string"&&input.headers)||{});
+      h.delete("Authorization");init.headers=h;
+    }
+  }catch(e){}
+  return _fetch.call(this,input,init);
+};
+var PAGES=["index.html","app.html","panel.html","subscriptions.html","checkout.html",
+  "payment-result.html","privacy.html","terms.html","support.html","about.html",
+  "print-guide.html","404.html"];
+function safeTarget(t,fallback){
+  t=String(t||"").trim();
+  if(!t||t.indexOf("//")===0||/^[a-z][a-z0-9+.-]*:/i.test(t))return fallback||"app.html";
+  var parts=t.split("#")[0].split("?");
+  var page=parts[0].split("/").pop()||"index.html";
+  if(PAGES.indexOf(page)<0)return fallback||"app.html";
+  var q="";
+  if(parts[1]){
+    var keep=[];
+    parts[1].split("&").forEach(function(kv){
+      var k=kv.split("=")[0];
+      if(["tab","profile","plan"].indexOf(k)>-1&&/^[A-Za-z0-9._%-]*$/.test(kv.split("=").slice(1).join("=")))keep.push(kv);
+    });
+    if(keep.length)q="?"+keep.join("&");
+  }
+  return page+q;
+}
+window.dzSafeReturnTarget=safeTarget;
+var state={checked:false,user:null};
+window.__dzAuthState=state;
+function applyState(user){
+  state.checked=true;state.user=user||null;
+  var root=document.documentElement;
+  if(user){root.classList.add("dz-auth-valid");
+    if(user.role==="admin")root.classList.add("dz-auth-admin");
+    else root.classList.remove("dz-auth-admin");
+  }else{root.classList.remove("dz-auth-valid");root.classList.remove("dz-auth-admin");purge()}
+  document.dispatchEvent(new CustomEvent("dozyar-auth-state",{detail:user||null}));
+}
+function checkMe(){
+  return _fetch("/api/auth/me",{credentials:"include",headers:{"Content-Type":"application/json"}})
+    .then(function(r){if(!r.ok)throw new Error("not-logged-in");return r.json()})
+    .then(function(d){applyState(d.user||null);return d.user||null})
+    .catch(function(){applyState(null);return null});
+}
+window.dzCheckMe=checkMe;
+function showPopup(){
+  var m=document.getElementById("loginModal");
+  if(m){m.classList.add("open");m.style.display="flex";
+    if(typeof window.switchTab==="function")try{window.switchTab(true)}catch(e){}
+    var f=document.getElementById("loginId");if(f)setTimeout(function(){f.focus()},50);return true}
+  var box=document.getElementById("authBox");
+  if(box){box.style.display="flex";return true}
+  return false;
+}
+/* ورود به پنل: اول سرور، بعد یا مقصد یا پاپ‌آپ ورود؛ توکن قدیمی مرورگر کافی نیست */
+window.openLogin=function(returnTo){
+  var target=safeTarget(returnTo||sessionStorage.getItem("dozyar_return_to"),"app.html");
+  try{sessionStorage.setItem("dozyar_return_to",target)}catch(e){}
+  checkMe().then(function(user){
+    if(user){var cur=location.pathname.split("/").pop()||"index.html";
+      if(target.split("?")[0]!==cur)location.href=target;
+      else if(target==="app.html"&&cur!=="app.html")location.href=target;
+    }else showPopup();
+  });
+};
+/* سلامت بک‌اند: تا وقتی سرور جواب نداده ورود محلی/نمایشی در app ممنوع است */
+window.__dzServerHealth="unknown";
+_fetch("/api/db/health",{credentials:"include"}).then(function(r){
+  window.__dzServerHealth=r.ok?"ok":"down";
+}).catch(function(){window.__dzServerHealth="down"});
+document.addEventListener("submit",function(e){
+  var id=e.target&&e.target.id;
+  if(["authStep1","authStepLogin","authStepSignup"].indexOf(id)>-1&&window.__dzServerHealth!=="ok"){
+    e.preventDefault();e.stopImmediatePropagation();
+    var msg=document.getElementById("authMsg")||document.getElementById("authSub177");
+    if(msg)msg.textContent="دیتابیس سرور فعلاً در دسترس نیست؛ ورود فقط با حساب سرور انجام می‌شود و روی این مرورگر چیزی ذخیره نمی‌شود. کمی بعد دوباره تلاش کن.";
+  }
+},true);
+/* ثبت مشتری الگوساز فقط با ورود سروری و روی همان دفتر مشتری سرور */
+document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("#saveProfileBtn3"):null;
+  if(!b)return;
+  if(!document.documentElement.classList.contains("dz-auth-valid")){
+    e.preventDefault();e.stopImmediatePropagation();
+    var st=document.getElementById("profileSaveStatus3");
+    if(st)st.textContent="برای ثبت مشتری اول وارد حسابت شو؛ مشتری فقط در پنل شخصی سرور ثبت می‌شود.";
+    window.openLogin("app.html?tab=pattern");
+  }
+},true);
+/* فیلدهای اجباری ثبت‌نام در app: ایمیل و بقیهٔ مشخصات، مثل بقیهٔ صفحه‌ها */
+(function(){
+  var fs=document.getElementById("authStepSignup");
+  if(!fs||document.getElementById("authSignupEmail"))return;
+  var fields=[["authSignupEmail","email","ایمیل *"],["authSignupCity","text","شهری که زندگی می‌کنی *"],
+    ["authSignupAddress","text","آدرس کامل *"],["authSignupPostal","text","کد پستی ۱۰ رقمی *"],
+    ["authSignupBirth","text","تاریخ تولد * مثل 1370/05/12"]];
+  var anchor=fs.querySelector("button[type=submit],button");
+  fields.forEach(function(f){
+    var inp=document.createElement("input");
+    inp.id=f[0];inp.type=f[1];inp.placeholder=f[2];inp.required=true;
+    inp.className="p178inp";inp.style.cssText="display:block;width:100%;margin-top:8px";
+    if(anchor)fs.insertBefore(inp,anchor);else fs.appendChild(inp);
+  });
+  var sel=document.createElement("select");
+  sel.id="authSignupUserType";sel.required=true;sel.className="p178inp";
+  sel.style.cssText="display:block;width:100%;margin-top:8px";
+  sel.innerHTML='<option value="">نوع کاربری *</option><option value="personal">شخصی (برای خودم)</option><option value="tailor">خیاط</option><option value="boutique">مزون / کارگاه</option><option value="student">هنرجو</option>';
+  if(anchor)fs.insertBefore(sel,anchor);else fs.appendChild(sel);
+})();
+checkMe().then(function(user){
+  var cur=location.pathname.split("/").pop()||"index.html";
+  if(cur==="panel.html"&&!user){
+    try{sessionStorage.setItem("dozyar_return_to","panel.html")}catch(e){}
+    showPopup();
+  }
+});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)checkMe()});
+window.addEventListener("pageshow",function(){checkMe()});
+})();
+</script>
+</body></html>

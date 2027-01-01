@@ -674,7 +674,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
    let outImg=d.image;
    if($('tryonBlurFace')&&$('tryonBlurFace').checked){try{outImg=await new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);const fw=c.width*0.46,fh=c.height*0.24,fx=(c.width-fw)/2;x.save();x.beginPath();x.ellipse(c.width/2,fh*0.52,fw/2,fh/2,0,0,Math.PI*2);x.clip();x.filter='blur('+Math.max(12,Math.round(c.width/45))+'px)';x.drawImage(im,0,0);x.restore();res(c.toDataURL('image/jpeg',0.92));}catch(e){res(d.image)}};im.onerror=()=>res(d.image);im.src=d.image;});}catch(e){}}
    $('tvResult').src=outImg;$('tvResult').classList.remove('hidden');$('tvOutputEmpty').classList.add('hidden');const dl=$('tvDownload');dl.href=outImg;dl.classList.remove('hidden');dl.classList.add('block');$('tvOutput').scrollIntoView({behavior:'smooth',block:'center'});
-   $('tvFit').textContent=d.fit||'';$('tvStatus').textContent='آماده شد ✅';
+   $('tvFit').textContent=d.fit||'';$('tvStatus').textContent='آماده شد';
   }catch(e){$('tvStatus').textContent='نشد: '+e.message;}
  }
  $('tvPersonBtn').onclick=()=>run('person');
@@ -1075,7 +1075,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
               <div id="accountDisplayContact" class="text-[11px] text-muted truncate" dir="ltr"></div>
             </div>
           </div>
-          <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-primary-soft text-primary-dark shrink-0">ذخیره خودکار فعال ✓</span>
+          <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-primary-soft text-primary-dark shrink-0">ذخیره خودکار فعال <span style="display:inline-flex;vertical-align:-3px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5L19.5 7"/></svg></span></span>
         </div>
 
         <!-- Save Current Work as Named Project -->
@@ -1521,7 +1521,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
         badge.classList.toggle('bg-[var(--surface)]', !isActive && !done[tab]);
         badge.classList.toggle('border', !isActive && !done[tab]);
         badge.classList.toggle('border-ios', !isActive && !done[tab]);
-        badge.textContent = done[tab] && !isActive ? '✓' : toFaDigits(idx + 1);
+        if(done[tab] && !isActive){badge.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5L19.5 7"/></svg>'}else{badge.textContent=toFaDigits(idx + 1)}
       });
     }
 
@@ -1574,7 +1574,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
       }
       if (tryonPhotoBadge) {
         if (sharedProject.photoDataUrl) {
-          tryonPhotoBadge.textContent = '✓ عکس لباس از مرحله ۱ منتقل شد';
+          tryonPhotoBadge.textContent = 'عکس لباس از مرحله ۱ منتقل شد';
           tryonPhotoBadge.className = 'px-2.5 py-1 rounded-full bg-primary-soft text-[11px] font-extrabold text-primary-dark';
         } else {
           tryonPhotoBadge.textContent = 'عکس لباس در مرحله ۱ یا اینجا آپلود کنید';
@@ -2235,7 +2235,7 @@ html.dz-auth-valid header .dz-header-personal{display:inline-flex!important;alig
         <div class="ios-well p-2.5 border ${c.ok ? 'border-emerald-500/30' : 'border-amber-500/40'}">
           <div class="flex items-center justify-between gap-1 text-[10px] font-bold text-muted">
             <span class="truncate">${c.label}</span>
-            <span class="${c.ok ? 'text-emerald-600' : 'text-amber-600'} font-extrabold">${c.ok ? '✓' : '!'}</span>
+            <span class="${c.ok ? 'text-emerald-600' : 'text-amber-600'} font-extrabold">${c.ok ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5L19.5 7"/></svg>' : '!'}</span>
           </div>
           <div class="text-xs font-extrabold text-ink mt-0.5">${c.val}</div>
           <div class="text-[10px] text-muted mt-0.5">${c.note}</div>
@@ -3037,7 +3037,7 @@ function sliderCardHtml(f) {
     function escProf(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
     function normProfName(s) { return String(s || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
     function persistProfiles() { try { localStorage.setItem(STORE_KEY, JSON.stringify(profiles)); } catch (e) {} }
-    function profToken() { try { return localStorage.getItem('authToken') || ''; } catch (e) { return ''; } }
+    function profToken() { return 'cookie-session'; }
     function profStatus(t) { const el = document.getElementById('profileSaveStatus3'); if (el) el.textContent = t; }
     function currentMeasurements() {
       const m = {};
@@ -3986,10 +3986,10 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
     </div>
     <div>
      <div style="border:1px solid #0071E344;background:#0071E312;border-radius:16px;padding:16px">
-      <p style="color:#0071E3;font-size:11px;font-weight:800;margin:0 0 8px">💡 نکته</p>
+      <p style="color:#0071E3;font-size:11px;font-weight:800;margin:0 0 8px"><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span> نکته</p>
       <p id="gfTip" style="line-height:2;color:#12233d;margin:0"></p>
      </div>
-     <p style="font-weight:800;margin:20px 0 8px">⚠ اشتباه‌های رایج</p>
+     <p style="font-weight:800;margin:20px 0 8px"><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4 2.8 20h18.4L12 4z"/><path d="M12 10v4.5M12 17.4h.01"/></svg></span> اشتباه‌های رایج</p>
      <p id="gfMistake" style="color:#7a8aa0;line-height:2"></p>
      <p style="color:#7a8aa0;line-height:2"><b style="color:#12233d">کارش در الگو:</b> <span id="gfUse"></span></p>
     </div>
@@ -4205,9 +4205,9 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
   <button type="button" id="panel178Close" aria-label="بستن" title="بستن" style="position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;border:1px solid #cfe6ff;background:#fff;color:#12233d;font-size:18px;cursor:pointer">×</button>
   <h3 id="panel178Title" style="margin:0 0 12px;font-weight:800">پنل شخصی</h3>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-    <button type="button" class="p178tab" data-p178="user" style="display:none">👤 پنل شخصی</button>
+    <button type="button" class="p178tab" data-p178="user" style="display:none"><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></svg></span> پنل شخصی</button>
     <button type="button" class="p178tab" data-p178="cart" aria-label="سبد خرید" title="سبد خرید"><svg class="dz-cart-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> <span id="cart178Badge"></span></button>
-    <button type="button" class="p178tab" data-p178="admin">🛠 پنل مدیر</button>
+    <button type="button" class="p178tab" data-p178="admin"><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4.2 4.2 0 0 0-5.6 5L4 16.4V20h3.6l5.1-5.1a4.2 4.2 0 0 0 5-5.6l-2.9 2.9-2.4-.6-.6-2.4 2.9-2.9z"/></svg></span> پنل مدیر</button>
   </div>
   <div id="panel178Body"></div>
   <p style="font-size:11px;color:#888;text-align:center;margin:12px 0 0">اگر سرور سایت در دسترس باشد اطلاعات حساب و سفارش روی سرور ذخیره می‌شود و اگر نباشد فقط روی همین مرورگر می‌ماند؛ درگاه پرداخت واقعی هنوز وصل نیست و سفارش «در انتظار پرداخت» ثبت می‌شود.</p>
@@ -4243,7 +4243,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
   function open(v){view=v||view;bump('panel_'+view);$('panel178').style.display='flex';render()}
   function close(){$('panel178').style.display='none'}
   function tabs(){document.querySelectorAll('[data-p178]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-p178')===view)});
-    $('panel178Title').textContent=view==='admin'?'🖥 پنل مدیر':(view==='cart'?'سبد خرید':'پنل شخصی')}
+    $('panel178Title').textContent=view==='admin'?'<span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg></span> پنل مدیر':(view==='cart'?'سبد خرید':'پنل شخصی')}
   function orderRows(list,admin){
     if(!list.length)return '<p style="color:#666">هنوز سفارشی ثبت نشده.</p>';
     return '<div style="overflow-x:auto"><table><tr><th>شماره</th>'+(admin?'<th>مشتری</th>':'')+'<th>اقلام</th><th>مبلغ</th><th>وضعیت</th></tr>'+
@@ -4256,7 +4256,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
     if(!u)return '<div class="p178card"><b>اول وارد شو.</b><p style="color:#666">برای دیدن پنل شخصی، سفارش‌ها و خرید، با دکمهٔ «ورود و عضویت» وارد شو یا عضو شو.</p><button class="p178btn" id="p178GoAuth" type="button">ورود و عضویت</button></div>';
     var mine=orders().filter(function(o){return o.contact===u.contact});
     return '<div class="p178card"><b>'+esc(u.name||'کاربر')+'</b><div style="color:#555;font-size:13px;margin-top:4px">موبایل: <span dir="ltr">'+esc(u.phone||'—')+'</span>'+(u.email?'<br>ایمیل: <span dir="ltr">'+esc(u.email)+'</span>':'')+'</div>'+
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'+(adminVisible()?'<button class="p178btn" data-p178-go="admin" type="button">🖥 پنل مدیر</button>':'')+'<button class="p178btn" data-p178-go="cart" type="button" aria-label="سبد خرید" title="سبد خرید"><svg class="dz-cart-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></button><button class="p178btn2" id="p178Logout" type="button">خروج از حساب</button></div></div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'+(adminVisible()?'<button class="p178btn" data-p178-go="admin" type="button"><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg></span> پنل مدیر</button>':'')+'<button class="p178btn" data-p178-go="cart" type="button" aria-label="سبد خرید" title="سبد خرید"><svg class="dz-cart-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></button><button class="p178btn2" id="p178Logout" type="button">خروج از حساب</button></div></div>'+
       (function(){var p=read('tailoring_shipping_v1',{});function f(id,label,val,type,ph){return '<label style="display:block;font-weight:800;font-size:13px;margin-top:8px">'+label+'<input class="p178inp" id="'+id+'" type="'+(type||'text')+'" placeholder="'+(ph||label)+'" value="'+esc(val||'')+'"></label>'}
       return '<div class="p178card"><b>ویرایش اطلاعات شخصی</b><p style="color:#666;font-size:13px">اگه اسمت رو می‌خوای عوض کنی یا آدرس رو اشتباه زدی، همین‌جا درستش کن.</p>'+
       f('editName','اسم و فامیل',p.name||u.name)+f('editPhone','شماره موبایل',p.phone||u.phone,'tel','مثل 09123456789')+
@@ -4290,7 +4290,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
     var st=read(STATS,{});var paid=os.filter(function(o){return o.status==='پرداخت‌شده'||o.status==='تحویل‌شده'}).reduce(function(a,o){return a+Number(o.total||0)},0);var stats=[['بازدیدها',(st.visits||0).toLocaleString('fa-IR')],['ثبت‌نامی‌ها',us.length.toLocaleString('fa-IR')],['سفارش‌ها',os.length.toLocaleString('fa-IR')],['درآمد پرداخت‌شده',money(paid)],['مبلغ سفارش‌ها',money(revenue)],['در انتظار پرداخت',os.filter(function(o){return o.status==='در انتظار پرداخت'}).length.toLocaleString('fa-IR')],['استفاده پنل شخصی',(st.panel_user||0).toLocaleString('fa-IR')],['استفاده سبد خرید',(st.panel_cart||0).toLocaleString('fa-IR')],['استفاده مدیریت',(st.panel_admin||0).toLocaleString('fa-IR')]];
     var latest=os.slice(0,5);
     var receipts=os.filter(function(o){return o.status==='پرداخت‌شده'||o.status==='تحویل‌شده'||o.status==='ارسال‌شده'});
-    return '<div style="display:flex;justify-content:space-between;align-items:center"><b>🖥 میز مدیریت — همه‌چیز جلو چشمت</b><button class="p178btn2" id="p178AdminLogout" type="button">خروج مدیریت</button></div>'+
+    return '<div style="display:flex;justify-content:space-between;align-items:center"><b><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg></span> میز مدیریت — همه‌چیز جلو چشمت</b><button class="p178btn2" id="p178AdminLogout" type="button">خروج مدیریت</button></div>'+
       (function(){var ev=ev182();var days=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10))}
       var counts=days.map(function(day){return ev.filter(function(e){return (e.at||'').slice(0,10)===day}).length});
       var visits=ev.filter(function(e){return e.type==='visit'});var today=days[6];
@@ -4298,20 +4298,20 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
       var max=Math.max.apply(null,counts.concat([1]));
       var bars=days.map(function(day,i){var h=Math.round(counts[i]/max*90)+4;var label=new Date(day).toLocaleDateString('fa-IR',{weekday:'short'});
       return '<div style="flex:1;text-align:center"><div style="height:100px;display:flex;align-items:flex-end;justify-content:center"><div style="width:70%;height:'+h+'px;background:#0071e3;border-radius:8px 8px 0 0"></div></div><b>'+counts[i].toLocaleString('fa-IR')+'</b><div style="font-size:11px;color:#666">'+label+'</div></div>'}).join('');
-      return '<div class="p178card"><b>📊 نمودار رفت‌وآمد ۷ روز اخیر</b> <button class="p178btn2" id="p178Excel" type="button">دانلود اکسل ورود و خروج</button><p style="color:#666;font-size:13px">بازدید کل: '+visits.length.toLocaleString('fa-IR')+' | بازدید امروز: '+todayVisits.toLocaleString('fa-IR')+' | خریدها: '+os.length.toLocaleString('fa-IR')+'</p><div style="display:flex;gap:6px;align-items:flex-end">'+bars+'</div></div>'})()+
-      '<div class="p178card" style="background:#12233d;color:#fff"><b>📹 دوربین‌های آمار سایت</b><div style="font-size:12px;opacity:.85;margin-top:4px">بازدید، ثبت‌نام، سفارش و درآمد — آمار واقعی کل سایت از سرور</div></div>'+
+      return '<div class="p178card"><b><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4v16h16"/><path d="M8 16v-5M12 16V8M16 16v-8"/></svg></span> نمودار رفت‌وآمد ۷ روز اخیر</b> <button class="p178btn2" id="p178Excel" type="button">دانلود اکسل ورود و خروج</button><p style="color:#666;font-size:13px">بازدید کل: '+visits.length.toLocaleString('fa-IR')+' | بازدید امروز: '+todayVisits.toLocaleString('fa-IR')+' | خریدها: '+os.length.toLocaleString('fa-IR')+'</p><div style="display:flex;gap:6px;align-items:flex-end">'+bars+'</div></div>'})()+
+      '<div class="p178card" style="background:#12233d;color:#fff"><b><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10.5 5-3v9l-5-3"/></svg></span> دوربین‌های آمار سایت</b><div style="font-size:12px;opacity:.85;margin-top:4px">بازدید، ثبت‌نام، سفارش و درآمد — آمار واقعی کل سایت از سرور</div></div>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0">'+stats.map(function(x){return '<div class="p178card" style="margin:0;text-align:center"><div style="font-size:20px;font-weight:800">'+x[1]+'</div><div style="color:#666;font-size:12px">'+x[0]+'</div></div>'}).join('')+'</div>'+
       (function(){var ev=ev182();var ups=ev.filter(function(e){return e.type==='upload'});var logins=ev.filter(function(e){return e.type==='login'});var acts=ev.filter(function(e){return e.type==='action'||e.type==='panel'});var items=[];os.forEach(function(o){(o.items||[]).forEach(function(i){for(var q=0;q<(i.qty||1);q++)items.push(i.name)})});
       return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0">'+[['بازدیدکنندهٔ یکتا (این مرورگر)',st.uniqueVisitors||1],['آپلود عکس/فایل',ups.length],['ورودها',logins.length],['اکشن‌های ثبت‌شده',acts.length],['خرید (تعداد قلم)',items.length],['آخرین بازدید',fmt182(st.last)]].map(function(x){return '<div class="p178card" style="margin:0;text-align:center"><div style="font-size:16px;font-weight:800">'+esc(typeof x[1]==='number'?x[1].toLocaleString('fa-IR'):x[1])+'</div><div style="color:#666;font-size:12px">'+x[0]+'</div></div>'}).join('')+'</div>'+
-      '<div class="p178card"><b>🏆 پراستفاده‌ترین بخش‌ها و اکشن‌ها</b>'+rows182(top182(acts.map(function(e){return e.label})).slice(0,10),'هنوز اکشنی ثبت نشده.')+'</div>'+
-      '<div class="p178card"><b>📤 آپلودها</b>'+rows182(top182(ups.map(function(e){return e.label})),'هنوز آپلودی ثبت نشده.')+'</div>'+
-      '<div class="p178card"><b>🛍 پرخریدترین‌ها</b>'+rows182(top182(items),'هنوز خریدی ثبت نشده.')+'</div>'+
-      '<div class="p178card"><b>🕘 تاریخ ورود کاربران</b>'+(us.length?'<div style="overflow-x:auto"><table><tr><th>نام</th><th>موبایل/ایمیل</th><th>عضویت</th><th>آخرین ورود</th><th>تعداد ورود</th><th>اکسل</th></tr>'+us.map(function(u){return '<tr><td>'+esc(u.name||'')+'</td><td dir="ltr" style="text-align:right">'+esc(u.phone||u.email||u.contact||'')+'</td><td>'+fmt182(u.createdAt)+'</td><td>'+fmt182(u.lastLogin)+'</td><td>'+Number(u.loginCount||0).toLocaleString('fa-IR')+'</td><td><a href="#" id="p178LoginHtml" style="color:#0071e3;font-weight:800">دانلود</a></td></tr>'}).join('')+'</table></div>':'<p style="color:#666">هنوز کسی ثبت‌نام نکرده.</p>')+'</div>'+
-      '<div class="p178card"><b>📋 آخرین اکشن‌ها</b>'+(ev.length?'<div style="overflow-x:auto"><table><tr><th>زمان</th><th>نوع</th><th>جزئیات</th><th>کاربر</th></tr>'+ev.slice(-30).reverse().map(function(e){return '<tr><td>'+fmt182(e.at)+'</td><td>'+esc(e.type)+'</td><td>'+esc(e.label)+'</td><td dir="ltr" style="text-align:right">'+esc(e.contact||'مهمان')+'</td></tr>'}).join('')+'</table></div>':'<p style="color:#666">هنوز اکشنی ثبت نشده.</p>')+'</div>'})()+
-       '<div class="p178card"><b>🧾 آخرین خریدها</b> <a href="#" id="p178OrdersHtml" style="color:#0071e3;font-weight:800">دانلود اکسل</a>'+orderRows(latest,true)+'</div>'+
-       '<div class="p178card"><b>📄 رسیدهای خرید</b> <a href="#" id="p178ReceiptsHtml" style="color:#0071e3;font-weight:800">دانلود اکسل</a>'+(receipts.length?'<div style="overflow-x:auto"><table><tr><th>شماره رسید</th><th>مشتری</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت</th></tr>'+receipts.map(function(o){return '<tr><td>'+esc(o.id)+'</td><td>'+esc(o.name||'')+'<br><small dir="ltr">'+esc(o.contact||'')+'</small></td><td>'+esc(o.date||'')+'</td><td>'+money(o.total)+'</td><td>'+esc(o.status)+'</td></tr>'}).join('')+'</table></div>':'<p style="color:#666">هنوز رسید خرید پرداخت‌شده‌ای نیست.</p>')+'</div>'+
-      '<div class="p178card"><b>👥 ثبت‌نامی‌ها</b>'+(us.length?'<div style="overflow-x:auto"><table><tr><th>نام</th><th>موبایل</th><th>ایمیل</th></tr>'+us.map(function(u){return '<tr><td>'+esc(u.name||'')+'</td><td dir="ltr" style="text-align:right">'+esc(u.phone||'')+'</td><td dir="ltr" style="text-align:right">'+esc(u.email||'')+'</td></tr>'}).join('')+'</table></div>':'<p style="color:#666">هنوز کسی ثبت‌نام نکرده.</p>')+'</div>'+
-      '<div class="p178card"><b>📦 همهٔ خریدها و سفارش‌ها</b>'+orderRows(os,true)+'</div>'}
+      '<div class="p178card"><b><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 5.5H5a3 3 0 0 0 3.2 3M16 5.5h3a3 3 0 0 1-3.2 3M12 13v3.5M8.5 20.5h7M10 16.5h4l.7 4H9.3l.7-4z"/></svg></span> پراستفاده‌ترین بخش‌ها و اکشن‌ها</b>'+rows182(top182(acts.map(function(e){return e.label})).slice(0,10),'هنوز اکشنی ثبت نشده.')+'</div>'+
+      '<div class="p178card"><b><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V4.5M7.5 9 12 4.5 16.5 9"/><path d="M4 16.5V20h16v-3.5"/></svg></span> آپلودها</b>'+rows182(top182(ups.map(function(e){return e.label})),'هنوز آپلودی ثبت نشده.')+'</div>'+
+      '<div class="p178card"><b><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M8.8 10.5V6.8a3.2 3.2 0 0 1 6.4 0v3.7"/></svg></span> پرخریدترین‌ها</b>'+rows182(top182(items),'هنوز خریدی ثبت نشده.')+'</div>'+
+      '<div class="p178card"><b><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span> تاریخ ورود کاربران</b>'+(us.length?'<div style="overflow-x:auto"><table><tr><th>نام</th><th>موبایل/ایمیل</th><th>عضویت</th><th>آخرین ورود</th><th>تعداد ورود</th><th>اکسل</th></tr>'+us.map(function(u){return '<tr><td>'+esc(u.name||'')+'</td><td dir="ltr" style="text-align:right">'+esc(u.phone||u.email||u.contact||'')+'</td><td>'+fmt182(u.createdAt)+'</td><td>'+fmt182(u.lastLogin)+'</td><td>'+Number(u.loginCount||0).toLocaleString('fa-IR')+'</td><td><a href="#" id="p178LoginHtml" style="color:#0071e3;font-weight:800">دانلود</a></td></tr>'}).join('')+'</table></div>':'<p style="color:#666">هنوز کسی ثبت‌نام نکرده.</p>')+'</div>'+
+      '<div class="p178card"><b><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9.5 4.5h5v3h-5zM9.5 12h5M9.5 16h5"/></svg></span> آخرین اکشن‌ها</b>'+(ev.length?'<div style="overflow-x:auto"><table><tr><th>زمان</th><th>نوع</th><th>جزئیات</th><th>کاربر</th></tr>'+ev.slice(-30).reverse().map(function(e){return '<tr><td>'+fmt182(e.at)+'</td><td>'+esc(e.type)+'</td><td>'+esc(e.label)+'</td><td dir="ltr" style="text-align:right">'+esc(e.contact||'مهمان')+'</td></tr>'}).join('')+'</table></div>':'<p style="color:#666">هنوز اکشنی ثبت نشده.</p>')+'</div>'})()+
+       '<div class="p178card"><b><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3.5h12V20l-2-1.4-2 1.4-2-1.4L10 20l-2-1.4L6 20z"/><path d="M9.5 8h5M9.5 12h5"/></svg></span> آخرین خریدها</b> <a href="#" id="p178OrdersHtml" style="color:#0071e3;font-weight:800">دانلود اکسل</a>'+orderRows(latest,true)+'</div>'+
+       '<div class="p178card"><b><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3.5h7L19 8v12.5H7z"/><path d="M14 3.5V8h5M10 13h5M10 16.5h5"/></svg></span> رسیدهای خرید</b> <a href="#" id="p178ReceiptsHtml" style="color:#0071e3;font-weight:800">دانلود اکسل</a>'+(receipts.length?'<div style="overflow-x:auto"><table><tr><th>شماره رسید</th><th>مشتری</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت</th></tr>'+receipts.map(function(o){return '<tr><td>'+esc(o.id)+'</td><td>'+esc(o.name||'')+'<br><small dir="ltr">'+esc(o.contact||'')+'</small></td><td>'+esc(o.date||'')+'</td><td>'+money(o.total)+'</td><td>'+esc(o.status)+'</td></tr>'}).join('')+'</table></div>':'<p style="color:#666">هنوز رسید خرید پرداخت‌شده‌ای نیست.</p>')+'</div>'+
+      '<div class="p178card"><b><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c1.2-3 3.2-4.5 5.5-4.5s4.3 1.5 5.5 4.5M16 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.3c1.6.7 2.8 2.1 3.7 4.2"/></svg></span> ثبت‌نامی‌ها</b>'+(us.length?'<div style="overflow-x:auto"><table><tr><th>نام</th><th>موبایل</th><th>ایمیل</th></tr>'+us.map(function(u){return '<tr><td>'+esc(u.name||'')+'</td><td dir="ltr" style="text-align:right">'+esc(u.phone||'')+'</td><td dir="ltr" style="text-align:right">'+esc(u.email||'')+'</td></tr>'}).join('')+'</table></div>':'<p style="color:#666">هنوز کسی ثبت‌نام نکرده.</p>')+'</div>'+
+      '<div class="p178card"><b><span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 20 7.8v8.4L12 20.5 4 16.2V7.8z"/><path d="M4 7.8l8 4.2 8-4.2M12 12v8.5"/></svg></span> همهٔ خریدها و سفارش‌ها</b>'+orderRows(os,true)+'</div>'}
   function render(){tabs();$('panel178Body').innerHTML=view==='admin'?renderAdmin():(view==='cart'?renderCart():renderUser());badge();bind()}
   function bind(){
     var ga=$('p178GoAuth');if(ga)ga.onclick=function(){close();var b=$('openAuthModalBtn')||$('authOpen');if(b)b.click()};
@@ -4347,7 +4347,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
       if(p.postal&&p.postal.length!==10){msg.style.color='#c0392b';msg.textContent='کد پستی باید ۱۰ رقم باشه.';return}
       write('tailoring_shipping_v1',p);
       var a=localStorage.getItem(ACTIVE);var d=read(USERS,{});if(a&&d[a]){if(p.name)d[a].name=p.name;if(p.phone)d[a].phone=p.phone;d[a].city=p.city;d[a].address=p.address;d[a].postal=p.postal;d[a].birth=p.birth;write(USERS,d)}
-      msg.style.color='#0a7d33';msg.textContent='تغییرات ذخیره شد ✅';};
+      msg.style.color='#0a7d33';msg.textContent='تغییرات ذخیره شد';};
     var co=$('p178Checkout');if(co)co.onclick=function(){
       var u=me();if(!u){view='user';render();return}
       var c=cart();if(!c.length)return;
@@ -4368,7 +4368,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>{b.style.pointerEvents='auto'
   var co178b=$('cart178Open');if(co178b)co178b.onclick=function(){open('cart')};
   // header buttons next to account
   try{var ref=$('openAuthModalBtn');
-    if(ref&&ref.parentNode){[['👤 پنل شخصی','user'],['','cart']].forEach(function(x){
+    if(ref&&ref.parentNode){[['<span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></svg></span> پنل شخصی','user'],['','cart']].forEach(function(x){
       var b=document.createElement('button');b.type='button';b.className='p178navbtn';b.textContent=x[0];if(x[1]==='user')b.id='personalPanelBtn';if(x[1]==='cart'){b.id='cartPanelBtn';b.setAttribute('aria-label','سبد خرید');b.title='سبد خرید';b.classList.add('dz-blue-shadow');b.innerHTML='<svg class="dz-cart-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>'}if(x[1]==='admin')b.id='adminPanelBtn';
       b.onclick=function(){open(x[1])};ref.parentNode.insertBefore(b,ref);});
       var syncPersonal=function(){var b=$('personalPanelBtn');if(b)b.style.display=me()?'':'none';
@@ -4551,7 +4551,7 @@ function bindAuth(){
     if(!serverOk)return;
     e.preventDefault();e.stopImmediatePropagation();
     api("/api/auth/register","POST",{contact:contact,name:$("authSignupName").value,
-      phone:$("authSignupPhone").value,password:$("authSignupPass").value})
+      phone:$("authSignupPhone").value,email:($("authSignupEmail")||{}).value||"",city:($("authSignupCity")||{}).value||"",address:($("authSignupAddress")||{}).value||"",postal_code:($("authSignupPostal")||{}).value||"",birth_date:($("authSignupBirth")||{}).value||"",user_type:($("authSignupUserType")||{}).value||"",password:$("authSignupPass").value})
       .then(function(d){serverUser=d.user;setLocalActive(d.user);event("register","","عضویت");closeAuth();})
       .catch(function(err){$("authSignupMsg").textContent=err.message});
   },true);
@@ -4888,7 +4888,7 @@ html[data-mode="dark"] body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rg
     if (f.shrink > 0) parts.push('آب‌رفت ' + fa(f.shrink) + '٪ فقط یک بار لحاظ شد (تقسیم بر ' + fa((1 - f.shrink / 100).toFixed(2)) + ')');
     if (String(p.patternType || '').indexOf('bordered') === 0) parts.push('حاشیه در پایین قد لباس و لبهٔ سر آستین؛ قطعه‌ها قدی و عمود بر حاشیه');
     parts.push('عدد تخمینی است، نه قطعی؛ پیش از برش با الگو و عرض واقعی پارچه چک شود');
-    return parts.join(' • ') + (f.warnings.length ? ' ⚠ ' + f.warnings.join(' ') : '');
+    return parts.join(' • ') + (f.warnings.length ? ' — هشدار: ' + f.warnings.join(' ') : '');
   }
 
   /* Unified quick reference (replaces table-only calculation). */
@@ -5254,7 +5254,7 @@ html[data-mode="dark"] body header .dz-blue-shadow{box-shadow:0 8px 18px -4px rg
           '<figcaption class="text-[11px] font-bold text-center">شبیه‌سازی تقریبی (ممکن است با مدل نمونه فرق کند)</figcaption></figure>';
         cmp.classList.remove('hidden');
         if ($('tvFit')) $('tvFit').textContent = d.fit || '';
-        status.textContent = 'آماده شد ✅ این شبیه‌سازی تقریبی است؛ برای ساخت دوباره همان دکمه را بزن یا عکس تازه انتخاب کن.';
+        status.textContent = 'آماده شد؛ این شبیه‌سازی تقریبی است؛ برای ساخت دوباره همان دکمه را بزن یا عکس تازه انتخاب کن.';
         $('tvOutput').scrollIntoView({ behavior: 'smooth', block: 'center' });
       } catch (e) {
         status.textContent = (e && e.name === 'AbortError')
@@ -5960,7 +5960,7 @@ header .logo{flex:0 1 auto;min-width:0;white-space:nowrap}
     document.querySelectorAll('header button,header a').forEach(function(el){
       var t=(el.textContent||'').trim();
       if(t==='ورود به پنل')iconize(el,user,'ورود به پنل',false);
-      if(t==='پنل شخصی'||t==='👤 پنل شخصی')iconize(el,home,'پنل شخصی',true);
+      if(t==='پنل شخصی'||t==='<span style="display:inline-flex;vertical-align:-3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></svg></span> پنل شخصی')iconize(el,home,'پنل شخصی',true);
       if(el.getAttribute('aria-label')==='خروج از پنل'){el.classList.add('dz-icon-btn','dz-icon-shadow');}
       if(el.getAttribute('aria-label')==='سبد خرید'){el.classList.add('dz-icon-shadow');}
     });
@@ -6373,5 +6373,154 @@ output,.slider-val,#aiResWidthVal,#aiWidthVal,#aiWidthNum{font-size:14px!importa
 .foot p,footer p{font-size:13px!important}
 .foot small,footer small,.copyright,.foot .copyright,footer .copyright{font-size:12px!important}
 }
-</style></body>
+</style><style id="dz-auth-server-20270102">
+/* پنل شخصی فقط بعد از پاسخ ۲۰۰ سرور؛ پیش‌نمایش بدون ورود دیده نمی‌شود */
+html:not(.dz-auth-valid) #ppApp{display:none!important}
+html:not(.dz-auth-admin) #adminPanelBtn,html:not(.dz-auth-admin) [data-p178="admin"],html:not(.dz-auth-admin) [data-p178-go="admin"]{display:none!important}
+</style>
+<script id="dz-auth-server-js-20270102">
+(function(){
+"use strict";
+/* سرور تنها مرجع حقیقت ورود است: نشست فقط کوکی HttpOnly سرور،
+   تشخیص ورود فقط GET /api/auth/me، بدون اعتماد به localStorage. */
+var BAD_KEYS=["authToken","tailoring_active_user_v1","siteUser","siteOwner",
+  "tailoring_users_db_v1","tailoring_admin_v179"];
+function purge(){try{BAD_KEYS.forEach(function(k){localStorage.removeItem(k)});
+  sessionStorage.removeItem("tailoring_admin_session")}catch(e){}}
+purge();
+try{
+  var _set=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(k,v){
+    if(BAD_KEYS.indexOf(String(k))>-1||String(k)==="tailoring_admin_session")return;
+    return _set.apply(this,arguments)};
+}catch(e){}
+/* همهٔ فراخوانی‌های API با کوکی نشست؛ هدر Authorization محلی حذف می‌شود */
+var _fetch=window.fetch;
+window.fetch=function(input,init){
+  try{
+    var url=typeof input==="string"?input:(input&&input.url)||"";
+    if(url.indexOf("/api/")>-1){
+      init=Object.assign({},init||{});
+      init.credentials="include";
+      var h=new Headers(init.headers||(typeof input!=="string"&&input.headers)||{});
+      h.delete("Authorization");init.headers=h;
+    }
+  }catch(e){}
+  return _fetch.call(this,input,init);
+};
+var PAGES=["index.html","app.html","panel.html","subscriptions.html","checkout.html",
+  "payment-result.html","privacy.html","terms.html","support.html","about.html",
+  "print-guide.html","404.html"];
+function safeTarget(t,fallback){
+  t=String(t||"").trim();
+  if(!t||t.indexOf("//")===0||/^[a-z][a-z0-9+.-]*:/i.test(t))return fallback||"app.html";
+  var parts=t.split("#")[0].split("?");
+  var page=parts[0].split("/").pop()||"index.html";
+  if(PAGES.indexOf(page)<0)return fallback||"app.html";
+  var q="";
+  if(parts[1]){
+    var keep=[];
+    parts[1].split("&").forEach(function(kv){
+      var k=kv.split("=")[0];
+      if(["tab","profile","plan"].indexOf(k)>-1&&/^[A-Za-z0-9._%-]*$/.test(kv.split("=").slice(1).join("=")))keep.push(kv);
+    });
+    if(keep.length)q="?"+keep.join("&");
+  }
+  return page+q;
+}
+window.dzSafeReturnTarget=safeTarget;
+var state={checked:false,user:null};
+window.__dzAuthState=state;
+function applyState(user){
+  state.checked=true;state.user=user||null;
+  var root=document.documentElement;
+  if(user){root.classList.add("dz-auth-valid");
+    if(user.role==="admin")root.classList.add("dz-auth-admin");
+    else root.classList.remove("dz-auth-admin");
+  }else{root.classList.remove("dz-auth-valid");root.classList.remove("dz-auth-admin");purge()}
+  document.dispatchEvent(new CustomEvent("dozyar-auth-state",{detail:user||null}));
+}
+function checkMe(){
+  return _fetch("/api/auth/me",{credentials:"include",headers:{"Content-Type":"application/json"}})
+    .then(function(r){if(!r.ok)throw new Error("not-logged-in");return r.json()})
+    .then(function(d){applyState(d.user||null);return d.user||null})
+    .catch(function(){applyState(null);return null});
+}
+window.dzCheckMe=checkMe;
+function showPopup(){
+  var m=document.getElementById("loginModal");
+  if(m){m.classList.add("open");m.style.display="flex";
+    if(typeof window.switchTab==="function")try{window.switchTab(true)}catch(e){}
+    var f=document.getElementById("loginId");if(f)setTimeout(function(){f.focus()},50);return true}
+  var box=document.getElementById("authBox");
+  if(box){box.style.display="flex";return true}
+  return false;
+}
+/* ورود به پنل: اول سرور، بعد یا مقصد یا پاپ‌آپ ورود؛ توکن قدیمی مرورگر کافی نیست */
+window.openLogin=function(returnTo){
+  var target=safeTarget(returnTo||sessionStorage.getItem("dozyar_return_to"),"app.html");
+  try{sessionStorage.setItem("dozyar_return_to",target)}catch(e){}
+  checkMe().then(function(user){
+    if(user){var cur=location.pathname.split("/").pop()||"index.html";
+      if(target.split("?")[0]!==cur)location.href=target;
+      else if(target==="app.html"&&cur!=="app.html")location.href=target;
+    }else showPopup();
+  });
+};
+/* سلامت بک‌اند: تا وقتی سرور جواب نداده ورود محلی/نمایشی در app ممنوع است */
+window.__dzServerHealth="unknown";
+_fetch("/api/db/health",{credentials:"include"}).then(function(r){
+  window.__dzServerHealth=r.ok?"ok":"down";
+}).catch(function(){window.__dzServerHealth="down"});
+document.addEventListener("submit",function(e){
+  var id=e.target&&e.target.id;
+  if(["authStep1","authStepLogin","authStepSignup"].indexOf(id)>-1&&window.__dzServerHealth!=="ok"){
+    e.preventDefault();e.stopImmediatePropagation();
+    var msg=document.getElementById("authMsg")||document.getElementById("authSub177");
+    if(msg)msg.textContent="دیتابیس سرور فعلاً در دسترس نیست؛ ورود فقط با حساب سرور انجام می‌شود و روی این مرورگر چیزی ذخیره نمی‌شود. کمی بعد دوباره تلاش کن.";
+  }
+},true);
+/* ثبت مشتری الگوساز فقط با ورود سروری و روی همان دفتر مشتری سرور */
+document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("#saveProfileBtn3"):null;
+  if(!b)return;
+  if(!document.documentElement.classList.contains("dz-auth-valid")){
+    e.preventDefault();e.stopImmediatePropagation();
+    var st=document.getElementById("profileSaveStatus3");
+    if(st)st.textContent="برای ثبت مشتری اول وارد حسابت شو؛ مشتری فقط در پنل شخصی سرور ثبت می‌شود.";
+    window.openLogin("app.html?tab=pattern");
+  }
+},true);
+/* فیلدهای اجباری ثبت‌نام در app: ایمیل و بقیهٔ مشخصات، مثل بقیهٔ صفحه‌ها */
+(function(){
+  var fs=document.getElementById("authStepSignup");
+  if(!fs||document.getElementById("authSignupEmail"))return;
+  var fields=[["authSignupEmail","email","ایمیل *"],["authSignupCity","text","شهری که زندگی می‌کنی *"],
+    ["authSignupAddress","text","آدرس کامل *"],["authSignupPostal","text","کد پستی ۱۰ رقمی *"],
+    ["authSignupBirth","text","تاریخ تولد * مثل 1370/05/12"]];
+  var anchor=fs.querySelector("button[type=submit],button");
+  fields.forEach(function(f){
+    var inp=document.createElement("input");
+    inp.id=f[0];inp.type=f[1];inp.placeholder=f[2];inp.required=true;
+    inp.className="p178inp";inp.style.cssText="display:block;width:100%;margin-top:8px";
+    if(anchor)fs.insertBefore(inp,anchor);else fs.appendChild(inp);
+  });
+  var sel=document.createElement("select");
+  sel.id="authSignupUserType";sel.required=true;sel.className="p178inp";
+  sel.style.cssText="display:block;width:100%;margin-top:8px";
+  sel.innerHTML='<option value="">نوع کاربری *</option><option value="personal">شخصی (برای خودم)</option><option value="tailor">خیاط</option><option value="boutique">مزون / کارگاه</option><option value="student">هنرجو</option>';
+  if(anchor)fs.insertBefore(sel,anchor);else fs.appendChild(sel);
+})();
+checkMe().then(function(user){
+  var cur=location.pathname.split("/").pop()||"index.html";
+  if(cur==="panel.html"&&!user){
+    try{sessionStorage.setItem("dozyar_return_to","panel.html")}catch(e){}
+    showPopup();
+  }
+});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)checkMe()});
+window.addEventListener("pageshow",function(){checkMe()});
+})();
+</script>
+</body>
 </html>
